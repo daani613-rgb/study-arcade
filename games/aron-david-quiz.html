@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David Brings the Aron: Test</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ec;--card:#fff;--ink:#1f2330;--muted:#5f6472;--accent:#2f4b8f;--accent2:#e8edf8;--good:#21734a;--goodbg:#e3f3ea;--bad:#a93232;--badbg:#f8e2e0;--line:#dcdde3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:17px;line-height:1.5}
+.wrap{max-width:700px;margin:0 auto;padding:20px 16px 90px}
+h1{font-family:Fraunces,serif;font-size:30px;margin:8px 0 4px;color:var(--accent)}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 0 var(--line)}
+.btn{display:inline-flex;align-items:center;gap:6px;border:0;border-radius:12px;padding:12px 18px;font:800 16px Nunito,sans-serif;cursor:pointer;background:var(--accent);color:#fff}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.btn.small{padding:6px 12px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #f0b400;outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:14px;margin-bottom:8px}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
+.bar i{display:block;height:100%;background:var(--accent);transition:width .3s}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;align-items:center}
+.tag{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:var(--accent2);border-radius:6px;padding:2px 8px}
+.tag.story{background:#fbefd9;color:#7a4b00}
+.q{font-size:19px;font-weight:800;margin:4px 0 6px}
+.hint{color:var(--muted);font-size:14px;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;font:600 16px Nunito,sans-serif;color:var(--ink);cursor:pointer}
+.opt.on{border-color:var(--accent);background:var(--accent2)}
+.opt.right{border-color:var(--good);background:var(--goodbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt:disabled{cursor:default}
+.ord{display:flex;align-items:center;gap:10px}
+.num{min-width:30px;height:28px;border-radius:14px;background:var(--line);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;padding:0 6px}
+.opt.on .num{background:var(--accent);color:#fff}
+.sortitem{border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#fff}
+.sortitem .t{font-weight:600;margin-bottom:8px}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{flex:1 1 auto;min-width:90px;border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 8px;font:700 14px Nunito,sans-serif;cursor:pointer;color:var(--ink)}
+.pick button.on{border-color:var(--accent);background:var(--accent2)}
+.pick button.ok{border-color:var(--good);background:#fff;color:var(--good)}
+.pick button.ok::before{content:"✓ "}
+.pick button.no{border-color:var(--bad);background:#fff;color:var(--bad);text-decoration:line-through}
+.sortitem.right{border-color:var(--good);background:var(--goodbg)}
+.sortitem.wrong{border-color:var(--bad);background:var(--badbg)}
+.fb{margin-top:14px;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb.good{background:var(--goodbg);border-left:5px solid var(--good)}
+.fb.bad{background:var(--badbg);border-left:5px solid var(--bad)}
+.fb b{display:block;margin-bottom:4px}
+.big{font-family:Fraunces,serif;font-size:56px;color:var(--accent);margin:0}
+.miss{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.miss .mq{font-weight:800}
+.choose label{display:block;margin:8px 0;font-weight:600}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+.hb{font-family:"Noto Sans Hebrew","Arial Hebrew",Arial,sans-serif;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<a class="lib-back" href="../">&larr; All games</a>
+<main class="wrap" id="app"></main>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>
+const H=t=>`<bdi lang="he" dir="rtl" class="hb">${t}</bdi>`;
+const S={go:"The first trip",wrong:"The 5 mistakes + Big Q",uzza:"Uzza and Oved Edom",second:"The second trip",michal:"Michal and the mussar"};
+const QS=[
+/* THE FIRST TRIP */
+{s:"go",type:"mc",q:"How many chosen men did David gather to bring the Aron?",
+ opts:["30,000","3,000","60,000","300"],a:0,why:"David gathered 30,000 chosen men. (The medrash says he first gathered 90,000 and chose these 30,000.)"},
+{s:"go",type:"mc",q:`The pasuk says ${H("ויוסף עוד")}, which means this wasn't the first time they gathered. When did they already gather?`,
+ opts:["In Chevron, to anoint David","At Har Sinai","When David fought Golyas","When Shaul was crowned"],a:0,why:`They already gathered in ${H("חברון")} to anoint David.`},
+{s:"go",type:"mc",q:"According to the medrash, how many men did David gather, and how many did he choose to escort the Aron?",
+ opts:["Gathered 90,000, chose 30,000","Gathered 30,000, chose 3,000","Gathered 60,000, chose 30,000","Gathered 90,000, chose 9,000"],a:0,why:"He gathered 90,000 and chose 30,000 of them to escort the Aron."},
+{s:"go",type:"mc",q:"Who drove the wagon with the Aron inside?",
+ opts:[`${H("עוזא")} and ${H("אחיו")}`,`${H("בני קהת")}`,"David and Michal","Oved Edom and his sons"],a:0,why:`${H("עוזא")} and ${H("אחיו")} drove the wagon.`},
+{s:"go",type:"mc",q:"Who went in front of the Aron?",
+ opts:[H("אחיו"),H("עוזא"),"Oved Edom","Michal"],a:0,why:`${H("אחיו")} went in front of the Aron.`},
+{s:"go",type:"mc",q:"Why does the pasuk describe the Aron at such length?",
+ opts:["To emphasize its kedusha","To show how heavy the Aron was","To show the wagon was brand new","To explain why David became afraid"],a:0,why:"The long description emphasizes the kedusha of the Aron."},
+{s:"go",type:"mc",q:`Why was David bringing the Aron to ${H("ירושלים")}?`,
+ opts:["To prepare for the Beis Hamikdash","To keep it safe from the Plishtim","Because the people of Chevron asked","So it would be near his palace"],a:0,why:`He was preparing for the ${H("ביהמ״ק")} to be built.`},
+{s:"go",type:"mc",q:"How did David and Klal Yisrael celebrate on the FIRST trip?",
+ opts:[`${H("משחקים")} with all types of instruments`,"An ox and a fatling every 6 steps","Quiet tefillos the whole way","A korban at every city they passed"],a:0,why:"On the first trip they rejoiced with all types of instruments. The korbanos every 6 steps were on the SECOND trip."},
+
+/* THE 5 MISTAKES + BIG Q */
+{s:"wrong",type:"multi",q:"Which of these were mistakes in how the Aron was moved the first time?",hint:"Choose ALL correct answers.",
+ opts:["It was on a new wagon instead of carried on shoulders",`${H("עוזא")} and ${H("אחיו")} carried it instead of ${H("בני קהת")}`,"They touched it instead of using poles",`${H("אחיו")} had his back to the Aron`,"They were too light-headed, with no awe","They moved it at night"],a:[0,1,2,3,4],
+ why:"All 5 mistakes: new wagon (not shoulders), Uzza and Achyo (not Bnei Kehas), touching (not poles), back to the Aron, and no awe. Nothing in your notes says it was at night."},
+{s:"wrong",type:"sort",q:"First trip (the mistake) or the right way?",cats:["The mistake","The right way"],
+ items:[{t:"A new wagon",c:0},{t:"Carried on shoulders",c:1},{t:`${H("עוזא")} and ${H("אחיו")}`,c:0},{t:H("בני קהת"),c:1},{t:"Touching the Aron",c:0},{t:"Using poles",c:1},{t:"Back to the Aron",c:0},{t:"Facing the Aron",c:1}],
+ why:"Each mistake has a right way: shoulders not a wagon, Bnei Kehas not Uzza and Achyo, poles not hands, facing the Aron not your back."},
+{s:"wrong",type:"mc",q:"The person walking in front of the Aron should have been...",
+ opts:["Facing the Aron","Facing away from the Aron","Walking beside the wagon","Facing toward Yerushalayim"],a:0,why:`${H("אחיו")}'s back was to the Aron. It has to be towards the Aron.`},
+{s:"wrong",type:"mc",q:"BIG Q: David was a huge talmid chacham. How could he make such a basic mistake?",
+ opts:[`A punishment, ${H("מידה כנגד מידה")}`,"He never learned this halacha","Uzza told him it was fine","He copied the Plishtim's wagon"],a:0,why:"It was a punishment, midah k'neged midah."},
+{s:"wrong",type:"mc",q:"Which words of David were the reason for the punishment?",
+ opts:[H("זמירות היו לי חוקיך"),H("ה' רועי לא אחסר"),H("ויחר לדוד"),H("ותשחק ליום אחרון")],a:0,why:`David said ${H("זמירות היו לי חוקיך")}, as your notes put it: "I love music like Torah." Hashem said: how can you compare My Torah to music?`},
+{s:"wrong",type:"mc",q:"Why is Torah NOT like a song?",
+ opts:["A song ends; Torah is forever and takes work","A song is learned once; Torah is learned daily","A song is for happy times; Torah is for all times","A song is from people; Torah is from Shamayim"],a:0,why:`A song ends, it's not forever, easy pleasure. Torah is ${H("נצח")}, forever, and you work hard for it.`},
+{s:"wrong",type:"mc",q:"What was David's punishment?",
+ opts:["He forgot a halacha children know","He lost part of his kingdom","He wasn't allowed to sing for a year","He couldn't build the Beis Hamikdash"],a:0,why:"He forgot a basic halacha that even school children know."},
+{s:"wrong",type:"multi",q:"Which points are on your Big Q page?",hint:"Choose ALL correct answers.",
+ opts:["Hashem holds tzaddikim to a higher level","Music can have a big effect on us","Torah is forever; a song ends","Music should be saved for Yom Tov","A talmid chacham doesn't need to review"],a:[0,1,2],why:"Hashem holds tzaddikim to a higher level, music can have a big effect on us, and Torah is forever while a song ends."},
+
+/* UZZA AND OVED EDOM */
+{s:"uzza",type:"multi",q:`What did ${H("עוזא")} do wrong?`,hint:"Choose ALL correct answers.",
+ opts:["He touched the Aron","He thought the Aron needed him","He drove the oxen too fast","He didn't ask David first"],a:[0,1],why:"He touched the Aron, and he thought the Aron needed him."},
+{s:"uzza",type:"mc",q:`The pasuk says ${H("ויחר לדוד")} (not ${H("ויחר אף")}). What's the lesson?`,
+ opts:["Admit when you're wrong; don't just blame","Figure out whose fault it was first","Hide it when you're upset","Anger is fine if you're a leader"],a:0,why:"It's normal to play the blame game, but be able to acknowledge that you're wrong. We also learn how humble David was."},
+{s:"uzza",type:"mc",q:"How did David feel after what happened to Uzza?",
+ opts:["Afraid of Hashem","Angry at Achyo","Ready to try again the next day","Sure it was Uzza's fault alone"],a:0,why:`David became afraid of ${H("ה'")} and said, "How will I get the Aron to ${H("ירושלים")}?"`},
+{s:"uzza",type:"mc",q:"Where did David send the Aron instead?",
+ opts:[`To ${H("עובד אדום")}`,`To ${H("עיר דוד")}`,"Back to Chevron",`To ${H("בני קהת")}`],a:0,why:`David didn't want to take it to ${H("עיר דוד")}, so he diverted it to ${H("עובד אדום")}.`},
+{s:"uzza",type:"mc",q:"How long was the Aron at Oved Edom's house?",
+ opts:["3 months","3 days","3 years","6 months"],a:0,why:"3 months. Hashem blessed Oved Edom and all of his house."},
+{s:"uzza",type:"sort",q:`${H("ויברך ה'")}: how was Oved Edom blessed? Rashi or Radak?`,cats:["Rashi","Radak"],
+ items:[{t:"His 8 daughters-in-law had 6 children at once",c:0},{t:"He had material wealth",c:1}],
+ why:"Rashi: his wife and 8 daughters-in-law gave birth, 6 children at once. Radak: he had material wealth."},
+{s:"uzza",type:"mc",q:`In Rashi, what does ${H("ששה בכרס אחד")} mean?`,
+ opts:["6 children at once","6 children in 6 years","6 sons-in-law","6 new houses"],a:0,why:"6 children at once."},
+{s:"uzza",type:"multi",q:"Which lessons did you write about Oved Edom's bracha?",hint:"Choose ALL correct answers.",
+ opts:["Children are a bracha","The Aron is a source of bracha","Bracha comes from hard work alone","Oved Edom earned it by being rich"],a:[0,1],why:"Children are a bracha, and the Aron is a source of bracha."},
+
+/* THE SECOND TRIP */
+{s:"second",type:"mc",q:"What did David hear that made him bring up the Aron again?",
+ opts:["Oved Edom was blessed because of it","The Plishtim were planning to take it","3 months had passed with no bracha","A navi told him to"],a:0,why:"David was told Hashem blessed Oved Edom and his house because of the Aron."},
+{s:"second",type:"mc",q:"What was sacrificed every 6 steps?",
+ opts:["An ox and a fatling","A sheep and a lamb","A goat and a ram","Two doves"],a:0,why:"An ox and a fatling every 6 steps."},
+{s:"second",type:"mc",q:"What did David wear when he danced before Hashem?",
+ opts:[`A linen ${H("אפוד")} (${H("אפוד בד")})`,"His royal robe","A tallis and tefillin","The bigdei kehuna"],a:0,why:"He didn't wear his king clothes. He wore a linen ephod."},
+{s:"second",type:"multi",q:"According to the mefarshim, what was different the SECOND time?",hint:"Choose ALL correct answers.",
+ opts:[`${H("בני קהת")} carried the Aron`,"He brought korbanos","He wore plain linen, not king clothes","It was on a new wagon","Achyo walked in front"],a:[0,1,2],why:"This time Bnei Kehas carried it, he brought korbanos, and he didn't wear his king clothes."},
+{s:"second",type:"mc",q:"Why didn't Achitofel give David the full explanation?",
+ opts:["He was upset he wasn't appointed","He didn't know the halacha","He wanted Uzza punished","He thought David should know"],a:0,why:"He was mad that David didn't appoint him with the 30,000 men, so he didn't give the full explanation."},
+{s:"second",type:"mc",q:"David danced with all his might, in plain linen. What was he showing?",
+ opts:["No one is too great to be humble before Hashem","A king should dance to lead the people","Simcha matters more than kavod","He was thanking Hashem for Oved Edom"],a:0,why:"No one is too lowly or too great to humble himself before Hashem."},
+{s:"second",type:"order",q:"Put the second trip in order.",hint:"Tap 1 to 5 in order. Tap a number again to undo from there.",
+ items:["David hears Oved Edom was blessed because of the Aron","An ox and a fatling are sacrificed every 6 steps","David dances in linen as the Aron goes up with sounds of joy","The Aron is set in its place and many korbanos are brought","David blesses everyone and gives out bread, meat and wine"],
+ why:"The order of your summary: told about the bracha, korbanos every 6 steps, dancing, the Aron set in its place, blessing and gifts."},
+{s:"second",type:"mc",q:"What did David give out to everyone at the end?",
+ opts:["Bread, meat, and wine","Bread and wine only","Meat from the korbanos only","Bread, honey, and milk"],a:0,why:"A loaf of bread, meat, and wine."},
+
+/* MICHAL AND THE MUSSAR */
+{s:"michal",type:"mc",q:"What did Michal feel when she saw David dancing from her window?",
+ opts:["She scorned him in her heart","She was proud but quiet","She was worried he'd get hurt","She was upset he left her out"],a:0,why:"She saw it from her palace, and in her heart she scorned him."},
+{s:"michal",type:"mc",q:"What did Michal say to David?",
+ opts:["He acted like an empty person","He forgot to thank the people","He should have waited for her","He gave away too much food"],a:0,why:"She gave him mussar, saying he was like an empty person who would reveal himself."},
+{s:"michal",type:"mc",q:"How did David answer Michal?",
+ opts:["What he did was OK","He was sorry and would stop","He did it for the people","He'd ask the navi"],a:0,why:"David replied that what he did was OK."},
+{s:"michal",type:"mc",q:"What was Michal's punishment?",
+ opts:["She couldn't have children","She had to leave the palace","She couldn't see the Aron","David stopped speaking to her"],a:0,why:"She couldn't have children until she died (your note: she has one child, though)."},
+{s:"michal",type:"mc",q:`Michal called the women ${H("אמהות")}, meaning maidservants. How did David see them?`,
+ opts:["As mothers, worth honoring","As servants of the king","As women of other nations","As guests at the simcha"],a:0,why:"David said: don't call them maidservants, they are mothers. I would be honored to have the same schar as them."},
+{s:"michal",type:"multi",q:"Why was Michal punished in THIS way?",hint:"Choose ALL correct answers.",
+ opts:[`${H("וה' מדקדק עם צדיקים כחוט השערה")}`,"She spoke badly about mothers, so she lost being one","She was jealous of Oved Edom's bracha","She refused to come to the simcha"],a:[0,1],why:"Your Questions page answer: Hashem is strict with tzaddikim like a strand of hair. Your mussar page adds: she spoke about the mothers like that, so if she doesn't deserve to be one, that's her punishment."},
+{s:"michal",type:"mc",q:`What does ${H("וה' מדקדק עם צדיקים כחוט השערה")} mean?`,
+ opts:["Hashem is strict with tzaddikim, to a hair","Hashem is kinder to tzaddikim than others","Tzaddikim judge others very strictly","Even small mitzvos count, like a hair"],a:0,why:"Hashem holds tzaddikim accountable like a strand of hair."},
+{s:"michal",type:"mc",q:`The video: ${H("ותשחק ליום אחרון")}, "and she will laugh at a later day." What's the lesson?`,
+ opts:[`A mom's work is ${H("נצחי")}, not mundane`,"A mom should enjoy her work now","Hard work pays off in this world","Moms should rest at the end of life"],a:0,why:"A mother's work seems mundane, but it's not. Her role is important, it's eternal, and she will have schar forever."},
+{s:"michal",type:"multi",q:"Which are lessons from your notes on Michal?",hint:"Choose ALL correct answers.",
+ opts:["People respect humble leaders","No one is too great to humble himself before Hashem","A mother's role is important and eternal","A leader should keep some distance","Say what you think right away"],a:[0,1,2],why:"People respect humble leaders, no one is too great to humble himself before Hashem, and a mother's role is important and eternal."}
+];
+
+let state={},voice=null;
+const app=document.getElementById("app"),live=document.getElementById("live");
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickVoice(){try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.92;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}}
+const txt=h=>{const d=document.createElement("div");d.innerHTML=h;return d.textContent};
+
+function home(){
+  const cnt=k=>QS.filter(q=>q.s===k).length;
+  app.innerHTML=`<h1>David Brings the Aron</h1>
+  <p class="sub">A test on everything in your notes: the first trip, the 5 mistakes, Uzza and Oved Edom, the second trip, Michal, and every mussar point. Wrong answers explain why, and you can retry the ones you missed.</p>
+  <div class="card choose">
+    <h2 class="q" style="margin-top:0">What do you want to practice?</h2>
+    <label><input type="radio" name="c" value="all" checked> Everything (${QS.length} questions)</label>
+    ${Object.keys(S).map(k=>`<label><input type="radio" name="c" value="${k}"> ${S[k]} only (${cnt(k)})</label>`).join("")}
+    <label><input type="checkbox" id="mix"> Mix up the question order</label>
+    <p class="hint">Tap 🔊 on any question to hear it read aloud.</p>
+    <div class="row"><button class="btn" id="go">Start</button></div>
+  </div>`;
+  document.getElementById("go").onclick=()=>{
+    const c=document.querySelector("input[name=c]:checked").value;
+    let l=QS.filter(q=>c==="all"||q.s===c);
+    if(document.getElementById("mix").checked)l=shuffle(l);
+    start(l);
+  };
+}
+function prep(q){const p={...q};const n=(q.opts||q.items).length;p.view=shuffle([...Array(n).keys()]);return p}
+function start(l,retry){state={retry:!!retry,list:l.map(prep),i:0,score:0,missed:[]};show()}
+function readText(q){let t=txt(q.q);if(q.opts)t+=". "+q.view.map(k=>txt(q.opts[k])).join(". ");if(q.items)t+=". "+q.view.map(k=>txt(q.items[k].t||q.items[k])).join(". ");return t}
+function show(){
+  const q=state.list[state.i],n=state.list.length;
+  state.answered=false;
+  state.sel=q.type==="mc"?null:q.type==="multi"?new Set():q.type==="order"?[]:{};
+  const tagText={mc:"Choose one",multi:"Choose all that apply",order:"Put in order",sort:"Sort"}[q.type];
+  let body="";
+  if(q.type==="mc"||q.type==="multi")body=q.view.map(k=>`<button class="opt" data-k="${k}" aria-pressed="false">${q.opts[k]}</button>`).join("");
+  if(q.type==="order")body=q.view.map(k=>`<button class="opt ord" data-k="${k}" aria-pressed="false"><span class="num"></span><span>${q.items[k]}</span></button>`).join("");
+  if(q.type==="sort")body=q.view.map(k=>`<div class="sortitem" data-k="${k}" role="group" aria-label="${txt(q.items[k].t)}"><div class="t">${q.items[k].t}</div><div class="pick">${q.cats.map((c,ci)=>`<button data-c="${ci}" aria-pressed="false">${c}</button>`).join("")}</div></div>`).join("");
+  app.innerHTML=`<div class="top"><span>Question ${state.i+1} of ${n}</span><span>Score: ${state.score}</span></div>
+  <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${state.i}"><i style="width:${state.i/n*100}%"></i></div>
+  <div class="card"><div class="tags"><span class="tag story">${S[q.s]}</span><span class="tag">${tagText}</span></div>
+  <h2 class="q" id="qt" tabindex="-1">${q.q}</h2>${q.hint?`<div class="hint">${q.hint}</div>`:""}
+  <button class="btn ghost small" id="say" aria-label="Read the question aloud">🔊 Read aloud</button>
+  <div id="opts">${body}</div><div id="fb"></div>
+  <div class="row"><button class="btn" id="check" disabled>Check</button></div></div>`;
+  document.getElementById("say").onclick=()=>speak(readText(q));
+  document.getElementById("qt").focus({preventScroll:false});
+  wire(q);
+}
+function canCheck(q){
+  if(q.type==="mc")return state.sel!==null;
+  if(q.type==="multi")return state.sel.size>0;
+  if(q.type==="order")return state.sel.length===q.items.length;
+  return Object.keys(state.sel).length===q.items.length;
+}
+function wire(q){
+  const chk=document.getElementById("check"),refresh=()=>{chk.disabled=!canCheck(q)};
+  const opts=[...document.querySelectorAll("#opts .opt")];
+  if(q.type==="mc"||q.type==="multi")opts.forEach(b=>b.onclick=()=>{
+    if(state.answered)return;const k=+b.dataset.k;
+    if(q.type==="mc"){state.sel=k;opts.forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)})}
+    else{state.sel.has(k)?state.sel.delete(k):state.sel.add(k);b.classList.toggle("on");b.setAttribute("aria-pressed",state.sel.has(k))}
+    refresh()});
+  if(q.type==="order")opts.forEach(b=>b.onclick=()=>{
+    if(state.answered)return;const k=+b.dataset.k,pos=state.sel.indexOf(k);
+    if(pos>=0)state.sel.splice(pos);else state.sel.push(k);
+    opts.forEach(x=>{const p=state.sel.indexOf(+x.dataset.k);x.classList.toggle("on",p>=0);x.setAttribute("aria-pressed",p>=0);x.querySelector(".num").textContent=p>=0?p+1:""});
+    refresh()});
+  if(q.type==="sort")document.querySelectorAll(".sortitem").forEach(it=>it.querySelectorAll("button").forEach(b=>b.onclick=()=>{
+    if(state.answered)return;state.sel[it.dataset.k]=+b.dataset.c;
+    it.querySelectorAll("button").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});refresh()}));
+  chk.onclick=()=>state.answered?next():grade(q);
+}
+function grade(q){
+  state.answered=true;let ok;
+  const opts=[...document.querySelectorAll("#opts .opt")];
+  if(q.type==="mc"){ok=state.sel===q.a;opts.forEach(b=>{const k=+b.dataset.k;b.disabled=true;b.classList.remove("on");if(k===q.a)b.classList.add("right");else if(k===state.sel)b.classList.add("wrong")})}
+  if(q.type==="multi"){const A=new Set(q.a);ok=A.size===state.sel.size&&[...A].every(x=>state.sel.has(x));
+    opts.forEach(b=>{const k=+b.dataset.k;b.disabled=true;b.classList.remove("on");if(A.has(k))b.classList.add("right");else if(state.sel.has(k))b.classList.add("wrong")})}
+  if(q.type==="order"){ok=state.sel.every((k,p)=>k===p);
+    opts.forEach(b=>{const k=+b.dataset.k,p=state.sel.indexOf(k);b.disabled=true;b.classList.remove("on");b.classList.add(p===k?"right":"wrong");b.querySelector(".num").textContent=(p+1)+(p===k?"":" → "+(k+1))})}
+  if(q.type==="sort"){ok=q.items.every((it,k)=>state.sel[k]===it.c);
+    document.querySelectorAll(".sortitem").forEach(el=>{const k=+el.dataset.k;el.classList.add(state.sel[k]===q.items[k].c?"right":"wrong");
+      el.querySelectorAll("button").forEach(b=>{const c=+b.dataset.c;b.disabled=true;b.classList.remove("on");if(c===q.items[k].c)b.classList.add("ok");else if(c===state.sel[k])b.classList.add("no")})})}
+  if(ok)state.score++;else state.missed.push(q);
+  const extra=!ok&&q.type==="multi"?" You need ALL the right ones and none of the wrong ones.":!ok&&q.type!=="mc"?" ✓ marks the right answer.":"";
+  document.getElementById("fb").innerHTML=`<div class="fb ${ok?"good":"bad"}"><b>${ok?"Correct!":"Not quite."+extra}</b>${q.why}</div>`;
+  live.textContent=(ok?"Correct. ":"Not quite. ")+txt(q.why);
+  const c=document.getElementById("check");c.disabled=false;c.textContent=state.i+1<state.list.length?"Next":"See results";c.focus();
+}
+function next(){try{speechSynthesis.cancel()}catch(e){}state.i++;if(state.i<state.list.length)show();else results()}
+function results(){
+  const n=state.list.length,pct=Math.round(state.score/n*100);
+  if(!state.retry){try{const K="aron-david-quiz",d=JSON.parse(localStorage.getItem(K)||"{}");
+    Object.keys(S).forEach(s=>{const qs=state.list.filter(q=>q.s===s);if(!qs.length)return;const ok=qs.length-state.missed.filter(q=>q.s===s).length,p=ok/qs.length;
+      d[s]=Math.max(d[s]||0,p>=.9?3:p>=.75?2:p>=.5?1:0)});localStorage.setItem(K,JSON.stringify(d))}catch(e){}}
+  const msg=pct>=90?"You really know it.":pct>=75?"Strong. Go over the ones you missed.":pct>=50?"Getting there. Review your notes and retry the missed ones.":"Reread your notes, then try again.";
+  app.innerHTML=`<div class="card" style="text-align:center"><p class="big">${state.score}/${n}</p><h2 class="q" tabindex="-1" id="res">${pct}%: ${msg}</h2>
+  <div class="row" style="justify-content:center">${state.missed.length?'<button class="btn" id="retry">Retry the ones I missed</button>':""}<button class="btn ghost" id="again">Start over</button></div></div>
+  ${state.missed.length?`<div class="card" style="margin-top:16px"><h2 class="q" style="margin-top:0">Review: what you missed</h2>${state.missed.map(q=>`<div class="miss"><div class="mq">${S[q.s]}: ${q.q}</div>${q.why}</div>`).join("")}</div>`:""}`;
+  document.getElementById("res").focus();
+  const r=document.getElementById("retry");if(r)r.onclick=()=>start(shuffle(state.missed),true);
+  document.getElementById("again").onclick=home;
+}
+home();
+</script>
+</body>
+</html>
