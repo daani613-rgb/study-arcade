@@ -15,3 +15,7 @@
 3. Explain every non-trivial idea step by step: a tiny concrete example first, then the rule, and say why.
 4. Review with adversarial agents before publishing: facts (if any), a test-wiseness attacker (if there is an exam), an age-specific learner or child-development reviewer, and a design and accessibility auditor (screenshots at phone, small phone and tablet sizes; contrast, focus, keyboard, reduced motion).
 5. Design and accessibility are part of the requirement: a cohesive professional look, readable at every size, WCAG AA contrast, visible focus, keyboard operable, respects reduced motion.
+
+## Growing games (one perek, added to over time)
+- `games/yoma6.html` (Yoma Perek 6): add each new mishnah as one object in the `MISHNAYOS` array (format explained in the comment above it). Stations, worksheet practice and the Whole Perek Review build themselves. Then update `total` for its entry in `index.html` to (number of sections + number of mishnayos + 1 if more than one mishnah).
+- "Which word is missing" wrong choices (`alts`) must not fit the sentence grammatically; prefer other blank words from the sheet.

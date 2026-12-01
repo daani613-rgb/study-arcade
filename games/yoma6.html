@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Yoma Perek 6</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Yoma Perek 6: a growing game, one station per section of each mishnah, plus worksheet practice */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+<style>
+.phr{background:var(--bg);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.phr .hbig{font-family:"Noto Serif Hebrew","Frank Ruehl CLM","Times New Roman",serif;font-size:1.65rem;line-height:1.5;direction:rtl;text-align:right;font-weight:700}
+.phr .en{display:flex;align-items:center;gap:8px;justify-content:space-between;font-weight:700;font-size:1.05rem}
+.phr .en b{color:var(--hl);text-decoration:underline;text-underline-offset:4px}
+.saybtn{border:2px solid var(--line);background:var(--card);border-radius:999px;min-width:44px;min-height:44px;font-size:1.15rem;cursor:pointer;flex:none}
+.blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--ink);text-align:center;color:var(--hl)}
+.hq{font-family:"Noto Serif Hebrew","Frank Ruehl CLM","Times New Roman",serif;font-size:1.8rem;direction:rtl;text-align:center;font-weight:700;line-height:1.5;margin:0}
+.ordl{display:flex;flex-direction:column;gap:8px}
+.ordl .opt{flex-direction:column;align-items:stretch;text-align:left}
+.ordl .opt .hb2{font-family:"Noto Serif Hebrew","Times New Roman",serif;direction:rtl;text-align:right;font-size:1.3rem}
+.ordl .num{display:inline-grid;place-items:center;min-width:30px;height:30px;border-radius:999px;background:var(--accent);color:#fff;font-weight:800;margin-right:6px}
+.ordl .num:empty{display:none}
+input.type{font:inherit;font-size:1.35rem;font-weight:800;padding:12px 14px;border:3px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);width:100%}
+input.type:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mhead{margin:6px 0 0;font-family:var(--display)}
+</style>
+
+<div class="wrap" id="app" aria-live="polite"></div>
+
+<script>
+/* ============================================================
+   YOMA PEREK 6 (growing game). TO ADD A NEW MISHNAH:
+   push one object onto MISHNAYOS below. Each section becomes a
+   learning station automatically; the mishnah gets its own
+   worksheet practice; the whole-perek review picks it up too.
+   Phrase fields: he (Hebrew as on the sheet), en (English; put
+   the missing word in [brackets]), alts (3 wrong words for the
+   "which word is missing" game; must NOT fit the sentence).
+   Content comes only from Rabbi Morris's sheets and keys.
+   ============================================================ */
+const MISHNAYOS=[
+ {id:"6-2",title:"Mishnah 6:2",sub:"The viduy over the goat to Azazel",sections:[
+  {name:"The Kohen Gadol's viduy",ico:"🐐",phrases:[
+   {he:"בָּא לוֹ אֵצֶל שְׂעִיר הַמִּשְׁתַּלֵּחַ",en:"He came over to the goat to be sent away"},
+   {he:"וְסוֹמֵךְ שְׁתֵּי יָדָיו עָלָיו",en:"and leaned both his [hands] on it",alts:["feet","eyes","ears"]},
+   {he:"וּמִתְוַדֶּה",en:"and said viduy"},
+   {he:"וְכָךְ הָיָה אוֹמֵר",en:"And this is what he would [say]:",alts:["faces","hands","pure"]},
+   {he:"אָנָּא הַשֵּׁם",en:"\"Please, Hashem,"},
+   {he:"עָווּ פָּשְׁעוּ חָטְאוּ לְפָנֶיךָ",en:"they sinned on purpose, rebelled, and sinned by [accident] before You",alts:["mouth","hands","standing"]},
+   {he:"עַמְּךָ בֵּית יִשְׂרָאֵל",en:"Your nation, the house of Yisrael."},
+   {he:"אָנָּא בַּשֵּׁם, כַּפֶּר נָא",en:"Please, Hashem, please [forgive]",alts:["faces","written","standing"]},
+   {he:"לָעֲוֹנוֹת וְלַפְּשָׁעִים וְלַחֲטָאִים",en:"sins on purpose, rebellious sins, and sins by accident"},
+   {he:"שֶׁעָווּ וְשֶׁפָּשְׁעוּ וְשֶׁחָטְאוּ לְפָנֶיךָ",en:"that they did on purpose, in rebellion, and by [accident] before You",alts:["faces","written","hands"]},
+   {he:"עַמְּךָ בֵּית יִשְׂרָאֵל",en:"Your nation, the house of Yisrael,"}]},
+  {name:"The pasuk, and the people in the Azara",ico:"🙇",phrases:[
+   {he:"כַּכָּתוּב בְּתוֹרַת מֹשֶׁה עַבְדְּךָ לֵאמֹר",en:"as it is [written] in the Torah of Moshe Your servant:",alts:["standing","faces","pure"]},
+   {he:"כִּי בַיּוֹם הַזֶּה יְכַפֵּר עֲלֵיכֶם",en:"'For on this day He will forgive you,"},
+   {he:"לְטַהֵר אֶתְכֶם מִכֹּל חַטֹּאתֵיכֶם",en:"to make you [pure] from all your sins;",alts:["hands","mouth","written"]},
+   {he:"לִפְנֵי יְיָ תִּטְהָרוּ",en:"before Hashem you will be pure.'\""},
+   {he:"וְהַכֹּהֲנִים וְהָעָם הָעוֹמְדִים בָּעֲזָרָה",en:"The Kohanim and the people [standing] in the Azara,",alts:["written","forgive","faces"]},
+   {he:"כְּשֶׁהָיוּ שׁוֹמְעִים שֵׁם הַמְּפֹרָשׁ",en:"when they heard the Shem HaMeforash"},
+   {he:"שֶׁהוּא יוֹצֵא מִפִּי כֹהֵן גָּדוֹל",en:"coming out of the [mouth] of the Kohen Gadol,",alts:["pure","forgive","standing"]},
+   {he:"הָיוּ כּוֹרְעִים וּמִשְׁתַּחֲוִים",en:"would kneel and bow down"},
+   {he:"וְנוֹפְלִים עַל פְּנֵיהֶם",en:"and fall on their [faces]",alts:["written","forgive","standing"]},
+   {he:"וְאוֹמְרִים",en:"and say:"},
+   {he:"בָּרוּךְ שֵׁם כְּבוֹד מַלְכוּתוֹ לְעוֹלָם וָעֶד",en:"\"[Blessed] is the Name of His glorious kingdom forever and ever.\"",alts:["Written","Standing","Faces"]}]}
+ ]}
+];
+
+/* ===== engine ===== */
+const app=document.getElementById("app"),$=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PRAISE=["Awesome!","Great job!","You got it!","Yasher koach!","Super!"],pr=()=>PRAISE[Math.random()*PRAISE.length|0];
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+const word=p=>(p.en.match(/\[([^\]]+)\]/)||[])[1];
+const plain=p=>p.en.replace(/\[|\]/g,"");
+const showEn=p=>esc(p.en).replace(/\[([^\]]+)\]/,"<b>$1</b>");
+const blankEn=p=>esc(p.en).replace(/\[[^\]]+\]/,'<span class="blank">?</span>');
+let VOICE=null;const pickV=()=>{const v=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(x=>/^en(-|_)US/i.test(x.lang));VOICE=v.find(x=>/natural|premium|enhanced|samantha|aria|jenny/i.test(x.name))||v[0]||null};
+if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
+const speak=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/["']/g,""));u.lang="en-US";u.rate=.88;if(VOICE)u.voice=VOICE;speechSynthesis.speak(u)};
+const sayBtn=(t,l)=>`<button class="saybtn" data-say="${esc(t)}" aria-label="${esc(l||"Read aloud")}">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)});
+let stars={};try{stars=JSON.parse(localStorage.getItem("yoma6-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("yoma6-stars",JSON.stringify(stars))}catch(e){}};
+/* typed answers: exact = 2, one letter off on a longer word = 1 (counted, spelling shown), else 0 */
+const lev=(a,b)=>{const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const typedOK=(g,w)=>{g=g.toLowerCase().replace(/[^a-z]/g,"");w=w.toLowerCase();return g===w?2:(w.length>=7&&lev(g,w)===1?1:0)};
+const STATIONS=MISHNAYOS.flatMap(m=>m.sections.map((s,si)=>({m,s,key:m.id+"-"+si})));
+
+function home(){toTop();
+  app.innerHTML=`<div class="guide"><div class="face">📜</div><div class="bubble">Hi Rafael! This is <b>Yoma Perek 6</b>. Learn each part of the mishnah, play the games, then practice the worksheet. Every new mishnah you learn in class gets added here!</div></div>
+  <div class="row"><h1>Yoma Perek 6</h1><span class="pill">${MISHNAYOS.length} mishnah${MISHNAYOS.length>1?"yos":""}</span></div>
+  ${MISHNAYOS.map(m=>`<h2 class="mhead">${m.title}: ${m.sub}</h2><div class="stations">
+   ${STATIONS.filter(x=>x.m===m).map(x=>{const i=STATIONS.indexOf(x);return `<button class="station" data-i="${i}"><div class="ico" aria-hidden="true">${x.s.ico}</div><div class="txt"><h3>${x.s.name}</h3><small>${x.s.phrases.length} phrases · learn and play</small></div><span class="stars" aria-label="${stars[x.key]||0} of 3 stars">${starStr(stars[x.key]||0)}</span></button>`}).join("")}
+   <button class="station final" data-ws="${m.id}"><div class="ico">✏️</div><div class="txt"><h3>Worksheet practice: ${m.title}</h3><small>Type the missing words, just like Rabbi Morris's sheet</small></div>${stars["ws-"+m.id]?`<span class="stars">${starStr(stars["ws-"+m.id])}</span>`:""}</button></div>`).join("")}
+  ${MISHNAYOS.length>1?`<div class="stations"><button class="station final" id="perek"><div class="ico">🏆</div><div class="txt"><h3>Whole Perek Review</h3><small>Every missing word from every mishnah so far</small></div>${stars.perek?`<span class="stars">${starStr(stars.perek)}</span>`:""}</button></div>`:""}`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  app.querySelectorAll(".station[data-ws]").forEach(b=>b.onclick=()=>{const m=MISHNAYOS.find(x=>x.id===b.dataset.ws);sheet(m.sections.flatMap(s=>s.phrases),"ws-"+m.id,m.title)});
+  if($("perek"))$("perek").onclick=()=>sheet(MISHNAYOS.flatMap(m=>m.sections.flatMap(s=>s.phrases)),"perek","Whole Perek");
+}
+
+/* learn: 3 or 4 phrases per card, in order */
+function learn(si,ci){toTop();const X=STATIONS[si],P=X.s.phrases,per=4,cards=Math.ceil(P.length/per),chunk=P.slice(ci*per,ci*per+per);
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${X.s.ico} ${X.m.title}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">📜</div><div class="bubble">Read the Hebrew, then the English. Tap 🔊 to hear it. The <b>underlined</b> word is the one on the worksheet!</div></div>`:""}
+  <div class="panel pop"><h2>${X.s.name}</h2>
+   ${chunk.map(p=>`<div class="phr"><div class="hbig" lang="he">${p.he}</div><div class="en"><span>${showEn(p)}</span>${sayBtn(plain(p),"Read the English")}</div></div>`).join("")}
+   <div class="dots" aria-hidden="true">${[...Array(cards)].map((_,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button><button class="btn" id="next">${ci===cards-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(si,ci-1);$("next").onclick=()=>ci<cards-1?learn(si,ci+1):play(si);
+}
+
+/* games: missing word for every blank, meaning for 4 phrases, one order puzzle */
+function play(si){const X=STATIONS[si],P=X.s.phrases;let ai=0,mist=0;
+  const blanks=P.filter(word),uniq=P.filter((p,i)=>P.findIndex(q=>q.he===p.he)===i);
+  const steps=[...shuffle(blanks).map(p=>({t:"miss",p})),...shuffle(uniq).slice(0,4).map(p=>({t:"mean",p}))];
+  let st=0;for(let tries=0;tries<20;tries++){st=Math.random()*(P.length-3)|0;const w=P.slice(st,st+4);if(new Set(w.map(x=>x.he)).size===4)break}
+  steps.push({t:"order",w:P.slice(st,st+4)});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${X.s.ico} Game ${ai+1} / ${steps.length}</span></div>
+   <div class="bar" aria-hidden="true"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><div id="body" style="display:flex;flex-direction:column;gap:12px"></div><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+   $("back").onclick=home;$("go").onclick=next;return $("body")}
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false;$("go").focus()};
+  const tried=new Set();
+  function choose(d,opts,isRight,onWrong,onRight){let over=false;d.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(over)return;const k=+b.dataset.k;
+    if(isRight(k)){over=true;b.classList.add("ok");onRight();ready()}else{if(!tried.has(b)){mist++;tried.add(b)}b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);onWrong(k)}})}
+  function step(){const s=steps[ai],d=frame();tried.clear();
+    if(s.t==="miss"){const w=word(s.p),opts=shuffle([w,...s.p.alts]);
+      d.innerHTML=`<span class="tag">Which word is missing?</span><p class="hq" lang="he">${s.p.he}</p><p class="q">${blankEn(s.p)}</p>
+       <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span>${esc(o)}</span></button>`).join("")}</div>`;
+      choose(d,opts,k=>opts[k]===w,k=>fb(false,`Not "${esc(opts[k])}". Look at the Hebrew again and try!`),()=>{fb(true,`✅ ${pr()} ${showEn(s.p)}`);speak(plain(s.p))})}
+    if(s.t==="mean"){const others=shuffle(uniq.filter(q=>q.he!==s.p.he&&plain(q)!==plain(s.p))).slice(0,2),opts=shuffle([s.p,...others]);
+      d.innerHTML=`<span class="tag">What does it mean?</span><p class="hq" lang="he">${s.p.he}</p>
+       <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}"><span>${esc(plain(o))}</span></button>`).join("")}</div>`;
+      choose(d,opts,k=>opts[k]===s.p,k=>fb(false,`That one means <b>${esc(opts[k].he)}</b>. Try again!`),()=>{fb(true,`✅ ${pr()}`);speak(plain(s.p))})}
+    if(s.t==="order"){const sh=shuffle(s.w.map((p,i)=>i));let sel=[];
+      d.innerHTML=`<span class="tag">Put it in order</span><p class="q">Tap the phrases in the order of the mishnah. Tap again to undo.</p>
+       <div class="ordl">${sh.map(i=>`<button class="opt" data-k="${i}"><span class="hb2" lang="he">${s.w[i].he}</span><span><span class="num"></span>${esc(plain(s.w[i]))}</span></button>`).join("")}</div>
+       <button class="btn" id="chk" disabled>Check</button>`;
+      const bs=[...d.querySelectorAll(".opt")],draw=()=>{bs.forEach(b=>{const p=sel.indexOf(+b.dataset.k);b.querySelector(".num").textContent=p>=0?p+1:"";b.classList.toggle("pick",p>=0)});$("chk").disabled=sel.length!==s.w.length};
+      let over=false;bs.forEach(b=>b.onclick=()=>{if(over)return;const k=+b.dataset.k,p=sel.indexOf(k);p>=0?sel.splice(p):sel.push(k);draw()});
+      $("chk").onclick=()=>{if(sel.every((k,i)=>k===i)){over=true;bs.forEach(b=>b.classList.add("ok"));$("chk").hidden=true;fb(true,`✅ ${pr()} That's the order of the mishnah!`);ready()}
+        else{mist++;const bad=sel.findIndex((k,i)=>k!==i);fb(false,`Phrases 1 to ${bad} are right${bad===0?"... wait, start again from the first one":""}. Fix the rest and check again!`);sel=sel.slice(0,bad);draw()}}}
+  }
+  function finish(){const stv=mist<=1?3:mist<=4?2:1;stars[X.key]=Math.max(stars[X.key]||0,stv);save();toTop();
+    const nx=si<STATIONS.length-1&&STATIONS[si+1].m===X.m;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars" aria-label="${stv} of 3 stars">${starStr(stv)}</div>
+     <h2>${X.s.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all!":"Mistakes: "+mist+(stv<3?". Play again for 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nx?"Next part →":"Worksheet practice ✏️"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(si);$("map").onclick=home;
+    $("on").onclick=()=>nx?learn(si+1,0):sheet(X.m.sections.flatMap(s=>s.phrases),"ws-"+X.m.id,X.m.title)}
+  step();
+}
+
+/* worksheet: type the missing English word, like the real sheet */
+function sheet(all,key,title,only){
+  const list=only||all.filter(word);let i=0,right=0;const missed=[];
+  function ask(){const p=list[i];toTop();let done=false;
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">✏️ ${title}: ${i+1} / ${list.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar" aria-hidden="true"><i style="width:${i/list.length*100}%"></i></div>
+    <div class="panel pop"><span class="tag">Write the missing word</span><p class="hq" lang="he">${p.he}</p><p class="q">${blankEn(p)}</p>
+     <label for="ti" style="font-weight:800">The missing word:</label>
+     <input class="type" id="ti" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+     <button class="btn" id="tc">Check</button><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===list.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;const inp=$("ti");
+    const check=()=>{if(done||!inp.value.trim())return;done=true;inp.disabled=true;$("tc").hidden=true;const r=typedOK(inp.value,word(p)),f=$("fb");
+      if(r){right++;f.className="fb ok";f.innerHTML=(r===1?`✅ Counted! The spelling is <b>${esc(word(p))}</b>. `:`✅ ${pr()} `)+showEn(p)}
+      else{missed.push(p);f.className="fb no";f.innerHTML=`The word is <b>${esc(word(p))}</b>: ${showEn(p)}`}
+      speak(plain(p));$("go").hidden=false;$("go").focus()};
+    $("tc").onclick=check;inp.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();check()}};
+    $("go").onclick=()=>{i++;i<list.length?ask():end()};setTimeout(()=>inp.focus(),80)}
+  function end(){toTop();const pct=Math.round(right/list.length*100),stv=pct>=90?3:pct>=70?2:1;
+    if(!only){stars[key]=Math.max(stars[key]||0,stv);save()}
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars" aria-label="${stv} of 3 stars">${starStr(stv)}</div>
+    <div class="huge">${right} / ${list.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You know the whole sheet!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Words to practice:</h3><ul class="miss">${missed.map(p=>`<li><b lang="he" class="hb">${p.he}</b>${showEn(p)}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button>${missed.length?`<button class="btn" id="miss">Practice only these (${missed.length})</button>`:""}<button class="btn ${missed.length?"soft":""}" id="again">Do it again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=()=>sheet(all,key,title);if(missed.length)$("miss").onclick=()=>sheet(all,key,title,missed)}
+  ask();
+}
+home();
+</script>
+</body></html>
