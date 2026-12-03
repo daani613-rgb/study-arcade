@@ -55,13 +55,10 @@ footer{color:var(--muted);font-size:.9rem;font-weight:700;border-top:1.5px solid
 </div>
 
 <script>
-/* newest first. kind: "stars" = {levelId:stars}, "xp" = {xp, done:{}}, "lessons" = {done:{}, best} */
+/* newest first. kind: "stars" = {levelId:stars}, "xp" = {xp, done:{}}, "lessons" = {done:{}, best}, "sie" = hub card summing parts [[key,total]] (SIE chapters live in games/sie.html) */
 const GAMES=[
- {file:"games/sie-ch8.html",title:"SIE Ch.8: Hedge Funds",subject:"Finance",topic:"FINRA SIE 2.1.8: Hedge funds, minimum investment, partnership structure, private equity, generally illiquid",age:"Adult",icon:"🛡️",c:"#3b4a6b",added:"2026-12-03",key:"sie-ch8",kind:"lessons",total:8},
-  {file:"games/sie-ch7.html",title:"SIE Ch.7: REITs",subject:"Finance",topic:"FINRA SIE 2.1.7: Real estate investment trusts",age:"Adult",icon:"🏢",c:"#2f5d62",added:"2026-12-03",key:"sie-ch7",kind:"lessons",total:8},
-  {file:"games/sie-ch6.html",title:"SIE Ch.6: Direct Participation Programs",subject:"Finance",topic:"FINRA SIE 2.1.6: limited partnerships, tenants in common (TIC), pass-through tax, K-1, loss limits, unlisted and illiquid, Rule 2310",age:"Adult",icon:"🤝",c:"#4a3b7a",added:"2026-12-01",key:"sie-ch6",kind:"lessons",total:7},
- {file:"games/sie-ch5.html",title:"SIE Ch.5: Municipal Fund Securities",subject:"Finance",topic:"FINRA SIE 2.1.5: 529 savings and prepaid tuition plans, ABLE accounts, LGIPs, owner vs. beneficiary, tax advantages, direct or adviser sold",age:"Adult",icon:"🎓",c:"#1f5f5b",added:"2026-12-01",key:"sie-ch5",kind:"lessons",total:10},
- {file:"games/yoma6.html",title:"Yoma Perek 6",subject:"Mishnayos",topic:"Growing game for the new perek. Now: Mishnah 6:2, the viduy over the goat to Azazel",age:"Age 9",icon:"📜",c:"#5a3e8a",added:"2026-11-30",key:"yoma6-stars",kind:"stars",total:3},
+ {file:"games/sie.html",title:"SIE Exam Prep",subject:"Finance",topic:"FINRA SIE: all chapters in one place, in outline order (8 so far)",age:"Adult",icon:"📈",c:"#2f5d62",added:"2026-12-03",key:"sie",kind:"sie",parts:[["sie-ch1",8],["sie-ch2",11],["sie-ch3",10],["sie-ch4",10],["sie-ch5",10],["sie-ch6",7],["sie-ch7",8],["sie-ch8",8]],total:72},
+   {file:"games/yoma6.html",title:"Yoma Perek 6",subject:"Mishnayos",topic:"Growing game for the new perek. Now: Mishnah 6:2, the viduy over the goat to Azazel",age:"Age 9",icon:"📜",c:"#5a3e8a",added:"2026-11-30",key:"yoma6-stars",kind:"stars",total:3},
  {file:"games/aron-david-quiz.html",title:"David Brings the Aron: Test",subject:"Navi",topic:"Test on the notes: the first trip, the 5 mistakes, Uzza and Oved Edom, the second trip, Michal, and the mussar",age:"Age 13",icon:"📜",c:"#7a4b12",added:"2026-11-29",key:"aron-david-quiz",kind:"stars",total:5},
  {file:"games/shmos10.html",title:"Shmos 10 Quest",subject:"Chumash",topic:"Shmos Perek 10 Test: Arbeh and Choshech",age:"Age 9",icon:"🦗",c:"#2f6b3a",added:"2026-11-25",key:"shmos10-stars",kind:"stars",total:5},
  {file:"games/soundalike.html",title:"Sound-Alike Spelling",subject:"English",topic:"Spelling test words that sound the same (wait/weight, heel/heal...) plus a sentence coach for the homework page",age:"Age 9",icon:"🦉",c:"#6a3fb5",added:"2026-11-24",key:"soundalike-stars",kind:"stars",total:5},
@@ -72,12 +69,8 @@ const GAMES=[
  {file:"games/story-papers-quiz.html",title:"The Story Papers: Every Line",subject:"English",topic:"Study mode plus a quiz on every line of the 3 Literary Elements papers",age:"Age 13",icon:"📝",c:"#8a3b12",added:"2026-11-17",key:"story-papers",kind:"stars",total:3},
  {file:"games/literary-master-quiz.html",title:"Literary Elements: Master Quiz",subject:"English",topic:"Every idea on the worksheet plus personification, with brand-new examples",age:"Age 13",icon:"🧠",c:"#5b3c8f",added:"2026-11-17",key:"lit-master-quiz",kind:"stars",total:7},
  {file:"games/literary-elements-quiz.html",title:"Literary Elements: The Hard Quiz",subject:"English",topic:"The Pedestrian, The Letter A, All Summer in a Day: setting, conflict, plot, theme, symbols",age:"Age 13",icon:"📚",c:"#2f4b8f",added:"2026-11-17",key:"lit-elements-quiz",kind:"stars",total:3},
- {file:"games/sie-ch4.html",title:"SIE Ch.4: Packaged Products",subject:"Finance",topic:"FINRA SIE 2.1.4: mutual funds, closed-end funds, UITs, NAV, loads, share classes, breakpoints, variable annuities",age:"Adult",icon:"🧺",c:"#7a4b12",added:"2026-11-17",key:"sie-ch4",kind:"lessons",total:10},
- {file:"games/sie-ch3.html",title:"SIE Ch.3: Options",subject:"Finance",topic:"FINRA SIE 2.1.3: calls, puts, premium, moneyness, exercise, strategies, OCC, ODD",age:"Adult",icon:"📈",c:"#5b3a8c",added:"2026-11-16",key:"sie-ch3",kind:"lessons",total:10},
  {file:"games/abc123.html",title:"Animal Friends ABC 123",subject:"English",topic:"Letters A to Z and numbers 1 to 10 with animal friends: free play, a counting pond, and a bunny who asks for help",age:"Age 3",icon:"🦉",c:"#2f8fe0",added:"2026-11-16",key:"abc123-stars",kind:"stars",total:2},
  {file:"games/samuel-4-5-hard-quiz.html",title:"Shmuel Bet 4 and 5: The Hard Quiz",subject:"Navi",topic:"Perakim ד and ה together: 33 tough questions, ordering, sorting, and choose-all-that-apply",age:"Age 13",icon:"🎯",c:"#8a5a2b",added:"2026-11-15",key:"sam45-quiz",kind:"stars",total:2},
- {file:"games/sie-ch2.html",title:"SIE Ch.2: Debt Instruments",subject:"Finance",topic:"FINRA SIE 2.1.2: bonds, yields, ratings, Treasuries, agencies, munis, money market",age:"Adult",icon:"🏦",c:"#1d4e89",added:"2026-11-16",key:"sie-ch2",kind:"lessons",total:11},
- {file:"games/sie-ch1.html",title:"SIE Ch.1: Equity Securities",subject:"Finance",topic:"FINRA SIE 2.1.1: common and preferred stock, rights, warrants, ADRs, Rule 144",age:"Adult",icon:"📈",c:"#0f6b5c",added:"2026-11-15",key:"sie-ch1",kind:"lessons",total:8},
  {file:"games/netilas.html",title:"The Netilas Yadayim Files",subject:"Halacha",topic:"Hilchos Netilas Yadayim, pages 57-64",age:"Age 13",icon:"🙌",c:"#1c8fb0",added:"2026-11-12",key:"ny-files",kind:"xp",total:5},
  {file:"games/megadata-interview.html",title:"Megadata Interview Quest",subject:"Job interview",topic:"Implementation Specialist: nursing-home data, PBJ, HPRD, integrations, HIPAA",age:"Adult",icon:"💼",c:"#0f6e64",added:"2026-11-12",key:"mdq-stars-v1",kind:"stars",total:6},
  {file:"games/kingdavid.html",title:"The King David Files",subject:"Navi",topic:"Shmuel Bet, perek ה: David crowned, Yerushalayim, the Plishtim",age:"Age 13",icon:"⭐",c:"#7a3cff",added:"2026-11-11",key:"kd-files",kind:"xp",total:5},
@@ -87,7 +80,9 @@ const GAMES=[
  {file:"games/explorer.html",title:"Explorer Academy",subject:"Social Studies",topic:"Maps, continents, regions, where people live",age:"Age 9",icon:"🗺️",c:"#2f8fd6",added:"2026-11-09",key:"explorer-stars",kind:"stars",total:5}
 ];
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
-function progress(g){const d=read(g.key);if(!d)return null;
+function progress(g){
+  if(g.kind==="sie"){let n=0,any=false;g.parts.forEach(([k,t])=>{const d=read(k);if(d){any=true;n+=Math.min(t,Object.keys(d.done||{}).length)}});return any?{n,label:`${n}/${g.total} lessons · ${g.parts.length} chapters`}:null}
+  const d=read(g.key);if(!d)return null;
   if(g.kind==="lessons"){const n=Object.keys(d.done||{}).length;return{n,label:`${n}/${g.total} lessons`+(d.best!=null?` · exam best ${d.best}%`:"")}}
   if(g.kind==="xp"){const n=Object.keys(d.done||{}).length;return{n,label:`${n}/${g.total} episodes · ${d.xp||0} XP`}}
   const n=Object.values(d).filter(v=>v>0).length,st=Object.values(d).reduce((a,b)=>a+(+b||0),0);return{n,label:`${n}/${g.total} done · ${st}⭐`}}

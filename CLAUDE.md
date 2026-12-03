@@ -19,3 +19,7 @@
 ## Growing games (one perek, added to over time)
 - `games/yoma6.html` (Yoma Perek 6): add each new mishnah as one object in the `MISHNAYOS` array (format explained in the comment above it). Stations, worksheet practice and the Whole Perek Review build themselves. Then update `total` for its entry in `index.html` to (number of sections + number of mishnayos + 1 if more than one mishnah).
 - "Which word is missing" wrong choices (`alts`) must not fit the sentence grammatically; prefer other blank words from the sheet.
+
+## SIE chapters (one hub)
+- All SIE chapters live behind ONE card on the home page: `games/sie.html` (the SIE hub). Do not add SIE chapters to the `GAMES` array as separate cards.
+- New chapter: build `games/sie-chN.html` (its back link goes to `sie.html`), then add one row to `SECTIONS` in `games/sie.html` (in outline order; move the `next` placeholder forward), and in `index.html` update the hub entry: add `["sie-chN",lessons]` to `parts`, update `total`, the count in `topic`, and `added`.
