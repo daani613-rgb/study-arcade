@@ -34,7 +34,7 @@ h2{font-size:1.15rem;font-weight:800}
 .code{color:var(--muted);font-weight:700;font-size:.85rem}
 .prog{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
 .prog .bar{flex:1;max-width:140px;height:6px}
-.soon{border-style:dashed;opacity:.85}
+.soon{border-style:dashed}
 .soon .num{background:var(--accent-soft)}
 .lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;min-height:44px;display:inline-flex;align-items:center;border-radius:999px;background:rgba(20,20,40,.88);color:#fff;text-decoration:none}
 .lib-back:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -61,8 +61,9 @@ const SECTIONS=[
   {file:"sie-ch5.html",n:5,title:"Municipal Fund Securities",code:"2.1.5",key:"sie-ch5",total:10,c:"#1f5f5b"},
   {file:"sie-ch6.html",n:6,title:"Direct Participation Programs",code:"2.1.6",key:"sie-ch6",total:7,c:"#4a3b7a"},
   {file:"sie-ch7.html",n:7,title:"REITs",code:"2.1.7",key:"sie-ch7",total:8,c:"#2f5d62"},
-  {file:"sie-ch8.html",n:8,title:"Hedge Funds",code:"2.1.8",key:"sie-ch8",total:8,c:"#3b4a6b"}
- ],next:{n:9,title:"Exchange-Traded Products",code:"2.1.9"}}
+  {file:"sie-ch8.html",n:8,title:"Hedge Funds",code:"2.1.8",key:"sie-ch8",total:8,c:"#3b4a6b"},
+  {file:"sie-ch9.html",n:9,title:"Exchange-Traded Products",code:"2.1.9",key:"sie-ch9",total:8,c:"#1f5a7a"}
+ ],next:{n:10,title:"Investment Risks",code:"2.2"}}
 ];
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 const all=SECTIONS.flatMap(s=>s.chapters);
