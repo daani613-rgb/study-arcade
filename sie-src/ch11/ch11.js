@@ -1,0 +1,332 @@
+/* Chapter 11: Orders and Strategies (v1). Claim IDs refer to LEDGER11.md. */
+const T=(en,he,ex,c)=>[en,he,ex,c];
+const Q=(en,he,o,why,c)=>({en,he,o,a:0,why,c});
+module.exports={
+id:"sie-ch11",
+section:"3.1.1",
+title:"Chapter 11: Orders and Strategies",
+heTitle:"פרק 11: פקודות ואסטרטגיות",
+lessons:[
+/* ---------------- l1 ---------------- */
+{id:"l1",en:"Buy and sell, bid and ask",he:"קנייה ומכירה, bid ו-ask",
+story:[
+{he:"בשוק של יד שנייה מוכר אומר \"אני מוכר ב-105\", וקונה אומר \"אני קונה ב-100\". בבורסה זה בדיוק אותו דבר, רק עם שמות:<br>• <b>bid</b>: המחיר שקונה מוכן לשלם (100).<br>• <b>ask</b>: המחיר שמוכר מוכן לקבל (105). נקרא גם <b>offer</b>.",c:["C1","C3","C4"]},
+{he:"הפער ביניהם הוא <b>המרווח</b> (<span class=en>spread</span>).<br>ומי משלם מה? לקוח שקונה עכשיו (בפקודת שוק, שיעור 2) משלם את ה-<b>ask</b> (הגבוה). לקוח שמוכר עכשיו מקבל את ה-<b>bid</b> (הנמוך).<br>דוגמה: 100 מניות. הציטוט: <bdi dir=ltr style='white-space:nowrap'>bid 10.00 / ask 10.05</bdi>.<br>שלב 1: קונים: 100 × 10.05 = 1,005.<br>שלב 2: מוכרים מיד: 100 × 10.00 = 1,000.<br>שלב 3: המרווח עלה 5 דולר.",c:["C2","C5","C70"]},
+{he:"מי עומד מאחורי ה-bid וה-ask? לרוב <b>עושה שוק</b> (<span class=en>market maker</span>): דילר שמוכן כל הזמן גם לקנות וגם למכור, ומצטט את שני המחירים. הוא מקווה להרוויח מהמרווח.",c:["C13","C14","C15","C17"]},
+{he:"<b>NBBO</b> (<span class=en>national best bid and offer</span>): ה-bid הכי גבוה וה-offer הכי נמוך מכל השווקים יחד. מרווח רחב עולה למשקיע כסף, והוא נפוץ בניירות לא נזילים.",c:["C18","C19","C6","C7"]}
+],
+terms:[
+T("Bid","bid (מחיר קנייה)","המחיר הכי גבוה שקונה מוכן לשלם; לקוח שמוכר מקבל אותו.",["C1","C5"]),
+T("Ask (offer)","ask (מחיר מכירה)","המחיר הכי נמוך שמוכר מוכן לקבל; לקוח שקונה משלם אותו.",["C1","C3","C5"]),
+T("Spread","מרווח","הפער בין ה-bid ל-ask.",["C2"]),
+T("Market maker","עושה שוק","דילר שמצטט כל הזמן מחיר קנייה ומחיר מכירה.",["C13","C14"]),
+T("NBBO","ה-bid וה-offer הטובים ביותר בארה״ב","ה-bid הכי גבוה וה-offer הכי נמוך מכל השווקים.",["C18","C19"])
+],
+checks:[
+Q("A stock is quoted 25.10 bid, 25.15 ask. At about what price will a customer's market order to BUY fill?","מניה מצוטטת <bdi dir=ltr>25.10 bid / 25.15 ask</bdi>. בערך באיזה מחיר תתבצע פקודת שוק של לקוח לקנות?",
+[["$25.15","$25.15"],["$25.10","$25.10"],["$25.125","$25.125"],["$25.05","$25.05"]],
+"לקוח שקונה משלם בערך את ה-ask, המחיר הגבוה: 25.15.",["C5","A9"]),
+Q("Who typically quotes both a bid and an ask in a stock and stands ready to trade at those prices?","מי בדרך כלל מצטט גם bid וגם ask במניה ומוכן לסחור במחירים האלה?",
+[["A market maker","עושה שוק"],["A retail customer","לקוח קמעונאי"],["The issuing company","החברה המנפיקה"],["A transfer agent","סוכן העברות"]],
+"עושה שוק הוא דילר שמצטט כל הזמן שני צדדים: מחיר קנייה ומחיר מכירה.",["C13","C14","C15"]),
+Q("Which kind of security tends to have a wider bid-ask spread?","לאיזה סוג נייר ערך נוטה להיות מרווח רחב יותר?",
+[["A thinly traded, illiquid one","נייר שנסחר מעט ואינו נזיל"],["A large stock traded all day","מניה גדולה שנסחרת כל היום"],["A widely held index ETF","ETF על מדד שמוחזק בידי רבים"],["A heavily traded Treasury issue","אג״ח של האוצר האמריקאי שנסחרת הרבה"]],
+"השקעות לא נזילות נוטות למרווח רחב יותר, וזה מייקר את הקנייה והמכירה.",["C7","C6"])
+]},
+/* ---------------- l2 ---------------- */
+{id:"l2",en:"Market and limit orders; day and GTC",he:"פקודת שוק ופקודה מוגבלת; ליום ועד ביטול",
+story:[
+{he:"אתם רוצים לקנות <b>עכשיו</b>, לא משנה בדיוק המחיר: <b>פקודת שוק</b> (<span class=en>market order</span>). היא מתבצעת מהר, במחיר הזמין הטוב ביותר. כמעט בטוח שתתבצע, אבל <b>המחיר לא מובטח</b>, ובשוק מהיר הוא יכול להיות שונה מהמחיר האחרון שראיתם.",c:["A5","A6","A7","A8","A10"]},
+{he:"אתם רוצים <b>מחיר</b> מסוים, גם אם צריך לחכות: <b>פקודה מוגבלת</b> (<span class=en>limit order</span>).<br>• <b>buy limit</b>: קונה רק במחיר שקבעתם <b>או נמוך ממנו</b>.<br>• <b>sell limit</b>: מוכרת רק במחיר שקבעתם <b>או גבוה ממנו</b>.<br>המחיר מובטח, אבל <b>הביצוע לא</b>: אם השוק לא מגיע, היא לא מתבצעת.",c:["A12","A13","A14","A16","A17"]},
+{he:"דוגמה: המניה ב-48, ואתם שמים buy limit ב-45.<br>שלב 1: 48 גבוה מ-45, אז עכשיו היא לא מתבצעת.<br>שלב 2: היא תתבצע רק אם המחיר יורד ל-45 או פחות.<br>שלב 3: אם המחיר יורד רק ל-45.50 ועולה חזרה, היא לא מתבצעת בכלל.",c:["A84","A85"]},
+{he:"ולכמה זמן הפקודה בתוקף?<br>• <b>פקודה ליום</b> (<span class=en>day order</span>): פגה בסוף יום המסחר אם לא בוצעה.<br>• <b>עד ביטול</b> (<span class=en>good-til-canceled, GTC</span>): נשארת עד שמתבצעת או שמבטלים אותה. בפועל חברות רבות קובעות לה תקרת זמן.",c:["A51","A52","A53","A54","A55"]},
+{he:"עוד שלוש הוראות, רק להכיר:<br>• <b>IOC</b> (<span class=en>immediate-or-cancel</span>): לבצע מיד כמה שאפשר, והשאר מבוטל.<br>• <b>FOK</b> (<span class=en>fill-or-kill</span>): הכל מיד, או כלום.<br>• <b>AON</b> (<span class=en>all-or-none</span>): הכל או כלום, בלי חובה שיהיה מיד.",c:["A58","A59","A60"]}
+],
+terms:[
+T("Market order","פקודת שוק","מתבצעת מהר במחיר הזמין הטוב ביותר; המחיר לא מובטח.",["A5","A7"]),
+T("Limit order","פקודה מוגבלת","מתבצעת רק במחיר שנקבע או טוב ממנו; הביצוע לא מובטח.",["A12","A16"]),
+T("Buy limit","פקודת קנייה מוגבלת","קונה רק במחיר שנקבע או נמוך ממנו.",["A13"]),
+T("Sell limit","פקודת מכירה מוגבלת","מוכרת רק במחיר שנקבע או גבוה ממנו.",["A14"]),
+T("Day order","פקודה ליום","פגה בסוף יום המסחר אם לא בוצעה.",["A51","A52"]),
+T("Good-til-canceled (GTC)","עד ביטול","בתוקף עד שמתבצעת או שמבטלים אותה.",["A53"]),
+T("Fill-or-kill (FOK)","הכל מיד או כלום","חייבת להתבצע מיד ובמלואה, אחרת מבוטלת.",["A59","A61"]),
+T("Immediate-or-cancel (IOC)","מיד או ביטול","מה שאפשר מתבצע מיד, והשאר מבוטל.",["A58"]),
+T("All-or-none (AON)","הכל או כלום","מתבצעת רק במלואה, בלי חובה שיהיה מיד.",["A60"])
+],
+checks:[
+Q("A stock trades at $62. A customer enters a sell limit at $65. When can the order fill?","מניה נסחרת ב-62 דולר. לקוח נותן פקודת מכירה מוגבלת ב-65. מתי הפקודה יכולה להתבצע?",
+[["Only at $65 or higher","רק ב-65 או יותר"],["Right away at $62","מיד ב-62"],["Only at $65 or lower","רק ב-65 או פחות"],["At the next day's open, at any price","בפתיחה של מחר, בכל מחיר"]],
+"פקודת מכירה מוגבלת מתבצעת רק במחיר שנקבע או גבוה ממנו. כרגע 62, אז היא מחכה.",["A14"]),
+Q("Which order type guarantees the price but not the execution?","איזו פקודה מבטיחה את המחיר, אבל לא את הביצוע?",
+[["A limit order","פקודה מוגבלת"],["A market order","פקודת שוק"],["A stop order","פקודת סטופ"],["A day market order","פקודת שוק ליום"]],
+"פקודה מוגבלת לא תתבצע במחיר גרוע מהגבול, אבל אולי לא תתבצע בכלל. פקודת שוק הפוכה: ביצוע כמעט בטוח, מחיר לא מובטח.",["A16","A7"]),
+Q("A customer's limit order was not filled by the close, and it expired. What time instruction did it most likely carry?","פקודה מוגבלת של לקוח לא בוצעה עד הסגירה, והיא פגה. איזו הוראת זמן הייתה לה כנראה?",
+[["A day order","פקודה ליום"],["Good-til-canceled","עד ביטול"],["All-or-none","הכל או כלום"],["Not held","not held (הנציג לא מחויב למחיר או לזמן)"]],
+"פקודה ליום פגה בסוף יום המסחר אם לא בוצעה. GTC נשארת עד ביצוע או ביטול.",["A52","A53"])
+]},
+/* ---------------- l3 ---------------- */
+{id:"l3",en:"Stop and stop-limit orders",he:"פקודות סטופ וסטופ לימיט",
+story:[
+{he:"קניתם מניה ב-50, והיא עכשיו ב-55. אתם רוצים להגן על עצמכם אם היא נופלת. שמים <b>פקודת סטופ</b> (<span class=en>stop order</span>, נקראת גם <span class=en>stop-loss</span>) למכירה ב-48.<br>כל עוד המניה מעל 48, לא קורה כלום. כשהמחיר <b>מגיע</b> ל-48, הפקודה <b>הופכת לפקודת שוק</b>.",c:["A19","A20","A25"]},
+{he:"איפה שמים כל אחת?<br>• <b>sell stop</b>: <b>מתחת</b> למחיר הנוכחי. משמשת להגביל הפסד על מניה שיש לכם.<br>• <b>buy stop</b>: <b>מעל</b> המחיר הנוכחי. משמשת למשל מי שמכר בחסר (מכר מניה ששאל; נלמד בשיעור 6) ורוצה להגביל הפסד אם המחיר עולה.<br>טריק: סטופ יושב בצד ה\"גרוע\" של המחיר (sell stop מתחת, buy stop מעל). limit יושב בצד ה\"טוב\".",c:["A22","A23","A24","A25","A26"]},
+{he:"הסכנה: מחיר הסטופ <b>לא מובטח</b>. ברגע שהפקודה הופכת לפקודת שוק, היא מתבצעת במחיר שיש באותו רגע.<br>דוגמה: sell stop ב-40. בלילה יוצאת חדשה רעה, והמניה <b>נפתחת ב-39</b> (קפיצה, <span class=en>gap</span>).<br>שלב 1: המחיר עבר את 40, הסטופ הופעל.<br>שלב 2: פקודת השוק מתבצעת בערך ב-39.<br>שלב 3: על 100 מניות: בערך 100 דולר פחות ממה שציפיתם.",c:["A27","A28","A29","A37","A38","A86","A87"]},
+{he:"<b>סטופ לימיט</b> (<span class=en>stop-limit order</span>): כשהמחיר מגיע לסטופ, היא הופכת ל<b>פקודה מוגבלת</b>, לא לפקודת שוק.<br>אותה דוגמה: סטופ 40, לימיט 39.50. המניה נפתחת ב-39.<br>שלב 1: הסטופ הופעל, ועכשיו יש פקודת מכירה מוגבלת ב-39.50.<br>שלב 2: 39 נמוך מ-39.50, אז <b>לא מתבצע כלום</b>. אם המניה ממשיכה לרדת, אתם עדיין מחזיקים אותה.",c:["A41","A42","A44","A88","A89"]},
+{he:"בשורה אחת: סטופ רגיל = ביצוע כמעט בטוח, מחיר לא בטוח. סטופ לימיט = מחיר מוגן, אבל אולי בלי ביצוע.",c:["A27","A44","A47"]}
+],
+terms:[
+T("Stop (stop-loss) order","פקודת סטופ","כשהמחיר מגיע למחיר הסטופ, היא הופכת לפקודת שוק.",["A19","A20"]),
+T("Sell stop","סטופ מכירה","נקבע מתחת למחיר הנוכחי; מגביל הפסד על מניה שמחזיקים.",["A23","A25"]),
+T("Buy stop","סטופ קנייה","נקבע מעל המחיר הנוכחי; למשל להגן על פוזיציית שורט.",["A22","A26"]),
+T("Stop-limit order","פקודת סטופ לימיט","כשהמחיר מגיע לסטופ, היא הופכת לפקודה מוגבלת; אולי לא תתבצע.",["A41","A42","A44"]),
+T("Stop price","מחיר הסטופ","המחיר שמפעיל את הפקודה; הוא לא מחיר הביצוע המובטח.",["A19","A27"]),
+T("Gap","קפיצת מחיר","תנועה חדה בלי מסחר באמצע, למשל בפתיחה אחרי חדשות.",["A38"])
+],
+checks:[
+Q("A stock trades at $30. Where is a sell stop order normally placed?","מניה נסחרת ב-30 דולר. איפה בדרך כלל שמים פקודת סטופ למכירה?",
+[["Below $30","מתחת ל-30"],["Above $30","מעל 30"],["Exactly at $30","בדיוק ב-30"],["At the prior day's high","בגבוה של אתמול"]],
+"סטופ למכירה נקבע מתחת למחיר הנוכחי, כדי לצאת אם המניה יורדת.",["A23"]),
+Q("What happens when the stop price of a stop order is reached?","מה קורה כשהמחיר מגיע למחיר הסטופ של פקודת סטופ?",
+[["It becomes a market order","היא הופכת לפקודת שוק"],["It becomes a limit order","היא הופכת לפקודה מוגבלת"],["It is canceled at once","היא מבוטלת מיד"],["It fills at exactly the stop price","היא מתבצעת בדיוק במחיר הסטופ"]],
+"פקודת סטופ הופכת לפקודת שוק. סטופ לימיט היא זו שהופכת לפקודה מוגבלת. המחיר לא מובטח.",["A20","A27"]),
+Q("A sell stop-limit has a stop of $25 and a limit of $24.75. The stock opens at $24.40. What happens?","לפקודת סטופ לימיט למכירה יש סטופ 25 ולימיט 24.75. המניה נפתחת ב-24.40. מה קורה?",
+[["It triggers but does not fill at $24.40","היא מופעלת, אבל לא מתבצעת ב-24.40"],["It fills at about $24.40","היא מתבצעת בערך ב-24.40"],["It fills at exactly $25","היא מתבצעת בדיוק ב-25"],["It never triggers at all","היא בכלל לא מופעלת"]],
+"שלב 1: המחיר עבר את 25, אז נוצרת פקודה מוגבלת ב-24.75. שלב 2: 24.40 נמוך מ-24.75, אז אין ביצוע עד שהמחיר יעלה ל-24.75 או יותר.",["A42","A44"])
+]},
+/* ---------------- l4 ---------------- */
+{id:"l4",en:"Discretionary and solicited orders",he:"פקודות בשיקול דעת; ביוזמת הנציג או הלקוח",
+story:[
+{he:"לקוח אומר לנציג: \"תקנה ותמכור בשבילי מה שאתה חושב שכדאי.\" הנציג בוחר מה, כמה ומתי, בלי לשאול אותו לפני כל עסקה. זה <b>מסחר בשיקול דעת</b> (<span class=en>discretionary trading</span>).",c:["A62"]},
+{he:"מה צריך כדי שזה יהיה מותר (כלל 3260 של FINRA)?<br>• <b>הרשאה בכתב מראש</b> מהלקוח, שמציינת את האדם או האנשים שמורשים לסחור.<br>• החברה <b>מאשרת בכתב</b> את החשבון.<br>• החברה <b>מאשרת בכתב</b>, בהקדם, כל פקודה בשיקול דעת.<br>• אסור לסחור בו יותר מדי, בגודל או בתדירות (<span class=en>churning</span>).",c:["A63","A64","A65","A66","A67"]},
+{he:"חריג חשוב: אם הלקוח כבר קבע <b>מה</b> לקנות ו<b>כמה</b>, והנציג בוחר רק את <b>המחיר והזמן</b>, זה <b>לא</b> נחשב שיקול דעת לפי הכלל. ההרשאה הזו בתוקף רק עד סוף אותו יום עסקים, אלא אם הלקוח כתב אחרת.<br>וכשהלקוח מחליט על כל עסקה בעצמו, החשבון <b>בלי שיקול דעת</b> (<span class=en>non-discretionary</span>).",c:["A68","A69","A74"]},
+{he:"<b>ביוזמת הנציג</b> (<span class=en>solicited</span>) מול <b>ביוזמת הלקוח</b> (<span class=en>unsolicited</span>):<br>• הנציג המליץ על העסקה: ביוזמת הנציג.<br>• הלקוח בא ואמר מה לקנות, בלי המלצה: ביוזמת הלקוח.<br>למה זה חשוב? חובת ההתאמה (<span class=en>suitability</span>) ו-Reg BI (Regulation Best Interest: חובה לפעול לטובת לקוח קמעונאי כשממליצים) חלות על <b>המלצות</b>.",c:["A75","A77","A78","A79"]},
+{he:"ולסמן עסקה שהנציג המליץ עליה כ\"ביוזמת הלקוח\" כדי לחמוק מבדיקה? זו הפרה של חובת ניהול הרשומות (books and records) של FINRA. מסחר בשיקול דעת בלי הרשאה אסור לגמרי.",c:["A81","A73"]}
+],
+terms:[
+T("Discretionary order","פקודה בשיקול דעת","הנציג בוחר את הנייר, הכמות או הכיוון בלי לשאול לפני העסקה.",["A62","A68"]),
+T("Non-discretionary account","חשבון בלי שיקול דעת","הלקוח מחליט על כל עסקה.",["A74"]),
+T("Written authorization","הרשאה בכתב","נדרשת מהלקוח לפני מסחר בשיקול דעת.",["A63","A64"]),
+T("Time and price discretion","שיקול דעת על זמן ומחיר","הלקוח קבע מה וכמה; הנציג בוחר רק מתי ובאיזה מחיר; עד סוף היום.",["A68","A69"]),
+T("Solicited trade","עסקה ביוזמת הנציג","עסקה שהנציג המליץ עליה.",["A75","A76"]),
+T("Unsolicited trade","עסקה ביוזמת הלקוח","הלקוח ביקש אותה בלי המלצה.",["A75"])
+],
+checks:[
+Q("A customer tells his rep, \"Buy 300 shares of XYZ today when you think the price is best.\" Under FINRA Rule 3260, what is this?","לקוח אומר לנציג: \"תקנה היום 300 מניות XYZ כשאתה חושב שהמחיר הכי טוב.\" לפי כלל 3260, מה זה?",
+[["Time and price discretion, not discretion","שיקול דעת על זמן ומחיר, לא שיקול דעת לפי הכלל"],["Full discretion that needs written authority","שיקול דעת מלא שדורש הרשאה בכתב"],["An unauthorized trade","עסקה בלי הרשאה"],["A solicited trade by definition","עסקה ביוזמת הנציג, מעצם ההגדרה"]],
+"הלקוח קבע מה וכמה. הנציג בוחר רק מחיר וזמן, וזה לא נחשב שיקול דעת לפי כלל 3260. ההרשאה הזו בתוקף עד סוף היום.",["A68","A69"]),
+Q("What must a firm have before a rep may trade in a customer's account with discretion?","מה החברה חייבת לפני שנציג יכול לסחור בחשבון של לקוח בשיקול דעת?",
+[["The customer's prior written authorization","הרשאה בכתב מראש מהלקוח"],["Only a verbal OK on each trade","רק אישור בעל פה על כל עסקה"],["Approval from the exchange","אישור מהבורסה"],["A minimum balance of $25,000","יתרה מינימלית של 25,000 דולר"]],
+"כלל 3260: הרשאה בכתב מראש מהלקוח, והחברה מאשרת את החשבון בכתב.",["A63","A64","A65"]),
+Q("A customer calls and asks to buy a stock the rep never mentioned. How is the trade classified?","לקוח מתקשר ומבקש לקנות מניה שהנציג אף פעם לא הזכיר. איך מסווגים את העסקה?",
+[["Unsolicited","ביוזמת הלקוח"],["Solicited","ביוזמת הנציג"],["Discretionary","בשיקול דעת"],["Riskless principal","צד ללא סיכון"]],
+"הלקוח יזם את העסקה בלי המלצה: ביוזמת הלקוח.",["A75"])
+]},
+/* ---------------- l5 ---------------- */
+{id:"l5",en:"Trade capacity: agency and principal",he:"תפקיד בעסקה: סוכן או צד",
+story:[
+{he:"שתי דרכים שבהן חברה יכולה לבצע לכם קנייה:<br>• היא מחפשת בשבילכם מוכר בשוק, ולוקחת <b>עמלה</b> (<span class=en>commission</span>). היא <b>ברוקר</b>, בתפקיד <b>סוכן</b> (<span class=en>agency</span>).<br>• היא מוכרת לכם מהמלאי <b>שלה</b>, ומרוויחה <b>תוספת מחיר</b> (<span class=en>markup</span>). היא <b>דילר</b>, בתפקיד <b>צד</b> (<span class=en>principal</span>).",c:["C26","C27","C28","C30","C31","C32"]},
+{he:"וכשהחברה <b>קונה מכם</b> למלאי שלה? היא משלמת קצת פחות ממחיר השוק: <b>הפחתת מחיר</b> (<span class=en>markdown</span>).<br>בדרך כלל בעסקה אחת יש תפקיד אחד: או עמלה, או תוספת מחיר, לא שניהם.",c:["C32","C33"]},
+{he:"איך יודעים? באישור העסקה (<span class=en>confirmation</span>, כלל 10b-10 של ה-SEC), שנשלח בכתב עד סיום העסקה. הוא חייב לציין אם החברה פעלה <b>כסוכן</b> או <b>כצד</b>, ובעסקת סוכן גם את העמלה.",c:["C34","C35","C36"]},
+{he:"כמה מותר לגבות? כלל 2121 של FINRA: מחיר <b>הוגן</b>. דוגמה: מחיר השוק 20.00, והדילר מוכר לכם ב-20.50.<br>שלב 1: תוספת: 20.50 − 20.00 = 0.50.<br>שלב 2: 0.50 ÷ 20.00 = 2.5%. מחשבים ממחיר השוק, לא מהמחיר שלכם.<br><b>מדיניות ה-5%</b> היא <b>קו מנחה, לא כלל</b>: גם תוספת של 5% או פחות יכולה להיות לא הוגנת.",c:["C43","C44","C46","C47","C50","C71"]},
+{he:"עוד שני מונחים:<br>• <b>צד ללא סיכון</b> (<span class=en>riskless principal</span>): החברה מקבלת פקודה, קונה כצד ומיד מוכרת לכם.<br>• <b>ביצוע מיטבי</b> (<span class=en>best execution</span>, כלל 5310): החברה חייבת לחפש בשקידה סבירה את השוק הטוב ביותר בשבילכם, גם כסוכן וגם כצד.",c:["C40","C60","C63"]}
+],
+terms:[
+T("Agency (broker) capacity","תפקיד סוכן (ברוקר)","החברה מבצעת בשביל הלקוח ומקבלת עמלה.",["C26","C28","C30"]),
+T("Principal (dealer) capacity","תפקיד צד (דילר)","החברה קונה או מוכרת מהחשבון שלה ומרוויחה מתוספת מחיר או מהפחתת מחיר.",["C27","C28","C31"]),
+T("Markup","תוספת מחיר","מה שדילר מוסיף למחיר השוק כשהוא מוכר ללקוח.",["C32","C50"]),
+T("Markdown","הפחתת מחיר","מה שדילר מוריד ממחיר השוק כשהוא קונה מלקוח.",["C32","C72"]),
+T("5% Policy","מדיניות ה-5%","קו מנחה של FINRA להוגנות; לא כלל, ולא תקרה.",["C46","C47"]),
+T("Best execution","ביצוע מיטבי","שקידה סבירה למצוא את השוק הטוב ביותר ללקוח.",["C60","C63"])
+],
+checks:[
+Q("A firm sells a customer stock from its own inventory and charges a markup. In what capacity did it act?","חברה מוכרת ללקוח מניה מהמלאי שלה וגובה תוספת מחיר. באיזה תפקיד היא פעלה?",
+[["Principal","צד"],["Agent","סוכן"],["Transfer agent","סוכן העברות"],["Custodian","משמורן"]],
+"מכירה מהמלאי של החברה עם תוספת מחיר היא עסקה כצד (דילר). סוכן מקבל עמלה.",["C27","C31","C32"]),
+Q("A dealer buys a bond from a customer at $980 when the prevailing market price is $1,000. What is the $20 called?","דילר קונה אג״ח מלקוח ב-980 דולר כשמחיר השוק 1,000. איך נקראים 20 הדולר?",
+[["A markdown","הפחתת מחיר"],["A markup","תוספת מחיר"],["A commission","עמלה"],["A sales load","עמלת מכירה"]],
+"כשדילר קונה מלקוח מתחת למחיר השוק, ההפרש הוא הפחתת מחיר (markdown).",["C32","C59"]),
+Q("Which statement about FINRA's 5% Policy is TRUE?","מה נכון לגבי מדיניות ה-5% של FINRA?",
+[["It is a guide, not a safe harbor","היא קו מנחה, לא הגנה"],["It is a hard cap that no trade may exceed","היא תקרה קשיחה שאף עסקה לא עוברת"],["It applies only to mutual fund sales","היא חלה רק על מכירות של קרנות נאמנות"],["It lets any markup under 5% stand","היא מאשרת כל תוספת מתחת ל-5%"]],
+"כלל 2121: מדיניות ה-5% היא קו מנחה, לא כלל. גם תוספת של 5% או פחות יכולה להיות לא הוגנת.",["C46","C47"])
+]},
+/* ---------------- l6 ---------------- */
+{id:"l6",en:"Long and short, bullish and bearish",he:"לונג ושורט, שורי ודובי",
+story:[
+{he:"קניתם מניה ואתם מחזיקים אותה: אתם <b>לונג</b> (<span class=en>long</span>). אתם מצפים שהיא תעלה. מי שמצפה לעלייה הוא <b>שורי</b> (<span class=en>bullish</span>), ושוק שעולה הוא <b>שוק שורי</b> (<span class=en>bull market</span>).",c:["B4","B5","B8","B12"]},
+{he:"ומי שמצפה לירידה? <b>דובי</b> (<span class=en>bearish</span>), ושוק שיורד הוא <b>שוק דובי</b> (<span class=en>bear market</span>). איך מרוויחים מירידה? <b>מכירה בחסר</b> (<span class=en>short sale</span>): מוכרים מניה שאין לכם.",c:["B10","B6","B7","B12"]},
+{he:"איך מוכרים משהו שאין לכם?<br>שלב 1: <b>שואלים</b> את המניה, בדרך כלל מהברוקר.<br>שלב 2: <b>מוכרים</b> אותה עכשיו.<br>שלב 3: אחר כך <b>קונים בחזרה</b> ומחזירים (<span class=en>cover</span>).<br>דוגמה: מוכרים בחסר 100 מניות ב-50 (מקבלים 5,000). המניה יורדת ל-40: קונים ב-4,000. רווח: 1,000 דולר.",c:["B13","B15","B17","B18","B78"]},
+{he:"ואם המניה <b>עולה</b>? אותה מכירה ב-50, והמניה עולה ל-65: קונים ב-6,500. הפסד: 1,500.<br>ההבדל הגדול: מי שקנה ב-50 יכול להפסיד לכל היותר 5,000 (המחיר לא יורד מתחת לאפס). למי שמכר בחסר <b>אין תקרה להפסד</b>, כי אין תקרה למחיר.",c:["B19","B20","B79","B80"]},
+{he:"עוד כמה כללים: מכירה בחסר נעשית ב<b>חשבון מרג'ין</b> (<span class=en>margin account</span>): חשבון שבו הברוקר נותן אשראי. משלמים ריבית על ההלוואה, ואם המניה מחלקת דיבידנד, המוכר בחסר משלם אותו למי שהשאיל.<br>כמה כסף צריך בחשבון? לפי <b>Reg T</b>:<br>• קנייה במרג'ין: מפקידים <b>50%</b>. דוגמה: קנייה של 4,000: מפקידים 2,000.<br>• מכירה בחסר: בחשבון צריך <b>150%</b> משווי המכירה. למה 150? 100% הם הכסף מהמכירה עצמה, שנשאר בחשבון, ועוד 50% שהמשקיע מפקיד.<br>שלב 1: 100% × 5,000 = 5,000 (מהמכירה).<br>שלב 2: 50% × 5,000 = 2,500 (הפקדה).<br>שלב 3: 5,000 + 2,500 = 7,500. כלומר 150%.<br>ואם ההון בחשבון יורד מתחת למינימום? <b>קריאת מרג'ין</b> (<span class=en>margin call</span>): דרישה להפקיד עוד כסף, אחרת החברה יכולה לסגור פוזיציות בחשבון.",c:["B21","B22","B23","B69","B70","B81","B76"]},
+],
+terms:[
+T("Long position","פוזיציית לונג","מחזיקים את נייר הערך; מרוויחים אם הוא עולה.",["B4","B5"]),
+T("Short position","פוזיציית שורט","מכרו נייר שלא שלהם; מרוויחים אם הוא יורד.",["B6","B7"]),
+T("Bullish","שורי","מצפה לעלייה.",["B8","B12"]),
+T("Bearish","דובי","מצפה לירידה.",["B10","B12"]),
+T("Short sale","מכירה בחסר","מכירה של מניה ששאלו, וקנייה בחזרה אחר כך.",["B13","B17"]),
+T("Cover","סגירת שורט","קנייה בחזרה של המניות ששאלו כדי להחזיר אותן.",["B17"])
+],
+checks:[
+Q("An investor sells short 200 shares at $30 and later covers at $24. Ignoring costs, what is the result?","משקיע מוכר בחסר 200 מניות ב-30 דולר, ואחר כך סוגר ב-24. בלי עלויות, מה התוצאה?",
+[["A $1,200 gain","רווח של 1,200 דולר"],["A $1,200 loss","הפסד של 1,200 דולר"],["A $600 gain","רווח של 600 דולר"],["A $600 loss","הפסד של 600 דולר"]],
+"שלב 1: מכר ב-30, קנה ב-24: 6 דולר למניה. שלב 2: 200 × 6 = 1,200 רווח, כי המחיר ירד.",["B18","B78"]),
+Q("What is the maximum possible loss on a short sale of stock?","מה ההפסד המקסימלי האפשרי במכירה בחסר של מניה?",
+[["Unlimited, since the price has no ceiling","בלתי מוגבל, כי למחיר אין תקרה"],["The amount received from the sale","הסכום שהתקבל במכירה"],["Half the sale amount, under Reg T","חצי מסכום המכירה, לפי Reg T"],["Zero, since the shares were borrowed","אפס, כי המניות שאולות"]],
+"מניה יכולה לעלות בלי גבול, ולכן ההפסד של מוכר בחסר יכול להיות בלתי מוגבל.",["B20","B80"]),
+Q("An investor expects a stock to fall. How would you describe her view?","משקיעה מצפה שמניה תרד. איך מתארים את ההשקפה שלה?",
+[["Bearish","דובית"],["Bullish","שורית"],["Neutral","ניטרלית"],["Long","לונג"]],
+"מי שמצפה לירידה הוא דובי. מי שמצפה לעלייה הוא שורי.",["B10","B7"])
+]},
+/* ---------------- l7 ---------------- */
+{id:"l7",en:"Short selling rules (Regulation SHO)",he:"כללי מכירה בחסר (Regulation SHO)",
+story:[
+{he:"לפני שמוכרים בחסר, צריך לדעת שיש מניה לשאול. כלל <b>האיתור</b> (<span class=en>locate</span>, כלל 203(b) ב-Regulation SHO): הברוקר לא מקבל מכירה בחסר אלא אם:<br>• כבר שאל את המניה או סידר לשאול אותה, או<br>• יש לו בסיס סביר להאמין שאפשר יהיה לשאול אותה עד מועד המסירה.<br>והוא מתעד את זה.",c:["B25","B26","B27","B28"]},
+{he:"ואם המוכר לא מסר את המניות בזמן (<span class=en>fail to deliver</span>)? כלל 204: בעסקת שורט, הברוקר הסולק (חבר בסליקה) חייבת <b>לסגור</b> את הכשל, כלומר לקנות או לשאול מניות, עד תחילת המסחר ביום הסליקה שאחרי מועד הסליקה.",c:["B30","B31"]},
+{he:"<b>כלל 201</b> (נקרא גם <span class=en>alternative uptick rule</span>): כשמניה יורדת <b>10% או יותר</b> ממחיר הסגירה של אתמול, נדלק \"מפסק\".<br>דוגמה: סגירה אתמול 20.00.<br>שלב 1: 10% × 20 = 2.<br>שלב 2: 20 − 2 = 18. מ-18 ומטה, הכלל מופעל.<br>מה קורה אז? עד סוף היום <b>ועוד יום המסחר הבא</b>, מותר למכור בחסר רק <b>מעל</b> ה-bid הלאומי הטוב ביותר (חוץ מפקודות שמסומנות \"short exempt\").",c:["B35","B36","B37","B39","B42","B44"]},
+{he:"<b>מכירה בחסר עירומה</b> (<span class=en>naked short selling</span>): מכירה בלי לשאול או לסדר לשאול את המניה בזמן למסירה. היא <b>לא בהכרח</b> בלתי חוקית. מה שאסור: מכירה בחסר <b>מניפולטיבית</b> או מטעה.",c:["B45","B46","B47"]},
+{he:"ועוד פרט: כל פקודת מכירה במניות מסומנת \"long\", \"short\" או \"short exempt\". כך יודעים מתי חלים כללי השורט. \"short exempt\" = מכירה בחסר שפטורה מכלל 201.",c:["B24"]}
+],
+terms:[
+T("Regulation SHO","Regulation SHO","כללי ה-SEC למכירה בחסר.",["B14","B25"]),
+T("Locate requirement","דרישת איתור","לפני מכירה בחסר הברוקר שואל, מסדר לשאול, או מאמין באופן סביר שאפשר לשאול.",["B25","B26","B27"]),
+T("Close-out requirement","דרישת סגירה","כשל במסירה ממכירה בחסר נסגר (על ידי הברוקר הסולק (חבר בסליקה)) עד תחילת המסחר ביום הסליקה שאחרי מועד הסליקה.",["B30"]),
+T("Rule 201 (alternative uptick rule)","כלל 201","ירידה של 10% מהסגירה מגבילה שורט למחיר מעל ה-bid הלאומי, היום ויום המסחר הבא.",["B35","B36","B37","B39"]),
+T("Naked short selling","מכירה בחסר עירומה","מכירה בחסר בלי לשאול את המניה בזמן; לא בהכרח בלתי חוקית.",["B45","B46"])
+],
+checks:[
+Q("A stock closed yesterday at $40. At what price today does the Rule 201 short sale price test kick in?","מניה נסגרה אתמול ב-40 דולר. באיזה מחיר היום מבחן המחיר של כלל 201 מופעל?",
+[["At $36 or lower","ב-36 או פחות"],["At $38 or lower","ב-38 או פחות"],["At $32 or lower","ב-32 או פחות"],["At $39.60 or lower","ב-39.60 או פחות"]],
+"שלב 1: 10% × 40 = 4. שלב 2: 40 − 4 = 36. מ-36 ומטה הכלל מופעל.",["B36","B44"]),
+Q("Once Rule 201 is triggered, short sales are generally allowed only:","אחרי שכלל 201 מופעל, מכירות בחסר מותרות בדרך כלל רק:",
+[["Above the national best bid","מעל ה-bid הלאומי הטוב ביותר"],["At or below the national best bid","ב-bid הלאומי הטוב ביותר או מתחתיו"],["After the next day's close","אחרי הסגירה של מחר"],["In a cash account","בחשבון מזומן"]],
+"כשהכלל מופעל, מותר למכור בחסר רק מעל ה-bid הלאומי הטוב ביותר, עד סוף היום והיום הבא.",["B37","B39"]),
+Q("Which statement about naked short selling is TRUE?","מה נכון לגבי מכירה בחסר עירומה?",
+[["It is not illegal in itself","היא לא בלתי חוקית כשלעצמה"],["It is illegal in every case","היא בלתי חוקית בכל מקרה"],["It means shorting in a cash account","היא אומרת מכירה בחסר בחשבון מזומן"],["It is any short sale under Rule 201","היא כל מכירה בחסר לפי כלל 201"]],
+"מכירה בחסר עירומה לא בהכרח בלתי חוקית. מכירה בחסר מניפולטיבית או מטעה אסורה.",["B46","B47"])
+]},
+/* ---------------- l8 ---------------- */
+{id:"l8",en:"Naked and covered options",he:"אופציות עירומות ומכוסות",
+story:[
+{he:"תזכורת מפרק 3: <b>call</b> = זכות לקנות במחיר המימוש. <b>put</b> = זכות למכור. מי שמוכר את האופציה הוא <b>הכותב</b> (<span class=en>writer</span>), והוא מקבל פרמיה. אם האופציה ממומשת, כותב call חייב למכור, וכותב put חייב לקנות.",c:["B48","B49","B50","B51"]},
+{he:"<b>call מכוסה</b> (<span class=en>covered call</span>): כותבים call על מניה ש<b>יש לכם</b>.<br>דוגמה: יש לכם 100 מניות שקניתם ב-48. כותבים call במימוש 50 ומקבלים פרמיה 3. המניה עולה ל-90.<br>שלב 1: המניות נלקחות ב-50.<br>שלב 2: רווח: (50 − 48 + 3) × 100 = 500 דולר.<br>שלב 3: בלי ה-call הרווח היה (90 − 48) × 100 = 4,200. ה-call המכוסה <b>מגביל את הרווח</b>.",c:["B53","B55","B57","B84","B85"]},
+{he:"<b>call עירום</b> (<span class=en>naked call</span>, <span class=en>uncovered</span>): כותבים call <b>בלי</b> להחזיק את המניה.<br>אותם מספרים, בלי מניות: המניה עולה ל-90.<br>שלב 1: צריך לקנות ב-90 ולמכור ב-50: הפסד 40 למניה.<br>שלב 2: פחות הפרמיה 3: הפסד 37 × 100 = 3,700.<br>אם המניה עולה ל-150, ההפסד 9,700. <b>אין תקרה להפסד</b>.",c:["B59","B60","B61","B86","B87"]},
+{he:"ו-put?<br>• <b>put עירום</b> (<span class=en>naked put</span>): כותבים put, בלי מזומן בצד. ההפסד המקסימלי: מחיר המימוש פחות הפרמיה (אם המניה יורדת לאפס).<br>• <b>put מגובה מזומן</b> (<span class=en>cash-secured put</span>): אותו דבר, אבל שמים בצד מספיק מזומן כדי לקנות את המניה אם יממשו.<br>דוגמה: מימוש 45, פרמיה 2: שמים בצד 4,500. הפסד מקסימלי: (45 − 2) × 100 = 4,300.",c:["B64","B65","B66","B88"]},
+{he:"ומה ההשקפה של כל אחד?<br>• לונג מניה, קונה call: <b>שורי</b>.<br>• שורט מניה, קונה put: <b>דובי</b>.<br>• כותב call מכוסה: ניטרלי עד עלייה קלה.<br>• כותב call עירום: ניטרלי עד ירידה.<br>• כותב put: ניטרלי עד עלייה.",c:["B12","B56","B62","B64"]}
+],
+terms:[
+T("Covered call","call מכוסה","כתיבת call על מניה שמחזיקים; מגבילה את הרווח.",["B53","B55"]),
+T("Naked (uncovered) call","call עירום","כתיבת call בלי להחזיק את המניה; הפסד בלתי מוגבל.",["B59","B60"]),
+T("Naked put","put עירום","כתיבת put בלי מזומן בצד ובלי שורט במניה; הפסד מקסימלי: מימוש פחות פרמיה.",["B64"]),
+T("Cash-secured put","put מגובה מזומן","כתיבת put עם מזומן בצד כדי לקנות אם יממשו.",["B66"]),
+T("Writer","כותב","מי שמוכר את האופציה ומקבל את הפרמיה.",["B49","B51"])
+],
+checks:[
+Q("Which option position carries theoretically unlimited risk?","לאיזו פוזיציית אופציות יש סיכון בלתי מוגבל, בתיאוריה?",
+[["Writing an uncovered call","כתיבת call לא מכוסה"],["Writing a covered call","כתיבת call מכוסה"],["Buying a put","קניית put"],["Buying a call","קניית call"]],
+"כותב call עירום חייב לקנות את המניה בכל מחיר כדי למסור אותה. למחיר אין תקרה.",["B60","B61"]),
+Q("An investor owns 100 shares bought at $60 and writes a call with a $65 strike for a $2 premium. The stock rises to $80 and is called away. What is the total gain?","משקיע מחזיק 100 מניות שקנה ב-60 וכותב call במימוש 65 בפרמיה 2. המניה עולה ל-80 ונלקחת. מה הרווח הכולל?",
+[["$700","$700"],["$2,200","$2,200"],["$500","$500"],["$1,500","$1,500"]],
+"שלב 1: (65 − 60) = 5 למניה מהמניה. שלב 2: ועוד פרמיה 2: 7 למניה. שלב 3: 7 × 100 = 700.",["B57","B84"]),
+Q("What makes a put \"cash-secured\"?","מה הופך put ל\"מגובה מזומן\"?",
+[["Cash set aside to buy the shares if assigned","מזומן שנשמר בצד כדי לקנות את המניות אם יממשו"],["Owning the underlying shares","החזקה במניות הבסיס"],["Buying a call on the same stock","קניית call על אותה מניה"],["Paying the premium in cash","תשלום הפרמיה במזומן"]],
+"ב-put מגובה מזומן הכותב שם בצד מספיק מזומן כדי לקנות את המניות אם יממשו את האופציה.",["B66"])
+]}
+],
+exam:[
+Q("In a quote of 41.20 bid, 41.30 ask, what does the bid represent?","בציטוט <bdi dir=ltr>41.20 bid / 41.30 ask</bdi>, מה מייצג ה-bid?",
+[["The price a buyer is willing to pay","המחיר שקונה מוכן לשלם"],["The price a seller is willing to accept","המחיר שמוכר מוכן לקבל"],["The last price the stock traded at","המחיר האחרון שבו המניה נסחרה"],["The midpoint of the spread","אמצע המרווח"]],
+"ה-bid הוא המחיר שקונה מוכן לשלם. ה-ask (offer) הוא המחיר שמוכר מוכן לקבל.",["C1"]),
+Q("A customer places a market order to sell. Near which price will it generally fill?","לקוח נותן פקודת שוק למכור. ליד איזה מחיר היא תתבצע בדרך כלל?",
+[["The bid","ה-bid"],["The ask","ה-ask"],["The midpoint of the spread","אמצע המרווח"],["The prior day's close","הסגירה של אתמול"]],
+"פקודת מכירה בשוק מתבצעת בדרך כלל ליד ה-bid. פקודת קנייה בשוק, ליד ה-ask.",["A9","C5"]),
+Q("A stock is quoted $8.00 bid, $8.04 ask. An investor buys 500 shares and sells them right away. Ignoring commissions, what did the spread cost?","מניה מצוטטת <bdi dir=ltr>8.00 bid / 8.04 ask</bdi>. משקיע קונה 500 מניות ומוכר אותן מיד. בלי עמלות, כמה עלה המרווח?",
+[["$20","$20"],["$40","$40"],["$0.04","$0.04"],["$4,020","$4,020"]],
+"שלב 1: המרווח למניה: 8.04 − 8.00 = 0.04. שלב 2: 500 × 0.04 = 20 דולר.",["C2","C70"]),
+Q("What is the NBBO?","מה זה NBBO?",
+[["The highest bid and lowest offer across all markets","ה-bid הכי גבוה וה-offer הכי נמוך מכל השווקים"],["The lowest bid and highest offer on one exchange","ה-bid הכי נמוך וה-offer הכי גבוה בבורסה אחת"],["The official close on the listing exchange","מחיר הסגירה הרשמי בבורסה שבה המניה רשומה"],["The average spread of all market makers","המרווח הממוצע של כל עושי השוק"]],
+"NBBO הוא ה-bid הכי גבוה וה-offer הכי נמוך שמחושבים מכל השווקים.",["C18","C19"]),
+Q("Which order is most likely to fill right away but at a price that is not guaranteed?","איזו פקודה הכי סביר שתתבצע מיד, אבל במחיר שאינו מובטח?",
+[["A market order","פקודת שוק"],["A limit order","פקודה מוגבלת"],["A stop-limit order","פקודת סטופ לימיט"],["An all-or-none limit order","פקודה מוגבלת הכל או כלום"]],
+"פקודת שוק מתבצעת מהר במחיר הזמין הטוב ביותר, אבל המחיר לא מובטח.",["A6","A7"]),
+Q("A stock trades at $75. A customer enters a buy limit at $72. Which statement is TRUE?","מניה נסחרת ב-75 דולר. לקוח נותן פקודת קנייה מוגבלת ב-72. מה נכון?",
+[["It can fill only at $72 or lower","היא יכולה להתבצע רק ב-72 או פחות"],["It fills at once at $75","היא מתבצעת מיד ב-75"],["It can fill only at $72 or higher","היא יכולה להתבצע רק ב-72 או יותר"],["It becomes a market order at $72","היא הופכת לפקודת שוק ב-72"]],
+"פקודת קנייה מוגבלת מתבצעת רק במחיר שנקבע או נמוך ממנו. היא לא הופכת לפקודת שוק.",["A13"]),
+Q("What is the main risk of a limit order?","מה הסיכון העיקרי בפקודה מוגבלת?",
+[["It may never be executed","ייתכן שהיא אף פעם לא תתבצע"],["It may fill at a worse price than the limit","ייתכן שתתבצע במחיר גרוע מהגבול"],["It may be canceled at the close even if marked GTC","ייתכן שתבוטל בסגירה גם אם סומנה עד ביטול"],["It may turn into a market order after a gap","ייתכן שתהפוך לפקודת שוק אחרי קפיצה"]],
+"פקודה מוגבלת לא תתבצע במחיר גרוע מהגבול, אבל אם השוק לא מגיע אליו, היא לא מתבצעת.",["A16","A17"]),
+Q("On Monday a customer enters a GTC buy limit. The price is not reached all week. What is its status at Friday's close?","ביום שני לקוח נותן פקודת קנייה מוגבלת עד ביטול. המחיר לא מגיע כל השבוע. מה מצבה בסגירה ביום שישי?",
+[["Still open","עדיין פתוחה"],["Expired at Monday's close","פגה בסגירה של יום שני"],["Converted to a market order","הפכה לפקודת שוק"],["Expired at Friday's close","פגה בסגירה של יום שישי"]],
+"GTC בתוקף עד שהיא מתבצעת או שמבטלים אותה. שבוע בלי ביצוע לא מבטל אותה. בפועל חברות רבות קובעות לה תקרת זמן, אבל ארוכה בהרבה משבוע.",["A53","A55","A56"]),
+Q("Which order must be filled immediately and completely, or it is canceled?","איזו פקודה חייבת להתבצע מיד ובמלואה, אחרת היא מבוטלת?",
+[["Fill-or-kill","fill-or-kill"],["All-or-none","all-or-none"],["Immediate-or-cancel","immediate-or-cancel"],["Good-til-canceled","עד ביטול"]],
+"FOK: הכל ומיד, או ביטול. AON: הכל, בלי חובה שיהיה מיד. IOC: מיד כמה שאפשר, והשאר מבוטל.",["A59","A60","A58"]),
+Q("Where is a buy stop order placed relative to the current market price?","איפה שמים פקודת סטופ לקנייה ביחס למחיר הנוכחי?",
+[["Above the market price","מעל מחיר השוק"],["Below the market price","מתחת למחיר השוק"],["At the bid","ב-bid"],["At the prior day's low","בנמוך של אתמול"]],
+"סטופ לקנייה נקבע מעל המחיר הנוכחי. סטופ למכירה נקבע מתחת.",["A22","A24"]),
+Q("An investor who sold a stock short wants to limit his loss if the price rises. Which order fits?","משקיע שמכר מניה בחסר רוצה להגביל את ההפסד אם המחיר עולה. איזו פקודה מתאימה?",
+[["A buy stop","סטופ לקנייה"],["A buy limit","פקודת קנייה מוגבלת"],["A sell stop","סטופ למכירה"],["A sell limit","פקודת מכירה מוגבלת"]],
+"המוכר בחסר צריך לקנות בחזרה אם המחיר עולה. סטופ לקנייה מעל המחיר יופעל אם המניה עולה.",["A22","A26"]),
+Q("A sell stop is set at $52. Bad news breaks overnight and the stock opens at $49. What most likely happens?","סטופ למכירה נקבע ב-52 דולר. בלילה יוצאות חדשות רעות, והמניה נפתחת ב-49. מה הכי סביר שיקרה?",
+[["It triggers and fills near $49","היא מופעלת ומתבצעת בערך ב-49"],["It fills at exactly $52","היא מתבצעת בדיוק ב-52"],["It triggers at $49 but fills only at $52 or better","היא מופעלת ב-49, אבל מתבצעת רק ב-52 או יותר"],["It waits until the stock returns to $52","היא מחכה עד שהמניה תחזור ל-52"]],
+"הסטופ הופעל והפך לפקודת שוק. היא מתבצעת במחיר שיש: בערך 49. מחיר הסטופ לא מובטח.",["A20","A27","A38"]),
+Q("How does a stop-limit order differ from a stop order once the stop price is reached?","במה פקודת סטופ לימיט שונה מפקודת סטופ כשהמחיר מגיע לסטופ?",
+[["It becomes a limit order","היא הופכת לפקודה מוגבלת"],["It becomes a market order","היא הופכת לפקודת שוק"],["It is canceled","היא מבוטלת"],["It becomes a GTC market order","היא הופכת לפקודת שוק עד ביטול"]],
+"סטופ לימיט הופכת לפקודה מוגבלת, ולכן אולי לא תתבצע. סטופ רגיל הופך לפקודת שוק.",["A42","A44"]),
+Q("A rep has only a customer's verbal OK to choose which stock to buy. May the rep enter the trade?","לנציג יש רק אישור בעל פה מהלקוח לבחור איזו מניה לקנות. האם הוא רשאי לבצע?",
+[["No, written authorization must come first","לא, קודם צריך הרשאה בכתב"],["No, the SEC must approve it","לא, ה-SEC צריכה לאשר"],["Yes, if a principal approves it that day","כן, אם מנהל מאשר באותו יום"],["Yes, verbal OK is enough for one trade","כן, אישור בעל פה מספיק לעסקה אחת"]],
+"בחירת המניה היא שיקול דעת מלא. כלל 3260 דורש הרשאה בכתב מראש מהלקוח, והחברה מאשרת את החשבון בכתב. אישור בעל פה לא מספיק.",["A63","A64","A65","A68"]),
+Q("A customer tells his rep, \"Buy 1,000 shares of ABC when the price looks good,\" and gives no time limit. Absent other written instructions, until when may the rep act?","לקוח אומר לנציג: \"תקנה 1,000 מניות ABC כשהמחיר ייראה טוב\", בלי מגבלת זמן. בלי הוראה אחרת בכתב, עד מתי הנציג רשאי לפעול?",
+[["Only until the end of that business day","רק עד סוף אותו יום עסקים"],["Until the end of the next business day","עד סוף יום העסקים הבא"],["For 30 days","30 יום"],["Until the customer cancels it","עד שהלקוח מבטל"]],
+"הלקוח קבע מה וכמה, והנציג בוחר רק זמן ומחיר. ההרשאה הזו בתוקף רק עד סוף יום העסקים שבו ניתנה, אלא אם יש הוראה אחרת בכתב.",["A68","A69"]),
+Q("Which trades does the suitability obligation mainly attach to?","על אילו עסקאות חלה בעיקר חובת ההתאמה?",
+[["Trades the rep recommended","עסקאות שהנציג המליץ עליהן"],["Trades the customer requested unprompted","עסקאות שהלקוח ביקש בעצמו"],["Trades in retirement accounts","עסקאות בחשבונות פרישה"],["Trades above a set dollar size","עסקאות מעל סכום מסוים"]],
+"חובת ההתאמה (וגם Reg BI ללקוח קמעונאי) חלה על המלצות, כלומר על עסקאות ביוזמת הנציג.",["A77","A79"]),
+Q("A rep recommends a stock, and the customer buys it. How should the trade be marked?","נציג ממליץ על מניה, והלקוח קונה אותה. איך צריך לסמן את העסקה?",
+[["Solicited","ביוזמת הנציג"],["Unsolicited","ביוזמת הלקוח"],["Discretionary","בשיקול דעת"],["Not held","not held (הנציג לא מחויב למחיר או לזמן)"]],
+"הנציג המליץ, אז העסקה ביוזמת הנציג. סימון שקרי כ\"ביוזמת הלקוח\" הוא הפרה.",["A75","A81"]),
+Q("A broker-dealer finds a seller in the market for its customer and charges a commission. In what capacity did it act?","ברוקר-דילר מוצא מוכר בשוק בשביל הלקוח וגובה עמלה. באיזה תפקיד הוא פעל?",
+[["Agent","סוכן"],["Principal","צד"],["Market maker","עושה שוק"],["Underwriter","חתם"]],
+"מי שמבצע בשביל הלקוח וגובה עמלה פועל כסוכן (ברוקר).",["C26","C28","C30"]),
+Q("When a firm acts as a dealer, how is it generally paid on a sale to a customer?","כשחברה פועלת כדילר, איך היא מקבלת בדרך כלל תשלום על מכירה ללקוח?",
+[["Through a markup over the market price","דרך תוספת מעל מחיר השוק"],["Through a commission added on top","דרך עמלה שמתווספת מעל"],["Through a fee paid by the exchange","דרך תשלום מהבורסה"],["Through a flat account fee","דרך דמי ניהול חשבון קבועים"]],
+"דילר שמוכר מהמלאי שלו גובה תוספת מחיר. בדרך כלל אין גם עמלה על אותה עסקה.",["C32","C33"]),
+Q("The prevailing market price of a stock is $50.00. A dealer sells it to a customer at $51.50. What is the markup percentage?","מחיר השוק של מניה הוא 50.00. דילר מוכר אותה ללקוח ב-51.50. מה אחוז התוספת?",
+[["3%","3%"],["2.91%","2.91%"],["1.5%","1.5%"],["5%","5%"]],
+"שלב 1: 51.50 − 50.00 = 1.50. שלב 2: מחלקים במחיר השוק: 1.50 ÷ 50.00 = 3%. (2.91% מחלק במחיר ששולם, וזו טעות.)",["C50","C71"]),
+Q("Which must a trade confirmation disclose about the firm's role?","מה אישור העסקה חייב לגלות על התפקיד של החברה?",
+[["Whether it acted as agent or principal","אם היא פעלה כסוכן או כצד"],["The rep's personal payout on the trade","התגמול האישי של הנציג על העסקה"],["The firm's net capital at month end","ההון העצמי של החברה בסוף החודש"],["Whether the trade was suitable","האם העסקה התאימה ללקוח"]],
+"כלל 10b-10: אישור העסקה מציין אם החברה פעלה כסוכן או כצד, ובעסקת סוכן גם את העמלה.",["C35","C36"]),
+Q("What does FINRA's best execution rule require of a firm?","מה כלל הביצוע המיטבי של FINRA דורש מהחברה?",
+[["Reasonable diligence to find the best market","שקידה סבירה כדי למצוא את השוק הטוב ביותר"],["Reasonable diligence to route orders where the firm earns most","שקידה סבירה לשלוח פקודות למקום שבו החברה מרוויחה הכי הרבה"],["Routing each order to the exchange that lists the stock","שליחת כל פקודה לבורסה שבה המניה רשומה"],["Matching the price of the day's best trade","התאמה למחיר של העסקה הטובה ביותר ביום"]],
+"כלל 5310: שקידה סבירה לברר את השוק הטוב ביותר, גם כסוכן וגם כצד. זו לא הבטחה למחיר הטוב ביותר.",["C60","C63"]),
+Q("An investor who owns shares of a stock has which position?","למשקיע שמחזיק מניות של חברה יש איזו פוזיציה?",
+[["Long","לונג"],["Short","שורט"],["Naked","עירומה"],["Covered call","call מכוסה"]],
+"מי שמחזיק את נייר הערך נמצא בלונג.",["B4"]),
+Q("An investor sells short 300 shares at $22 and covers at $27. Ignoring costs, what is the result?","משקיע מוכר בחסר 300 מניות ב-22 וסוגר ב-27. בלי עלויות, מה התוצאה?",
+[["A $1,500 loss","הפסד של 1,500 דולר"],["A $1,500 gain","רווח של 1,500 דולר"],["A $500 loss","הפסד של 500 דולר"],["A $500 gain","רווח של 500 דולר"]],
+"שלב 1: מכר ב-22, קנה ב-27: הפסד 5 למניה. שלב 2: 300 × 5 = 1,500 הפסד.",["B19","B79"]),
+Q("Which statement about short selling is TRUE?","מה נכון לגבי מכירה בחסר?",
+[["It is done in a margin account","היא נעשית בחשבון מרג'ין"],["It caps the loss at the sale proceeds","היא מגבילה את ההפסד לסכום המכירה"],["It is profitable when the price rises","היא מרוויחה כשהמחיר עולה"],["It needs no borrowed shares","היא לא דורשת מניות שאולות"]],
+"מכירה בחסר נעשית בחשבון מרג'ין, עם מניות שאולות, וההפסד בה יכול להיות בלתי מוגבל.",["B21","B13","B20"]),
+Q("Under Regulation T, how much must be in the account for a short sale of $8,000 of stock?","לפי Regulation T, כמה צריך להיות בחשבון עבור מכירה בחסר של מניות ב-8,000 דולר?",
+[["$12,000","$12,000"],["$4,000","$4,000"],["$16,000","$16,000"],["$2,400","$2,400"]],
+"שלב 1: 100% מהמכירה נשאר בחשבון: 8,000. שלב 2: ועוד 50% הפקדה: 4,000. שלב 3: 8,000 + 4,000 = 12,000, כלומר 150%. (4,000 הוא רק מה שהמשקיע מפקיד.)",["B70","B81"]),
+Q("Before accepting a short sale, what must a broker-dealer do under Regulation SHO?","לפני שהוא מקבל מכירה בחסר, מה ברוקר-דילר חייב לעשות לפי Regulation SHO?",
+[["Locate shares that can be borrowed","לאתר מניות שאפשר לשאול"],["Get the issuer's consent","לקבל הסכמה מהמנפיק"],["Wait for a 10% price drop","לחכות לירידה של 10%"],["Deliver the shares the same day","למסור את המניות באותו יום"]],
+"כלל האיתור: הברוקר שואל, מסדר לשאול, או מאמין באופן סביר שאפשר לשאול את המניה עד המסירה.",["B25","B26","B27"]),
+Q("A stock that closed at $50.00 falls to $44.90. Under Rule 201, how long does the short sale price test apply?","מניה שנסגרה ב-50.00 יורדת ל-44.90. לפי כלל 201, כמה זמן חל מבחן המחיר על מכירה בחסר?",
+[["The rest of today and the next trading day","יתרת היום ויום המסחר הבא"],["Only the rest of today","רק יתרת היום"],["Today and the next two trading days","היום ושני ימי המסחר הבאים"],["The next trading day only","רק יום המסחר הבא"]],
+"ירידה של יותר מ-10% (מתחת ל-45) מפעילה את הכלל ליתרת היום וליום המסחר הבא.",["B36","B37"]),
+Q("An investor owns 100 shares and writes a call on them. What is this position called?","משקיע מחזיק 100 מניות וכותב עליהן call. איך נקראת הפוזיציה?",
+[["A covered call","call מכוסה"],["A naked call","call עירום"],["A protective put","put מגן"],["A cash-secured put","put מגובה מזומן"]],
+"כתיבת call על מניות שמחזיקים היא call מכוסה.",["B53"]),
+Q("A writer sells an uncovered call with a $40 strike for a $3 premium. The stock rises to $70 and the call is exercised. What is the loss on one contract?","כותב מוכר call לא מכוסה במימוש 40 בפרמיה 3. המניה עולה ל-70 והאופציה ממומשת. מה ההפסד על חוזה אחד?",
+[["$2,700","$2,700"],["$3,000","$3,000"],["$3,300","$3,300"],["$300","$300"]],
+"שלב 1: קונה ב-70 ומוכר ב-40: 30 למניה. שלב 2: פחות פרמיה 3: 27 למניה. שלב 3: 27 × 100 = 2,700.",["B61","B86"]),
+Q("Which strategy reflects a bearish view?","איזו אסטרטגיה משקפת השקפה דובית?",
+[["Buying a put","קניית put"],["Buying a call","קניית call"],["Buying the stock","קניית המניה"],["Writing a put","כתיבת put"]],
+"קניית put מרוויחה כשהמחיר יורד: השקפה דובית. השאר שוריים או ניטרליים עד שוריים.",["B12","B64"]),
+Q("Each of the following is a type of order listed in the SIE outline EXCEPT:","כל אחד מהבאים הוא סוג פקודה שמופיע בתוכנית ה-SIE, חוץ מ:",
+[["A margin call","קריאת מרג'ין"],["A stop","סטופ"],["A limit","פקודה מוגבלת"],["Good-til-canceled","עד ביטול"]],
+"תוכנית המבחן מונה בין סוגי הפקודות: שוק, סטופ, מוגבלת ו-GTC. קריאת מרג'ין היא דרישה לכסף נוסף, לא פקודה.",["A2","B76"])
+]
+};
