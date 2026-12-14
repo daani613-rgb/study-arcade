@@ -23,3 +23,8 @@
 ## SIE chapters (one hub)
 - All SIE chapters live behind ONE card on the home page: `games/sie.html` (the SIE hub). Do not add SIE chapters to the `GAMES` array as separate cards.
 - New chapter: build `games/sie-chN.html` (its back link goes to `sie.html`), then add one row to `SECTIONS` in `games/sie.html` (in outline order; move the `next` placeholder forward), and in `index.html` update the hub entry: add `["sie-chN",lessons]` to `parts`, update `total`, the count in `topic`, and `added`.
+
+## Bo Perek 11 (games/bo11.html), built 2026-12-14
+- For a 9-year-old starting from zero: "Start here" story so far, then per station: story cards (worksheet drawings, cropped from Rabbi Morris's sheets), pesukim cards, games, story checks; typed worksheet practice per sheet; mixed Whole Perek Review. 52 blanks (18/18/16), all checked against the three answer keys.
+- Source files and crops are outside the repo (/home/claude/bo11 in the build session); data lives in the UNITS array.
+- Reviewed by a Chumash-teacher adversary and a rule-breaker/design adversary; fixes applied (vowel in מוֹפְתַי, wrong choices that fit, answer-length giveaways, capitalized/two-word giveaways, dark-mode contrast, focus). Not changed: the shared template puts <title> inside <body>; the fixed "All games" button can cover content while scrolling (padding added at the bottom only).
