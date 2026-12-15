@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia){display:block;width:100%}
+button:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Yoma Perek 6 Test Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Yoma Perek 6 test prep, from zero: a Start-here station, 7 stations with drawn diagrams and explanations, then the real 25-question test */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||14,13)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+const GOAT=(x,y,s=1,c="#8b6b4a")=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="18" fill="${c}"/><rect x="-26" y="10" width="7" height="24" rx="3" fill="${c}"/><rect x="-10" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="8" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="22" y="10" width="7" height="24" rx="3" fill="${c}"/><circle cx="36" cy="-16" r="13" fill="${c}"/><path d="M30,-28 q-6,-14 -16,-16 M40,-28 q4,-14 14,-14" stroke="#5a4632" stroke-width="3" fill="none"/><circle cx="40" cy="-18" r="2.2" fill="#222"/><path d="M42,-4 l3,10 l-6,-3z" fill="#5a4632"/></g>`;
+
+const DIA={
+ goats:()=>svg("0 0 360 250",DEFS+
+  GOAT(95,70,1)+GOAT(265,70,1)+T(95,125,"Goat 1")+T(265,125,"Goat 2")+T(180,40,"=",{s:34})+
+  BOX(20,140,320,100,"var(--bg)")+
+  T(40,165,"✔ Same look (appearance)",{a:"start"})+T(40,188,"✔ Same height",{a:"start"})+T(40,211,"✔ Same price (worth)",{a:"start"})+T(40,234,"✔ Bought together, in one purchase",{a:"start",s:13}),
+  "Two goats that must be the same: look, height, price, and bought together"),
+ goral:()=>svg("0 0 360 230",DEFS+
+  BOX(110,20,140,70,"#c9a46a","#7a5a2e")+T(180,62,"גּוֹרָל",{s:24,he:1,c:"#3b2a14"})+
+  ARROW(150,92,90,140)+ARROW(210,92,270,140)+
+  BOX(20,145,140,70,"var(--good-soft)","var(--good)")+T(90,175,"לַה׳",{s:22,he:1})+T(90,200,"for Hashem",{s:13})+
+  BOX(200,145,140,70,"var(--bad-soft)","var(--bad)")+T(270,175,"לַעֲזָאזֵל",{s:20,he:1})+T(270,200,"sent to the cliff",{s:13}),
+  "The lottery decides which goat is for Hashem and which is sent to Azazel"),
+ dies:()=>svg("0 0 360 300",DEFS+
+  BOX(85,10,190,44,"var(--bad-soft)","var(--bad)")+T(180,38,"One goat dies 😢")+
+  ARROW(140,56,90,96)+ARROW(220,56,270,96)+
+  BOX(10,100,160,44)+T(90,128,"BEFORE the goral")+
+  BOX(190,100,160,44)+T(270,128,"AFTER the goral")+
+  ARROW(90,146,150,196)+ARROW(270,146,210,196)+
+  BOX(40,200,280,86,"var(--good-soft)","var(--good)")+T(180,236,"Buy TWO new goats")+T(180,264,"and do ANOTHER lottery"),
+  "Before or after the lottery: buy two new goats and do another lottery"),
+ extra:()=>svg("0 0 360 280",DEFS+
+  T(180,24,"Now there is one EXTRA goat. What happens to it?",{s:13})+
+  BOX(10,40,165,230,"var(--good-soft)","var(--good)")+T(92,66,"תַּנָּא קַמָּא",{he:1,s:17})+T(92,88,"(the first opinion)",{s:12,w:600})+
+  T(92,180,"🌿🐐",{s:34})+T(92,222,"It grazes until",{s:14})+T(92,242,"it gets a mum",{s:14})+T(92,262,"(יִסְתָּאֲבוּ)",{s:13,he:1}) +
+  BOX(185,40,165,230,"var(--accent-soft)","var(--accent)")+T(267,66,"רַבִּי יְהוּדָה",{he:1,s:17})+T(267,88,"Rebbe Yehuda",{s:12,w:600})+
+  T(267,120,"The ORIGINAL goat",{s:13})+T(267,138,"is the extra one",{s:13})+T(267,166,"נִרְאָה וְנִדְחָה",{he:1,s:15})+T(267,186,"(kosher once,",{s:12,w:600})+T(267,202,"then disqualified)",{s:12,w:600})+T(267,232,"It is left to die",{s:13})+T(267,250,"(Hashem said so)",{s:12,w:600}),
+  "Two opinions about the extra goat"),
+ viduy:()=>svg("0 0 360 250",
+  T(180,22,"3 viduyim on Yom Kippur",{s:16})+
+  BOX(10,36,340,62,"var(--bg)")+T(60,74,"🐂 1",{s:20})+T(220,62,"His first ox:",{s:14})+T(220,84,"his own sins + his household's",{s:13,w:600})+
+  BOX(10,106,340,62,"var(--bg)")+T(60,144,"🐂 2",{s:20})+T(220,132,"His second ox:",{s:14})+T(220,154,"also the sins of the Cohanim",{s:13,w:600})+
+  BOX(10,176,340,62,"var(--good-soft)","var(--good)")+T(60,214,"🐐",{s:22})+T(220,202,"The goat to Azazel:",{s:14})+T(220,224,"the sins of ALL of Klal Yisrael",{s:13}),
+  "The viduy over the goat is for all of Klal Yisrael"),
+ route:()=>{let b=DEFS+T(180,20,"From Yerushalayim to the cliff",{s:15});
+  const y=112;b+=`<line x1="30" y1="${y}" x2="335" y2="${y}" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`;
+  b+=BOX(2,84,58,56,"#d9c9a3","#8a7348")+T(31,108,"🏛️",{s:18})+T(31,132,"Yerush.",{s:13,c:"#2b2140"});
+  for(let i=0;i<10;i++){const x=70+i*25;b+=`<path d="M${x-9},${y-2} L${x},${y-20} L${x+9},${y-2} Z" fill="#3e8e5a"/>`+T(x,y+20,String(i+1),{s:11})}
+  b+=`<path d="M326,${y-26} L352,${y-26} L352,${y+40} L326,${y+4} Z" fill="#a8693a"/>`+T(340,y+58,"Cliff",{s:12});
+  b+=`<rect x="106" y="60" width="2" height="72" fill="var(--bad)"/>`+T(112,54,"Desert starts",{s:13,c:"var(--bad)"});
+  b+=T(180,172,"▲ = a sukkah: 10 of them,",{s:14})+T(180,192,"about 1 mil apart",{s:14})+T(180,220,"In all: 12 mil = 90 ris",{s:15})+T(180,240,"(about 7 to 9 miles)",{s:14,w:600});
+  return svg("0 0 360 252",b,"Map from Yerushalayim past ten sukkos to the cliff")},
+ cliff:()=>svg("0 0 360 260",DEFS+
+  `<path d="M0,120 L210,120 L210,260 L0,260 Z" fill="#c8a272"/><path d="M210,120 L250,260 L210,260Z" fill="#a8824f"/>`+
+  `<circle cx="70" cy="108" r="16" fill="#7d7d7d"/>`+T(32,112,"rock",{s:12})+
+  `<path d="M70,98 q-6,-14 6,-18" stroke="#c62828" stroke-width="4" fill="none"/>`+
+  GOAT(160,92,.75)+`<path d="M180,72 q6,-10 14,-6" stroke="#c62828" stroke-width="4" fill="none"/>`+
+  T(105,160,"½ red rope on the rock",{s:13,c:"#5a1a1a"})+T(105,182,"½ red rope on the goat",{s:13,c:"#5a1a1a"})+
+  ARROW(205,110,262,160,"var(--bad)")+T(290,178,"pushed",{s:13})+T(290,196,"over the cliff",{s:13})+
+  T(110,222,"Before half way down,",{s:13,c:"#2b2140"})+T(110,242,"it was torn apart",{s:13,c:"#2b2140"}),
+  "At the cliff: the red rope is cut in two, half on a rock, half on the goat"),
+ signals:()=>svg("0 0 360 290",
+  T(180,20,"How did the Cohen Gadol know the goat",{s:13})+T(180,38,"reached the desert?",{s:13})+
+  BOX(6,50,112,230,"var(--bg)")+T(62,74,"תַּנָּא קַמָּא",{he:1,s:14})+T(62,130,"🧍🏽‍♂️🏳️",{s:30})+T(62,170,"Lookout",{s:12})+T(62,186,"platforms,",{s:12})+T(62,202,"waving",{s:12})+T(62,218,"cloths",{s:12})+
+  BOX(124,50,112,230,"var(--bg)")+T(180,74,"רַבִּי יְהוּדָה",{he:1,s:14})+T(180,130,"⏱️",{s:30})+T(180,170,"Wait: walk",{s:12})+T(180,186,"1 mil, return",{s:12})+T(180,202,"1 mil, wait",{s:12})+T(180,218,"1 mil",{s:12})+
+  BOX(242,50,112,230,"var(--bg)")+T(298,74,"רַבִּי יִשְׁמָעֵאל",{he:1,s:13})+T(298,130,"🟥➡️⬜",{s:22})+T(298,170,"Red rope at",{s:12})+T(298,186,"the Heichal",{s:12})+T(298,202,"turned WHITE",{s:12})+T(298,236,"(stopped when",{s:11,w:600})+T(298,252,"there was no",{s:11,w:600})+T(298,268,"more Shechina)",{s:11,w:600}),
+  "Three opinions on how the Cohen Gadol knew"),
+ tumah:()=>svg("0 0 360 200",DEFS+
+  `<line x1="20" y1="90" x2="340" y2="90" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>`+
+  T(40,74,"🏛️",{s:22})+T(110,74,"🧱",{s:22})+T(310,74,"⛰️",{s:22})+
+  ARROW(110,130,110,98,"var(--accent)")+T(110,150,"תַּנָּא קַמָּא:",{he:1,s:14})+T(110,170,"when he left the",{s:12,w:600})+T(110,186,"walls of the city",{s:12,w:600})+
+  ARROW(300,130,300,98,"var(--bad)")+T(290,150,"Rebbe Shimon:",{s:14})+T(290,170,"when he pushed the",{s:12,w:600})+T(290,186,"goat over the cliff",{s:12,w:600}),
+  "When the Masham's clothes became tamei: two opinions"),
+ burn:()=>svg("0 0 360 250",DEFS+
+  BOX(10,14,340,58,"var(--accent-soft)","var(--accent)")+T(180,38,"1. The blood: sprinkled inside",{s:13})+T(180,58,"the Kodesh Kadashim",{s:13})+
+  ARROW(180,74,180,96)+
+  BOX(10,98,340,58,"var(--bg)")+T(180,122,"2. The insides of the ox 🐂 and goat 🐐",{s:13})+T(180,142,"are removed (the Cohanim were used to it)",{s:12,w:600})+
+  ARROW(180,158,180,180)+
+  BOX(10,182,340,58,"var(--bad-soft)","var(--bad)")+T(180,206,"3. Braided together and carried",{s:13})+T(180,226,"OUT of Yerushalayim to be burnt 🔥",{s:13}),
+  "What happened to the ox and goat"),
+};
+
+/* ===== The real test (Yoma 6 Test, answers from Rabbi Morris's short key) ===== */
+const TEST=[
+ {n:1,q:`The goat to Hashem and the goat ${H("לַעֲזָאזֵל")} should be the same`,o:["hair-length","height","how much they are worth","family"],a:[1,2],why:"Height, and how much they are worth. (The bonus: the same look, and bought at the same time.)"},
+ {n:2,q:"The two goats should be bought",o:["from Beis Avtinas","in the same week (but not necessarily the same day)","in the same month (but not necessarily the same week)","in the same transaction"],a:[3],why:"In the same transaction: one purchase."},
+ {n:3,q:`If one of the two goats dies before the ${H("גּוֹרָל")}, we`,o:["don't buy any other goats",`buy two new goats, but we don't do another ${H("גּוֹרָל")}`,"buy one goat to take its place","buy two new goats and we do another lottery"],a:[3],why:"Buy two new goats and do another lottery."},
+ {n:4,q:`If one of the two goats dies after the ${H("גּוֹרָל")}, we buy two new goats. Do we have to do another lottery?`,o:["no","yes","only if they look different than the one that's left","only if they are more expensive than the one that died"],a:[1],why:"Yes, another lottery."},
+ {n:5,q:`According to ${H("תַּנָּא קַמָּא")} what do you do with the extra goat?`,o:["it must die","it grazes until it develops a mum","it's sold and you buy other korban animals with the money","you push it off the cliff with the other goat to Azazel"],a:[1],why:`It grazes until it develops a mum (${H("יִסְתָּאֲבוּ")}).`},
+ {n:6,q:"What would happen to the extra goat according to Rebbe Yehuda?",o:["It would be starved to death","it would be eaten after Yom Kippur","It would be sold to the gardeners"],a:[0],why:"It would be left to die. Hashem said so: it is an exception to tza'ar ba'alei chayim."},
+ {n:7,q:`What ${H("וִדּוּי")} does the ${H("כֹּהֵן גָּדוֹל")} say over the ${H("שָׂעִיר הַמִּשְׁתַּלֵּחַ")}?`,o:["he just confesses the sins of all the Cohanim","only his own sins",`the sins of all of ${H("כְּלַל יִשְׂרָאֵל")}`,"only the sins of the women"],a:[2],why:"The sins of all of Klal Yisrael."},
+ {n:8,q:`What is ${H("תַּנָּא קַמָּא")}'s opinion about who the person who brings the goat (the ${H('מש"ם')}) must be?`,o:[`anyone is ${H("כָּשֵׁר")}`,`only men are ${H("כָּשֵׁר")}`,`anyone is ${H("כָּשֵׁר")} but the ${H("כֹּהֲנִים גְּדוֹלִים")} made a rule that it can't be a Yisrael (or a Levi)`,`the ${H("כֹּהֲנִים")} said even a Levi could, but not a Yisrael`],a:[2],why:"Anyone is kosher, but the Cohanim Gedolim made a rule: not a Yisrael (or a Levi)."},
+ {n:9,q:`Who would accompany the ${H('מש"ם')} to the first ${H("סֻכָּה")}?`,o:["Cohanim","The important people of Yerushalayim","The important people of Chevron","Great Talmidei Chachomim"],a:[1],why:"The important people of Yerushalayim."},
+ {n:10,q:`How many ${H("סֻכּוֹת")} were there between ${H("יְרוּשָׁלַיִם")} and the cliff?`,o:["5","10","1","12"],a:[1],why:"10 sukkos."},
+ {n:11,q:"How far was it between each Sukkah?",o:["2 mil","1 mil",".5 mil","4 mil"],a:[1],why:"1 mil."},
+ {n:12,q:`At each ${H("סֻכָּה")}, people said to the ${H('מש"ם')},`,o:["here is food, here is water","would you like some shade?","do you want to rest?","here is water, here is a siddur"],a:[0],why:`"Here is food, here is water" (${H("הֲרֵי מָזוֹן, הֲרֵי מַיִם")}).`},
+ {n:13,q:`How far was the walk from ${H("יְרוּשָׁלַיִם")} to the cliff?`,o:["2-3 miles","7-9 miles","11-13 miles",`90 ${H("רִיס")}`],a:[1,3],why:"7 to 9 miles, which is 90 ris (12 mil)."},
+ {n:14,q:`To where was the ${H('מש"ם')} NOT accompanied?`,o:[`the second ${H("סֻכָּה")}`,`the 5th ${H("סֻכָּה")}`,`the 10th ${H("סֻכָּה")}`,"the cliff"],a:[3],why:`The cliff. It's ${H("אֶרֶץ גְּזֵרָה")}, a desolate place.`},
+ {n:15,q:`When they got to the cliff, the ${H('מש"ם')} took the red rope and cut it into two. One he tied on the goat, the other`,o:["he tied on his finger","he tied on a rock","he swallowed","he hid"],a:[1],why:"He tied it on a rock."},
+ {n:16,q:"By the time the goat was half way down the mountain, it",o:["was bored","started climbing back up","was lost in the woods","was torn limb from limb"],a:[3],why:"It was already torn apart."},
+ {n:17,q:`According to the ${H("תַּנָּא קַמָּא")}, the ${H('מש"ם')}'s clothes became ${H("טָמֵא")}`,o:["when he left the walls of the city",`when he reached the third ${H("סֻכָּה")}`,"when he reached the cliff","when he pushed the goat over the cliff"],a:[0],why:"When he left the walls of the city. (Rebbe Shimon: when he pushed the goat.)"},
+ {n:18,q:`The insides of the ${H("פַּר וְשָׂעִיר")} were`,o:[`braided and taken out of ${H("יְרוּשָׁלַיִם")} to be burnt`,`burnt on the ${H("מִזְבֵּחַ")}`,`eaten after ${H("יוֹם כִּפּוּר")}`,`eaten on ${H("יוֹם כִּפּוּר")}`],a:[0],why:"Braided and taken out of Yerushalayim to be burnt."},
+ {n:19,q:`The bodies of the ${H("פַּר וְשָׂעִיר")} were`,o:["cut into pieces and burnt on the mizbeach","eaten by the Cohanim after Yom Kippur","braided and burnt outside Yerushalayim","braided and burnt in the kodesh kadashim"],a:[2],why:"Braided and burnt outside Yerushalayim."},
+ {n:20,q:`According to the ${H("תַּנָּא קַמָּא")}, how did the ${H("כֹּהֵן גָּדוֹל")} know when the goat reached the desert?`,o:["a white rope turned to red","they stepped on lookout platforms and waved cloths","people with loud voices called to one another","a fast runner ran back to the Beis Hamikdash"],a:[1],why:"Lookout platforms, waving cloths."},
+ {n:21,q:`According to ${H("רַבִּי יְהוּדָה")}, how did the ${H("כֹּהֵן גָּדוֹל")} know when the goat reached the desert?`,o:[`a red rope tied at the opening of the ${H("הֵיכָל")} turned white`,`they waited the time it took to walk a ${H("מִיל")}, return a ${H("מִיל")} and wait a ${H("מִיל")}`,"carrier pigeon","a messenger on a fast horse"],a:[1],why:"They waited: walk a mil, return a mil, wait a mil."},
+ {n:22,q:`According to ${H("רַבִּי יִשְׁמָעֵאל")}, how did the ${H("כֹּהֵן גָּדוֹל")} know when the goat reached the desert?`,o:["they had a sundial clock they watched","they stepped on lookout platforms and waved red ropes",`a red rope tied at the opening of the ${H("הֵיכָל")} turned white`,"the Cohen Gadol was told by a novi"],a:[2],why:"A red rope at the opening of the Heichal turned white."},
+ {n:23,q:"Why did they stop doing the opinion of Rebbe Yishmael?",o:["they no longer had the special rope needed","there were no more nviim","it made people sad","when there was no more shechina the rope stopped turning white"],a:[3],why:"When there was no more Shechina, the rope stopped turning white."},
+ {n:24,q:"What could the Cohen Gadol do only when he knew the goat reached the desert?",o:["continue his Yom Kippur Avoda","eat","daven","read the Torah"],a:[0],why:"Continue his Yom Kippur Avoda."},
+ {n:25,q:"What name was the Masham called in the chumash?",o:["Ish Itti","Arsela","Bavli","Kalpi"],a:[0],why:"Ish Itti. (Arsela was the Yisrael that Rebbe Yosei saw.)"}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const B=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {bonus:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+
+const LEVELS=[
+ {id:"start",name:"Start here: Yom Kippur",ico:"🏛️",sub:"Who's who, from the very beginning",
+  intro:"Shalom! Before the perek, let's learn the story from the beginning. Tap 🔊 on any card to hear it.",
+  cards:[
+   {w:"The Beis Hamikdash",pic:()=>emo("🏛️"),say:"The Beis Hamikdash was Hashem's holy house in Yerushalayim. There the Cohanim brought korbanos (offerings) to Hashem.",ex:"The holiest room inside was the Kodesh Kadashim.",he:"בית המקדש בירושלים"},
+   {w:"Yom Kippur",pic:()=>emo("🕍✨"),say:"Yom Kippur is the holiest day of the year. We fast, and Hashem forgives our sins.",ex:"On Yom Kippur, the Cohen Gadol did the whole avoda (service) himself.",he:"יום כיפור"},
+   {w:"The Cohen Gadol",pic:()=>emo("👳‍♂️"),say:"The Cohen Gadol is the High Priest, the most important Cohen.",ex:"Our perek tells what he did with two goats.",he:"כהן גדול"},
+   {w:"Two goats",pic:DIA.goral,say:"On Yom Kippur there were two goats. A lottery (גּוֹרָל) decided which goat was \"for Hashem\" and which was sent away \"to Azazel\".",ex:"Look at the diagram: one lottery, two answers. The goat to Azazel is called the שָׂעִיר הַמִּשְׁתַּלֵּחַ: the goat that is sent away.",he:"גורל: לה׳ ולעזאזל"},
+   {w:"The Masham",pic:()=>emo("🚶‍♂️🐐"),say:"The person who brings the goat to Azazel is called the Masham (מש״ם). He walks the goat far away to a cliff in the desert.",ex:"We will learn who he can be, and everything that happened on his walk.",he:"המשלח את השעיר"},
+   {w:"A mil",pic:()=>emo("📏🚶"),say:"A mil is a way to measure how far: about two-thirds of a mile.",ex:"The whole walk to the cliff was 12 mil, about 7 to 9 miles.",he:"מיל"}],
+  acts:[{type:"mcq",qs:[
+   B("What decided which goat was for Hashem?",["The lottery (גּוֹרָל)","The Cohen Gadol's choice","The order they came in"],0,"A lottery, the גּוֹרָל."),
+   B("What is the Masham?",["The man who brings the goat","The man who buys the goats","The man who does the goral"],0,"The person who brings the goat to Azazel."),
+   B("What is a mil?",["A way to measure distance","A way to measure weight","A way to measure time"],0,"A distance: about two-thirds of a mile.")]}]},
+ {id:"goats",name:"The Two Goats",ico:"🐐",sub:"The same in every way, and what if one dies",
+  intro:"The two goats must match. Let's see how, and what happens if one dies.",
+  cards:[
+   {w:"The same in every way",pic:DIA.goats,say:"The two goats should be the same: the same look (appearance), the same height, and worth the same amount.",ex:"Read the diagram from top to bottom: 4 checkmarks. The last one: they are bought together, in ONE purchase (the same transaction).",he:"שְׁנֵיהֶן שָׁוִין בְּמַרְאֶה וּבְקוֹמָה וּבְדָמִים, וּבִלְקִיחָתָן כְּאֶחָד"},
+   {w:"What if they aren't the same?",pic:()=>emo("🐐 ≠ 🐐 ➡️ ✅"),say:"If the goats are not the same in these ways, can they still be used? Yes! They are still kosher (bedieved).",ex:"Bedieved means \"after it already happened\". Best is the same, but if not, it still works.",he:"בדיעבד כשרים"},
+   {w:"If one goat dies",pic:DIA.dies,say:"If one of the goats dies, BEFORE the goral or AFTER the goral, we buy TWO new goats and do ANOTHER lottery.",ex:"Follow the arrows: on our test, both paths lead to the same green box.",he:""},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"What must be the same about the two goats? What happens if one dies? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"sort",q:"Must the two goats be the same in this?",bins:[{id:"y",t:"YES, the same",e:"✅"},{id:"n",t:"Not on the list",e:"❌"}],
+    items:[{e:"📏",t:"Height",b:"y",why:"Yes: the same height."},{e:"💰",t:"How much they are worth",b:"y",why:"Yes: the same value."},{e:"👀",t:"How they look",b:"y",why:"Yes: the same appearance."},{e:"👪",t:"Their family",b:"n",why:"Family is not on the list."},{e:"✂️",t:"Hair length",b:"n",why:"Hair length is not on the list."}]},
+   {type:"mcq",qs:[TQ(1),B("Which real answer is missing from the choices in question 1?",["Appearance (their look)","Their family line","Their age in months"],0,"Appearance: what they look like. Also that they were bought at the same time."),
+    TQ(2),B("What if the goats are not the same in these ways? Can they be used on Yom Kippur?",["Yes, still kosher (bedieved)","No, they must be replaced","Only if a navi agrees"],0,"Yes: still kosher, bedieved."),
+    TQ(3),TQ(4),
+    TH("Reuven bought one goat on Sunday and the other on Monday. They look the same. Can they be used?",["Yes: bedieved they are kosher","No: they must be sold","Only with a third goat"],0,"Best is one purchase, but bedieved they are still kosher."),
+    TH("The goat for Hashem dies right AFTER the goral. What do we do?",["Buy two new goats, new goral","Switch the Azazel goat over","Skip that korban this year"],0,"After the goral: two new goats and another lottery.")]}]},
+ {id:"extra",name:"The Extra Goat",ico:"🌿",sub:"Two opinions, and why",
+  intro:"After buying two new goats, there is one goat too many. What happens to it?",
+  cards:[
+   {w:"Two opinions",pic:DIA.extra,say:"The תַּנָּא קַמָּא (the first opinion in the Mishnah) says: the extra goat grazes until it gets a mum (a blemish).",ex:"On our test it is written יִרְעוּ עַד שֶׁיִּסְתָּאֲבוּ. Rebbe Yehuda says: the ORIGINAL goat is the extra one, and it is left to die (on the test: \"starved to death\").",he:""},
+   {w:"Why the original one?",pic:()=>emo("✅ ➡️ ❌"),say:"Rebbe Yehuda's reason: נִרְאָה וְנִדְחָה. It was once kosher, then it was disqualified (pushed away).",ex:"Once it was pushed away, it can't come back.",he:"נראה ונדחה"},
+   {w:"Isn't that cruel?",pic:()=>emo("📜"),say:"We are usually not allowed to make animals suffer (tza'ar ba'alei chayim). But here, Hashem said so: it is an exception.",ex:"Another example with the same din: a chatas whose owner died.",he:"צער בעלי חיים"},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"What do the two opinions say about the extra goat, and why? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"mcq",qs:[TQ(5),
+    B(`What is the right answer in Hebrew? ${H("יִרְעוּ עַד שֶׁ...")}`,[H("יִסְתָּאֲבוּ"),H("יָמוּתוּ"),H("יִמָּכְרוּ")],0,"יִסְתָּאֲבוּ (yistaavu): until they get a mum."),
+    B("According to Rebbe Yehuda, which goat is the extra one?",["The original one","The newer one","The bigger one"],0,"The original one."),
+    B("Why does Rebbe Yehuda make the original one the extra?",[`${H("נִרְאָה וְנִדְחָה")}: pushed away`,"It was older than the new ones","It looked different from the rest"],0,"נִרְאָה וְנִדְחָה."),
+    TQ(6),
+    B("Why is this okay according to the Torah?",["Hashem said so: an exception","Goats don't feel any pain","It was already very sick"],0,"Hashem said so. It is an exception."),
+    B("What would be another example of an animal that has this din?",["A chatas whose owner died","An olah brought on Pesach","A shelamim for a simcha"],0,"A chatas whose owner died."),
+    TH("By Rebbe Yehuda, why can't the original goat go back to being used?",["Once pushed away, it stays away","It got too old to be a korban","It no longer matches the new goat"],0,"נִרְאָה וְנִדְחָה: once it was pushed away, it can't come back.")]}]},
+ {id:"viduy",name:"The Viduy and the Masham",ico:"🙏",sub:"Whose sins, and who can bring the goat",
+  intro:"The Cohen Gadol says viduy over the goat. Then someone has to bring it away.",
+  cards:[
+   {w:"Three viduyim",pic:DIA.viduy,say:"Over the goat to Azazel, the Cohen Gadol confesses the sins of ALL of Klal Yisrael.",ex:"Read the chart top to bottom: in the last perek, over his ox, he said viduy for his own sins, his household's sins, and the sins of the Cohanim.",he:"וידוי על כל ישראל"},
+   {w:"Who can be the Masham?",pic:()=>emo("✅ 🚫"),say:"The תַּנָּא קַמָּא says anyone is kosher. But the כֹּהֲנִים גְּדוֹלִים made a rule: it can't be a Yisrael (or a Levi).",ex:"Rebbe Yosei said he once saw a Yisrael take the goat. His name was Arsela.",he:"הַכֹּל כְּשֵׁרִין לְהוֹלִיכוֹ, אֶלָּא שֶׁעָשׂוּ כֹּהֲנִים גְּדוֹלִים קֶבַע"},
+   {w:"His name in the Chumash",pic:()=>emo("📖"),say:"In the Chumash, the Masham is called אִישׁ עִתִּי (Ish Itti).",ex:"The Yerushalmi says: he would die that year.",he:"איש עתי"},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"Whose sins are confessed over the goat? Who may bring the goat? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"mcq",qs:[TQ(7),
+    B("What viduyim were said over his ox (the last perek)?",["His, his house's, the Cohanim's","Only the sins of the Leviim","The sins of all the nations"],0,"His own, his household's, and the Cohanim's."),
+    TQ(8),B("Rebbe Yosei saw a Yisrael take the goat. What was his name?",["Arsela","Kalpi","Bavli"],0,"Arsela."),
+    TQ(25),B("What did the Yerushalmi say about this person's life?",["He would die that year","He would become rich","He would be the next Cohen Gadol"],0,"He would die that year."),
+    TH("Shimon is a Levi. By the Cohanim Gedolim's rule, can he be the Masham?",["No: not a Yisrael or a Levi","Yes: every Levi may do it","Only if a Cohen walks with him"],0,"The rule: it can't be a Yisrael, or a Levi.")]}]},
+ {id:"walk",name:"The Walk to the Cliff",ico:"🛖",sub:"Ten sukkos on the way",
+  intro:"Now the Masham walks the goat to the cliff. Let's follow him on the map!",
+  cards:[
+   {w:"The map",pic:DIA.route,say:"From Yerushalayim to the cliff there were 10 sukkos (huts), about 1 mil apart.",ex:"Read the map from left to right: Yerushalayim, sukkah 1 to 10, then the cliff. The red line shows where the desert starts: between sukkah 2 and 3.",he:"עשר סוכות"},
+   {w:"Who walked with him?",pic:()=>emo("🎩🎩🚶"),say:"The important people of Yerushalayim accompanied him to the first sukkah. After that, the people of each sukkah walked with him to the next sukkah.",ex:"But to the cliff, nobody went with him: it's אֶרֶץ גְּזֵרָה, a desolate place.",he:"יקירי ירושלים"},
+   {w:"Here is food, here is water",pic:()=>emo("🍞💧"),say:"At each sukkah, people said: \"Here is food, here is water\" (הֲרֵי מָזוֹן, הֲרֵי מַיִם).",ex:"Why did that make it easier to fast? פַּת בְּסַלּוֹ: when you know you COULD eat if you wanted to, it is easier not to.",he:"הרי מזון, הרי מים"},
+   {w:"How far?",pic:()=>emo("📏 12"),say:"The whole walk was 12 mil, which is 90 ris, about 7 to 9 miles.",ex:"On the test, two answers are right: 7-9 miles AND 90 ris.",he:"תשעים ריס, שנים עשר מיל"},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"Walk Abba or Ima through the map: who went with him, and what was said at each sukkah? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"order",q:"Put the walk in order. Tap what came FIRST.",items:[{e:"🏛️",t:"Leave Yerushalayim"},{e:"🎩",t:"Reach the 1st sukkah, with the important people"},{e:"🏜️",t:"The desert begins (between sukkah 2 and 3)"},{e:"🛖",t:"Reach the 10th sukkah"},{e:"⛰️",t:"Walk alone to the cliff"}]},
+   {type:"mcq",qs:[TQ(9),TQ(10),TQ(11),TQ(12),
+    B("Write the Hebrew for \"here is food, here is water\":",[H("הֲרֵי מָזוֹן, הֲרֵי מַיִם"),H("הֲרֵי לֶחֶם, הֲרֵי יַיִן"),H("הֲרֵי מַיִם, הֲרֵי סִדּוּר")],0,"הֲרֵי מָזוֹן, הֲרֵי מַיִם."),
+    B("Why did this make it easier to fast?",[`${H("פַּת בְּסַלּוֹ")}: he could eat`,"The food smelled very bad","The walk made him forget"],0,"פַּת בְּסַלּוֹ."),
+    TQ(13),B("How many mil was this walk?",["12 mil","10 mil","90 mil"],0,"12 mil."),
+    TQ(14),B("Why was he not accompanied to the cliff?",[`${H("אֶרֶץ גְּזֵרָה")}: a desolate place`,"The Masham asked to be alone","The cliff was too far to walk"],0,"אֶרֶץ גְּזֵרָה: a desolate place."),
+    TH("Halfway, the Masham feels very hungry. What does פַּת בְּסַלּוֹ teach about him?",["He knows he could eat if needed","He must keep walking hungry","He has to turn back home"],0,"Knowing he COULD eat made it easier to keep fasting."),
+    TH("The Masham has passed the 7th sukkah. Who is walking with him now?",["The people of the sukkos","The important people only","Nobody, he is all alone"],0,"From sukkah to sukkah, the people of each sukkah walked with him. Only to the cliff he was alone.")]}]},
+ {id:"cliff",name:"At the Cliff",ico:"⛰️",sub:"The red rope, and tumah",
+  intro:"The Masham reaches the cliff. What does he do with the red rope?",
+  cards:[
+   {w:"The red rope",pic:DIA.cliff,say:"He cut the red rope into two. Half he tied on a rock, half on the goat. Then he pushed the goat over the cliff.",ex:"Look at the drawing: one red piece on the rock, one on the goat. By the time it was half way down, it was already torn apart.",he:"חולק לשון של זהורית"},
+   {w:"Where did he stay?",pic:()=>emo("🛖 10"),say:"Where did the Masham spend the rest of Yom Kippur? In the last (10th) sukkah.",ex:"",he:"בסוכה האחרונה"},
+   {w:"When did his clothes become tamei?",pic:DIA.tumah,say:"The תַּנָּא קַמָּא says: when he left the walls of the city. Rebbe Shimon says: when he pushed the goat over the cliff.",ex:"Read the line from left to right: the walls come first, the cliff comes last.",he:"מטמא בגדים"},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"What happened at the cliff, step by step? When did his clothes become tamei? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"sort",q:"Who says it? When did the clothes become tamei?",bins:[{id:"t",t:"תַּנָּא קַמָּא",e:"1️⃣"},{id:"s",t:"Rebbe Shimon",e:"2️⃣"}],
+    items:[{e:"🧱",t:"When he left the walls of the city",b:"t",why:"That's the תַּנָּא קַמָּא."},{e:"⛰️",t:"When he pushed the goat over the cliff",b:"s",why:"That's Rebbe Shimon."}]},
+   {type:"mcq",qs:[TQ(15),TQ(16),B("Where did the Masham spend the rest of Yom Kippur?",["In the 10th sukkah","Back in Yerushalayim","At the edge of the cliff"],0,"In the 10th sukkah."),
+    TQ(17),B("When did his clothes become tamei according to Rebbe Shimon?",["When he pushed the goat","When he reached the 5th sukkah","When he left the city walls"],0,"When he pushed the goat over the cliff."),
+    TH("By Rebbe Shimon: the Masham is at the 10th sukkah, before the cliff. Are his clothes tamei yet?",["Not yet: only at the push","Yes: from the city walls","Yes: from the 3rd sukkah"],0,"Rebbe Shimon: only when he pushes the goat.")]}]},
+ {id:"burn",name:"The Ox and the Goat",ico:"🔥",sub:"What happened to them",
+  intro:"Back in the Beis Hamikdash: what happens to the Cohen Gadol's ox and goat?",
+  cards:[
+   {w:"Step by step",pic:DIA.burn,say:"Their blood had already been sprinkled inside the Kodesh Kadashim. Then the insides were braided and taken out of Yerushalayim to be burnt, and the bodies were braided and burnt outside Yerushalayim.",ex:"Read the 3 boxes from top to bottom.",he:"נִשְׂרָפִים חוּץ לִירוּשָׁלַיִם"},
+   {w:"Wasn't it \"gross\"?",pic:()=>emo("🙂🏅"),say:"How could the Cohanim deal with the insides of the ox and goat? They were used to it, and it was considered an honor.",ex:"",he:"כבוד"},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"What happened to the blood, the insides, and the bodies? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"mcq",qs:[TQ(18),B("How could they deal with the insides? Wasn't it \"gross\"?",["Used to it, and an honor","They wore special gloves","Only Leviim touched them"],0,"They were used to it, and it was an honor."),
+    B("What had been done to the blood from these korbanos?",["Sprinkled in the Kodesh Kadashim","Poured out next to the cliff","Burnt along with the bodies"],0,"It was sprinkled inside the Kodesh Kadashim."),
+    TQ(19)]}]},
+ {id:"know",name:"How Did He Know?",ico:"🚩",sub:"Three opinions",
+  intro:"The Cohen Gadol is waiting in the Beis Hamikdash. How does he know the goat reached the desert?",
+  cards:[
+   {w:"Three opinions",pic:DIA.signals,say:"The תַּנָּא קַמָּא: people stood on lookout platforms and waved cloths. Rebbe Yehuda: they waited the time to walk a mil, return a mil, and wait a mil. Rebbe Yishmael: a red rope at the opening of the Heichal turned white.",ex:"In the diagram, each column is one opinion: the תַּנָּא קַמָּא on the left, then Rebbe Yehuda, then Rebbe Yishmael.",he:"שלש דעות"},
+   {w:"Why did Rebbe Yishmael's way stop?",pic:()=>emo("🟥"),say:"When there was no more Shechina, the rope stopped turning white.",ex:"",he:"הָיָה הַלָּשׁוֹן מַלְבִּין"},
+   {w:"Why did he need to know?",pic:()=>emo("⏳➡️🕍"),say:"Only when he knew the goat reached the desert could the Cohen Gadol continue his Yom Kippur Avoda.",ex:"One avoda he was allowed to do even before: remove the insides of the goat and ox, and send the bodies to be burnt.",he:"להמשיך בעבודה"},
+   {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"Explain the three ways of knowing. Why did one stop? If you get stuck, tap Back and look again.",he:""}],
+  acts:[{type:"sort",q:"Whose opinion is it?",bins:[{id:"t",t:"תַּנָּא קַמָּא",e:"🏳️"},{id:"y",t:"Rebbe Yehuda",e:"⏱️"},{id:"i",t:"Rebbe Yishmael",e:"🟥"}],
+    items:[{e:"💬",t:"Lookout platforms, waving cloths",b:"t",why:"תַּנָּא קַמָּא."},{e:"💬",t:"Walk a mil, return a mil, wait a mil",b:"y",why:"Rebbe Yehuda."},{e:"💬",t:"A red rope at the Heichal turned white",b:"i",why:"Rebbe Yishmael."}]},
+   {type:"mcq",qs:[TQ(20),B("According to Rebbe Yehuda, the Cohen Gadol could continue his avoda when the goat...",["reached the desert (midbar)","reached the first sukkah","reached the 10th sukkah"],0,"When it reached the desert."),
+    TQ(21),B("How many sukkahs on the way was the beginning of the desert?",["Between 2 and 3","Between 9 and 10","Between 5 and 6"],0,"Between 2 and 3."),
+    TQ(22),TQ(23),TQ(24),
+    TH("The Cohen Gadol doesn't know yet if the goat reached the desert. May he take out the insides now?",["Yes, that he may do before","No, he must wait for all","Only after the rope is white"],0,"Removing the insides and sending the bodies may be done even before."),
+    TH("In later years there was no more Shechina. Which way of knowing stopped working?",["The red rope turning white","The lookouts waving cloths","Counting a mil there and back"],0,"Rebbe Yishmael's rope stopped turning white."),B("Which avoda could he do even before he knew?",["Remove the insides, send the bodies","Go into the Kodesh Kadashim again","Bring the afternoon Tamid korban"],0,"Remove the insides of the goat and ox, and send the bodies to be burnt.")]}]}
+];
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("yoma6test-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("yoma6test-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">🐐</div><div class="bubble">Hi! Let's learn Yoma Perek 6: the goat to Azazel, from the very beginning. Start with the first station. Finish each station to win stars, then take the real test!</div></div>
+  <div class="row"><h1>Yoma 6 Test Quest</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Real Test</h3><small>All 25 questions from the Yoma 6 Test. How many can you get?</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">🐐</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Real Test 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];
+  function ask(){const q=TEST[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Question ${q.n} / 25</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/TEST.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===TEST.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<TEST.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/TEST.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / 25</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You're ready for the test!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.n}. ${q.q}</b>${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the test again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>

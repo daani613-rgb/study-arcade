@@ -28,3 +28,9 @@
 - For a 9-year-old starting from zero: "Start here" story so far, then per station: story cards (worksheet drawings, cropped from Rabbi Morris's sheets), pesukim cards, games, story checks; typed worksheet practice per sheet; mixed Whole Perek Review. 52 blanks (18/18/16), all checked against the three answer keys.
 - Source files and crops are outside the repo (/home/claude/bo11 in the build session); data lives in the UNITS array.
 - Reviewed by a Chumash-teacher adversary and a rule-breaker/design adversary; fixes applied (vowel in מוֹפְתַי, wrong choices that fit, answer-length giveaways, capitalized/two-word giveaways, dark-mode contrast, focus). Not changed: the shared template puts <title> inside <body>; the fixed "All games" button can cover content while scrolling (padding added at the bottom only).
+
+## Yoma 6 Test Quest (games/yoma6test.html), built 2026-12-15
+- Source: content in /home/claude/yoma6t/content.js, built into the shmos10 engine by /home/claude/yoma6t/build.py (outside the repo in the build session). 25 test questions match Rabbi Morris's short key; all key bonuses included.
+- Against rote memorizing: answer options are shuffled on every showing (stations and final test); "Think! A new case" transfer questions; a "Tell it in your own words" card per station; bonus wrong answers rebalanced so the right one is not clearly the longest.
+- Diagrams are drawn SVG (DIA functions); colors read from CSS variables at render time (var() does not work in SVG attributes). Real photos were not added: image search returned nothing and commons.wikimedia.org could not be fetched from the build session.
+- Open with the teacher: Q3 key says D (buy two and a new lottery) before the goral; Mishnah 6:1 says buy one mate (choice C) before the goral.
