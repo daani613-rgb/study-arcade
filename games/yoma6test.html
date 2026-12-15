@@ -4,7 +4,10 @@
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
 .lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
 .dia svg{width:100%;height:auto;display:block}
-.picbox:has(.dia){display:block;width:100%}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
 button:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
 :root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
@@ -206,6 +209,16 @@ const DIA={
   "What happened to the ox and goat"),
 };
 
+
+/* Real photos from Unsplash (free license), hotlinked as Unsplash asks, with credit. If a photo can't load, it hides itself. */
+const PH=(id,url,alt,name,user)=>`<figure class="ph"><img src="${url}&w=900&fit=max" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"><figcaption>Photo: <a href="https://unsplash.com/@${user}?utm_source=study_arcade&utm_medium=referral" target="_blank" rel="noopener">${name}</a> on <a href="https://unsplash.com/photos/${id}?utm_source=study_arcade&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
+const PHOTO={
+ goat:()=>PH("mUtYXnpW1ts","https://images.unsplash.com/photo-1573578160998-4f4c7b023aec?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","A real goat","Peter Neumann","peterneumann"),
+ desert:()=>PH("Vud0nbrhv5g","https://images.unsplash.com/photo-1622411946260-4fb0d1c8de63?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","A rocky desert mountain","Vitor Paladini","vtrpldn"),
+ wool:()=>PH("6sTBOtmFlHA","https://images.unsplash.com/photo-1570271081321-ed3c2c9e763e?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","Red wool","Claire Kelly","claire_k"),
+ walls:()=>PH("1xmuSigXQ2Y","https://images.unsplash.com/photo-1574513828579-0c1b434d66df?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","The walls of the Old City of Yerushalayim at Jaffa Gate","Laura Siegal","laurasiegal")
+};
+
 /* ===== The real test (Yoma 6 Test, answers from Rabbi Morris's short key) ===== */
 const TEST=[
  {n:1,q:`The goat to Hashem and the goat ${H("לַעֲזָאזֵל")} should be the same`,o:["hair-length","height","how much they are worth","family"],a:[1,2],why:"Height, and how much they are worth. (The bonus: the same look, and bought at the same time.)"},
@@ -245,6 +258,7 @@ const LEVELS=[
    {w:"The Beis Hamikdash",pic:()=>emo("🏛️"),say:"The Beis Hamikdash was Hashem's holy house in Yerushalayim. There the Cohanim brought korbanos (offerings) to Hashem.",ex:"The holiest room inside was the Kodesh Kadashim.",he:"בית המקדש בירושלים"},
    {w:"Yom Kippur",pic:()=>emo("🕍✨"),say:"Yom Kippur is the holiest day of the year. We fast, and Hashem forgives our sins.",ex:"On Yom Kippur, the Cohen Gadol did the whole avoda (service) himself.",he:"יום כיפור"},
    {w:"The Cohen Gadol",pic:()=>emo("👳‍♂️"),say:"The Cohen Gadol is the High Priest, the most important Cohen.",ex:"Our perek tells what he did with two goats.",he:"כהן גדול"},
+   {w:"A goat (שָׂעִיר)",pic:PHOTO.goat,say:"This is a real goat. In Hebrew a goat is a שָׂעִיר (sa'ir).",ex:"Our perek is all about two goats like this one.",he:""},
    {w:"Two goats",pic:DIA.goral,say:"On Yom Kippur there were two goats. A lottery (גּוֹרָל) decided which goat was \"for Hashem\" and which was sent away \"to Azazel\".",ex:"Look at the diagram: one lottery, two answers. The goat to Azazel is called the שָׂעִיר הַמִּשְׁתַּלֵּחַ: the goat that is sent away.",he:"גורל: לה׳ ולעזאזל"},
    {w:"The Masham",pic:()=>emo("🚶‍♂️🐐"),say:"The person who brings the goat to Azazel is called the Masham (מש״ם). He walks the goat far away to a cliff in the desert.",ex:"We will learn who he can be, and everything that happened on his walk.",he:"המשלח את השעיר"},
    {w:"A mil",pic:()=>emo("📏🚶"),say:"A mil is a way to measure how far: about two-thirds of a mile.",ex:"The whole walk to the cliff was 12 mil, about 7 to 9 miles.",he:"מיל"}],
@@ -296,6 +310,8 @@ const LEVELS=[
  {id:"walk",name:"The Walk to the Cliff",ico:"🛖",sub:"Ten sukkos on the way",
   intro:"Now the Masham walks the goat to the cliff. Let's follow him on the map!",
   cards:[
+   {w:"Leaving Yerushalayim",pic:PHOTO.walls,say:"These are the walls of the Old City of Yerushalayim today. The Masham started his walk inside Yerushalayim.",ex:"The תַּנָּא קַמָּא says: once he left the city walls, his clothes became tamei. We'll learn that soon!",he:""},
+   {w:"The desert",pic:PHOTO.desert,say:"This is what a rocky desert mountain looks like. The Masham walked into a desert like this, all the way to a cliff.",ex:"It was a desolate place (אֶרֶץ גְּזֵרָה): nobody lived there.",he:""},
    {w:"The map",pic:DIA.route,say:"From Yerushalayim to the cliff there were 10 sukkos (huts), about 1 mil apart.",ex:"Read the map from left to right: Yerushalayim, sukkah 1 to 10, then the cliff. The red line shows where the desert starts: between sukkah 2 and 3.",he:"עשר סוכות"},
    {w:"Who walked with him?",pic:()=>emo("🎩🎩🚶"),say:"The important people of Yerushalayim accompanied him to the first sukkah. After that, the people of each sukkah walked with him to the next sukkah.",ex:"But to the cliff, nobody went with him: it's אֶרֶץ גְּזֵרָה, a desolate place.",he:"יקירי ירושלים"},
    {w:"Here is food, here is water",pic:()=>emo("🍞💧"),say:"At each sukkah, people said: \"Here is food, here is water\" (הֲרֵי מָזוֹן, הֲרֵי מַיִם).",ex:"Why did that make it easier to fast? פַּת בְּסַלּוֹ: when you know you COULD eat if you wanted to, it is easier not to.",he:"הרי מזון, הרי מים"},
@@ -312,6 +328,7 @@ const LEVELS=[
  {id:"cliff",name:"At the Cliff",ico:"⛰️",sub:"The red rope, and tumah",
   intro:"The Masham reaches the cliff. What does he do with the red rope?",
   cards:[
+   {w:"Red wool",pic:PHOTO.wool,say:"This is red wool. The \"red rope\" in our perek was a strip of red wool like this.",ex:"In the Mishnah it is called לָשׁוֹן שֶׁל זְהוֹרִית.",he:""},
    {w:"The red rope",pic:DIA.cliff,say:"He cut the red rope into two. Half he tied on a rock, half on the goat. Then he pushed the goat over the cliff.",ex:"Look at the drawing: one red piece on the rock, one on the goat. By the time it was half way down, it was already torn apart.",he:"חולק לשון של זהורית"},
    {w:"Where did he stay?",pic:()=>emo("🛖 10"),say:"Where did the Masham spend the rest of Yom Kippur? In the last (10th) sukkah.",ex:"",he:"בסוכה האחרונה"},
    {w:"When did his clothes become tamei?",pic:DIA.tumah,say:"The תַּנָּא קַמָּא says: when he left the walls of the city. Rebbe Shimon says: when he pushed the goat over the cliff.",ex:"Read the line from left to right: the walls come first, the cliff comes last.",he:"מטמא בגדים"},
