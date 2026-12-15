@@ -155,9 +155,10 @@ const DIA={
   ARROW(140,56,90,96)+ARROW(220,56,270,96)+
   BOX(10,100,160,44)+T(90,128,"BEFORE the goral")+
   BOX(190,100,160,44)+T(270,128,"AFTER the goral")+
-  ARROW(90,146,150,196)+ARROW(270,146,210,196)+
-  BOX(40,200,280,86,"var(--good-soft)","var(--good)")+T(180,236,"Buy TWO new goats")+T(180,264,"and do ANOTHER lottery"),
-  "Before or after the lottery: buy two new goats and do another lottery"),
+  ARROW(90,146,90,190)+ARROW(270,146,270,190)+
+  BOX(10,194,160,96,"var(--good-soft)","var(--good)")+T(90,226,"Buy ONE goat")+T(90,250,"to match the")+T(90,274,"one that's left")+
+  BOX(190,194,160,96,"var(--good-soft)","var(--good)")+T(270,226,"Buy TWO goats")+T(270,250,"and do a NEW")+T(270,274,"lottery"),
+  "Before the lottery: buy one goat to match. After the lottery: buy two goats and do a new lottery"),
  extra:()=>svg("0 0 360 280",DEFS+
   T(180,24,"Now there is one EXTRA goat. What happens to it?",{s:13})+
   BOX(10,40,165,230,"var(--good-soft)","var(--good)")+T(92,66,"תַּנָּא קַמָּא",{he:1,s:17})+T(92,88,"(the first opinion)",{s:12,w:600})+
@@ -212,7 +213,10 @@ const DIA={
 
 /* Real photos from Unsplash (free license), hotlinked as Unsplash asks, with credit. If a photo can't load, it hides itself. */
 const PH=(id,url,alt,name,user)=>`<figure class="ph"><img src="${url}&w=900&fit=max" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"><figcaption>Photo: <a href="https://unsplash.com/@${user}?utm_source=study_arcade&utm_medium=referral" target="_blank" rel="noopener">${name}</a> on <a href="https://unsplash.com/photos/${id}?utm_source=study_arcade&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
+const PHL=(src,alt,credit)=>`<figure class="ph"><img src="${src}" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"><figcaption>${credit}</figcaption></figure>`;
 const PHOTO={
+ temple:()=>PHL("img/temple-model-wide.jpg","A model of the Beis Hamikdash in Yerushalayim, Israel Museum","Model at the Israel Museum. Photo: Berthold Werner, public domain, via <a href=\"https://commons.wikimedia.org/wiki/File:Jerusalem_Modell_BW_2.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"),
+ templeClose:()=>PHL("img/temple-model-close.jpg","A close model of the Beis Hamikdash building and its courtyard","Model at the Israel Museum. Photo: M.t.lifshits, <a href=\"https://creativecommons.org/licenses/by-sa/3.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 3.0</a>, via <a href=\"https://commons.wikimedia.org/wiki/File:Model_of_Jerusalem_in_the_Late_Second_Temple_Period.JPG\" target=\"_blank\" rel=\"noopener\">Wikimedia Commons</a>"),
  goat:()=>PH("mUtYXnpW1ts","https://images.unsplash.com/photo-1573578160998-4f4c7b023aec?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","A real goat","Peter Neumann","peterneumann"),
  desert:()=>PH("Vud0nbrhv5g","https://images.unsplash.com/photo-1622411946260-4fb0d1c8de63?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","A rocky desert mountain","Vitor Paladini","vtrpldn"),
  wool:()=>PH("6sTBOtmFlHA","https://images.unsplash.com/photo-1570271081321-ed3c2c9e763e?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","Red wool","Claire Kelly","claire_k"),
@@ -223,7 +227,7 @@ const PHOTO={
 const TEST=[
  {n:1,q:`The goat to Hashem and the goat ${H("לַעֲזָאזֵל")} should be the same`,o:["hair-length","height","how much they are worth","family"],a:[1,2],why:"Height, and how much they are worth. (The bonus: the same look, and bought at the same time.)"},
  {n:2,q:"The two goats should be bought",o:["from Beis Avtinas","in the same week (but not necessarily the same day)","in the same month (but not necessarily the same week)","in the same transaction"],a:[3],why:"In the same transaction: one purchase."},
- {n:3,q:`If one of the two goats dies before the ${H("גּוֹרָל")}, we`,o:["don't buy any other goats",`buy two new goats, but we don't do another ${H("גּוֹרָל")}`,"buy one goat to take its place","buy two new goats and we do another lottery"],a:[3],why:"Buy two new goats and do another lottery."},
+ {n:3,q:`If one of the two goats dies before the ${H("גּוֹרָל")}, we`,o:["don't buy any other goats",`buy two new goats, but we don't do another ${H("גּוֹרָל")}`,"buy one goat to take its place","buy two new goats and we do another lottery"],a:[2],why:"Before the goral, we just buy one goat to match the one that is left (Mishnah 6:1)."},
  {n:4,q:`If one of the two goats dies after the ${H("גּוֹרָל")}, we buy two new goats. Do we have to do another lottery?`,o:["no","yes","only if they look different than the one that's left","only if they are more expensive than the one that died"],a:[1],why:"Yes, another lottery."},
  {n:5,q:`According to ${H("תַּנָּא קַמָּא")} what do you do with the extra goat?`,o:["it must die","it grazes until it develops a mum","it's sold and you buy other korban animals with the money","you push it off the cliff with the other goat to Azazel"],a:[1],why:`It grazes until it develops a mum (${H("יִסְתָּאֲבוּ")}).`},
  {n:6,q:"What would happen to the extra goat according to Rebbe Yehuda?",o:["It would be starved to death","it would be eaten after Yom Kippur","It would be sold to the gardeners"],a:[0],why:"It would be left to die. Hashem said so: it is an exception to tza'ar ba'alei chayim."},
@@ -255,7 +259,8 @@ const LEVELS=[
  {id:"start",name:"Start here: Yom Kippur",ico:"🏛️",sub:"Who's who, from the very beginning",
   intro:"Shalom! Before the perek, let's learn the story from the beginning. Tap 🔊 on any card to hear it.",
   cards:[
-   {w:"The Beis Hamikdash",pic:()=>emo("🏛️"),say:"The Beis Hamikdash was Hashem's holy house in Yerushalayim. There the Cohanim brought korbanos (offerings) to Hashem.",ex:"The holiest room inside was the Kodesh Kadashim.",he:"בית המקדש בירושלים"},
+   {w:"The Beis Hamikdash",pic:PHOTO.temple,say:"The Beis Hamikdash was Hashem's holy house in Yerushalayim. There the Cohanim brought korbanos (offerings) to Hashem.",ex:"The holiest room inside was the Kodesh Kadashim.",he:"בית המקדש בירושלים"},
+   {w:"Up close",pic:PHOTO.templeClose,say:"This is a model, a small copy, of the Beis Hamikdash. The tall building in the middle is the Heichal. Inside it was the Kodesh HaKodashim.",ex:"The open yard around it is the Azarah (courtyard). The two goats stood in the Azarah.",he:"עֲזָרָה"},
    {w:"Yom Kippur",pic:()=>emo("🕍✨"),say:"Yom Kippur is the holiest day of the year. We fast, and Hashem forgives our sins.",ex:"On Yom Kippur, the Cohen Gadol did the whole avoda (service) himself.",he:"יום כיפור"},
    {w:"The Cohen Gadol",pic:()=>emo("👳‍♂️"),say:"The Cohen Gadol is the High Priest, the most important Cohen.",ex:"Our perek tells what he did with two goats.",he:"כהן גדול"},
    {w:"A goat (שָׂעִיר)",pic:PHOTO.goat,say:"This is a real goat. In Hebrew a goat is a שָׂעִיר (sa'ir).",ex:"Our perek is all about two goats like this one.",he:""},
@@ -271,7 +276,7 @@ const LEVELS=[
   cards:[
    {w:"The same in every way",pic:DIA.goats,say:"The two goats should be the same: the same look (appearance), the same height, and worth the same amount.",ex:"Read the diagram from top to bottom: 4 checkmarks. The last one: they are bought together, in ONE purchase (the same transaction).",he:"שְׁנֵיהֶן שָׁוִין בְּמַרְאֶה וּבְקוֹמָה וּבְדָמִים, וּבִלְקִיחָתָן כְּאֶחָד"},
    {w:"What if they aren't the same?",pic:()=>emo("🐐 ≠ 🐐 ➡️ ✅"),say:"If the goats are not the same in these ways, can they still be used? Yes! They are still kosher (bedieved).",ex:"Bedieved means \"after it already happened\". Best is the same, but if not, it still works.",he:"בדיעבד כשרים"},
-   {w:"If one goat dies",pic:DIA.dies,say:"If one of the goats dies, BEFORE the goral or AFTER the goral, we buy TWO new goats and do ANOTHER lottery.",ex:"Follow the arrows: on our test, both paths lead to the same green box.",he:""},
+   {w:"If one goat dies",pic:DIA.dies,say:"If one goat dies BEFORE the goral, nothing was decided yet. So we just buy ONE goat to match the one that is left. If it dies AFTER the goral, we buy TWO new goats and do a NEW lottery.",ex:"Why the difference? Before the goral, the goats are still just a pair waiting. After the goral, each goat already has its job, so we start fresh with a new pair.",he:"עַד שֶׁלֹּא הִגְרִיל: יִקַּח זוּג לַשֵּׁנִי. מִשֶּׁהִגְרִיל: יָבִיא שְׁנַיִם"},
    {w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:"What must be the same about the two goats? What happens if one dies? If you get stuck, tap Back and look again.",he:""}],
   acts:[{type:"sort",q:"Must the two goats be the same in this?",bins:[{id:"y",t:"YES, the same",e:"✅"},{id:"n",t:"Not on the list",e:"❌"}],
     items:[{e:"📏",t:"Height",b:"y",why:"Yes: the same height."},{e:"💰",t:"How much they are worth",b:"y",why:"Yes: the same value."},{e:"👀",t:"How they look",b:"y",why:"Yes: the same appearance."},{e:"👪",t:"Their family",b:"n",why:"Family is not on the list."},{e:"✂️",t:"Hair length",b:"n",why:"Hair length is not on the list."}]},
@@ -279,9 +284,10 @@ const LEVELS=[
     TQ(2),B("What if the goats are not the same in these ways? Can they be used on Yom Kippur?",["Yes, still kosher (bedieved)","No, they must be replaced","Only if a navi agrees"],0,"Yes: still kosher, bedieved."),
     TQ(3),TQ(4),
     TH("Reuven bought one goat on Sunday and the other on Monday. They look the same. Can they be used?",["Yes: bedieved they are kosher","No: they must be sold","Only with a third goat"],0,"Best is one purchase, but bedieved they are still kosher."),
+    TH("One goat dies in the morning, before any goral. What do we do?",["Buy one goat to match it","Buy two goats, new goral","Use just the one goat"],0,"Before the goral: just buy one goat to match the one that is left."),
     TH("The goat for Hashem dies right AFTER the goral. What do we do?",["Buy two new goats, new goral","Switch the Azazel goat over","Skip that korban this year"],0,"After the goral: two new goats and another lottery.")]}]},
  {id:"extra",name:"The Extra Goat",ico:"🌿",sub:"Two opinions, and why",
-  intro:"After buying two new goats, there is one goat too many. What happens to it?",
+  intro:"When a goat dies AFTER the goral, we buy two new goats. Now there is one goat too many. What happens to it?",
   cards:[
    {w:"Two opinions",pic:DIA.extra,say:"The תַּנָּא קַמָּא (the first opinion in the Mishnah) says: the extra goat grazes until it gets a mum (a blemish).",ex:"On our test it is written יִרְעוּ עַד שֶׁיִּסְתָּאֲבוּ. Rebbe Yehuda says: the ORIGINAL goat is the extra one, and it is left to die (on the test: \"starved to death\").",he:""},
    {w:"Why the original one?",pic:()=>emo("✅ ➡️ ❌"),say:"Rebbe Yehuda's reason: נִרְאָה וְנִדְחָה. It was once kosher, then it was disqualified (pushed away).",ex:"Once it was pushed away, it can't come back.",he:"נראה ונדחה"},

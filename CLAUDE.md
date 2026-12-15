@@ -33,4 +33,5 @@
 - Source: content in /home/claude/yoma6t/content.js, built into the shmos10 engine by /home/claude/yoma6t/build.py (outside the repo in the build session). 25 test questions match Rabbi Morris's short key; all key bonuses included.
 - Against rote memorizing: answer options are shuffled on every showing (stations and final test); "Think! A new case" transfer questions; a "Tell it in your own words" card per station; bonus wrong answers rebalanced so the right one is not clearly the longest.
 - Diagrams are drawn SVG (DIA functions); colors read from CSS variables at render time (var() does not work in SVG attributes). Real photos were not added: image search returned nothing and commons.wikimedia.org could not be fetched from the build session.
-- Open with the teacher: Q3 key says D (buy two and a new lottery) before the goral; Mishnah 6:1 says buy one mate (choice C) before the goral.
+- Q3 follows Mishnah 6:1 (owner's rule: when the teacher's key and the Mishnah disagree, the Mishnah wins): dies before the goral = buy one goat to match (C); after = two goats and a new goral. The teacher's key said D.
+- Photos: four Unsplash photos are hotlinked with credit (PHOTO in content.js); two Wikimedia Commons photos of the Israel Museum model are stored in games/img/ with credit (public domain; CC BY-SA 3.0). Missing photos hide themselves.
