@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
+button:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+#app{padding-bottom:84px}.opt.ok .l,.opt.no .l{color:var(--ink)}[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none!important}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Forces & Motion Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Forces & Motion (9th grade physical science), from her four note sheets: 8 stations, then a 36-question test */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||15,14)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+/* ===== Forces & Motion: drawings ===== */
+const FB=(x,y,w,h,l)=>BOX(x,y,w,h,"var(--card)","var(--ink)")+(l?T(x+w/2,y+h/2+5,l,{s:13}):"");
+const PUSHER=(x,y,c,flip)=>`<g transform="translate(${x},${y})${flip?" scale(-1,1)":""}"><circle cx="0" cy="-30" r="12" fill="${c}"/><line x1="0" y1="-18" x2="0" y2="12" stroke="${c}" stroke-width="6" stroke-linecap="round"/><line x1="0" y1="-10" x2="22" y2="-6" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="12" x2="-10" y2="34" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line x1="0" y1="12" x2="10" y2="34" stroke="${c}" stroke-width="5" stroke-linecap="round"/></g>`;
+const tug=(l,r,label)=>svg("0 0 360 170",DEFS+
+  `<line x1="10" y1="132" x2="350" y2="132" stroke="var(--line)" stroke-width="3"/>`+
+  PUSHER(118,98,"#e0a100")+PUSHER(242,98,"#d6336c",true)+FB(150,70,60,60,"box")+
+  ARROW(40,40,140,40,"#b07d00")+T(85,28,l+" N →",{s:15})+
+  ARROW(320,40,220,40,"#b8275a")+T(275,28,"← "+r+" N",{s:15})+
+  T(180,160,label,{s:14}),
+  `${l} newtons push right, ${r} newtons push left. ${label}`);
+const DIA={
+ push:()=>svg("0 0 360 150",DEFS+
+   BOX(10,20,160,110,"var(--card)")+T(90,48,"PUSH 👉",{s:18})+T(90,78,"kick a ball,")+T(90,100,"open a door")+
+   BOX(190,20,160,110,"var(--card)")+T(270,48,"👈 PULL",{s:18})+T(270,78,"tug a rope,")+T(270,100,"drag a chair"),
+   "A force is a push or a pull"),
+ balanced:()=>tug(10,10,"Net force = 10 − 10 = 0 N → nothing changes"),
+ inertia:()=>svg("0 0 360 170",DEFS+
+   `<rect x="40" y="96" width="260" height="10" rx="3" fill="#8b6b4a"/><rect x="60" y="106" width="10" height="56" fill="#8b6b4a"/><rect x="270" y="106" width="10" height="56" fill="#8b6b4a"/>`+
+   `<line x1="40" y1="92" x2="300" y2="92" stroke="#d6336c" stroke-width="5"/>`+
+   T(130,82,"🍽️",{s:26})+T(200,82,"🥛",{s:26})+
+   ARROW(306,92,352,92,"#d6336c")+T(170,30,"Yank the cloth FAST →",{s:15})+T(170,52,"the dishes stay put (inertia!)",{s:14}),
+   "Pulling a tablecloth fast: the dishes stay where they are because of inertia"),
+ tri:()=>svg("0 0 360 210",
+   `<path d="M180,14 L330,190 L30,190 Z" fill="var(--good-soft)" stroke="var(--good)" stroke-width="3"/>`+
+   `<line x1="85" y1="122" x2="275" y2="122" stroke="var(--ink)" stroke-width="3"/><line x1="180" y1="122" x2="180" y2="190" stroke="var(--ink)" stroke-width="3"/>`+
+   T(180,95,"F",{s:34})+T(130,170,"m",{s:30})+T(230,170,"a",{s:30})+`<rect x="168" y="146" width="24" height="24" rx="6" fill="var(--good-soft)"/>`+T(180,165,"×",{s:22}),
+   "Formula triangle: F on top, m and a on the bottom. F = m × a, m = F ÷ a, a = F ÷ m"),
+ wall:()=>svg("0 0 360 180",DEFS+
+   `<rect x="290" y="10" width="40" height="160" fill="#b9a79a" stroke="var(--ink)" stroke-width="2"/>`+
+   PUSHER(262,130,"#2554b0")+
+   T(284,30,"You push the wall →",{s:13,a:"end"})+ARROW(120,42,284,42,"#2554b0")+
+   T(284,72,"← The wall pushes you back",{s:13,a:"end"})+ARROW(284,84,120,84,"#d6336c")+
+   T(10,172,"Same size, opposite direction",{s:14,a:"start"}),
+   "You push the wall, and the wall pushes you back with an equal force in the opposite direction"),
+ frictypes:()=>svg("0 0 360 230",DEFS+
+   BOX(10,10,340,62,"var(--card)")+T(180,36,"STATIC: not moving yet",{s:15})+T(180,58,"a heavy box that won't budge",{s:13})+
+   `<path d="M10,86 h340" stroke="var(--line)" stroke-width="2" stroke-dasharray="6 6"/>`+T(180,104,"KINETIC (moving) friction:",{s:14,c:"var(--muted)"})+
+   BOX(10,114,165,100,"var(--card)")+T(92,142,"SLIDING",{s:15})+T(92,166,"sliding past")+T(92,188,"(a sled, a book)")+
+   BOX(185,114,165,100,"var(--card)")+T(267,142,"ROLLING",{s:15})+T(267,166,"rolling across")+T(267,188,"(a wheel, a ball)"),
+   "Three types of friction: static when nothing moves yet; sliding and rolling are kinetic, meaning moving"),
+ air:()=>svg("0 0 360 200",DEFS+
+   T(90,26,"Small surface",{s:14})+`<circle cx="90" cy="70" r="14" fill="var(--ink)"/>`+ARROW(90,90,90,170)+T(90,192,"falls fast",{s:13})+
+   T(270,26,"Large surface",{s:14})+`<path d="M200,70 Q270,20 340,70 Z" fill="#e0a100"/><line x1="205" y1="70" x2="270" y2="110" stroke="var(--ink)"/><line x1="335" y1="70" x2="270" y2="110" stroke="var(--ink)"/><circle cx="270" cy="116" r="9" fill="var(--ink)"/>`+
+   ARROW(270,130,270,160)+T(270,192,"falls slowly",{s:13})+
+   T(232,92,"air",{s:13,c:"var(--muted)"})+T(318,96,"air",{s:13,c:"var(--muted)"}),
+   "A small surface falls fast; a large surface like a parachute hits more air molecules and falls slowly"),
+ freefall:()=>svg("0 0 360 230",DEFS+
+   `<line x1="10" y1="212" x2="350" y2="212" stroke="var(--line)" stroke-width="3"/>`+
+   BOX(80,20,70,40,"#5b8def","var(--ink)")+T(115,46,"1.5 kg",{s:13,c:"#fff"})+
+   `<ellipse cx="245" cy="40" rx="50" ry="26" fill="#8d8d8d" stroke="var(--ink)" stroke-width="2"/>`+T(245,45,"15 kg",{s:13,c:"#fff"})+
+   ARROW(115,66,115,198)+ARROW(245,72,245,198)+
+   T(180,130,"no air",{s:13,c:"var(--muted)"})+T(180,150,"resistance",{s:13,c:"var(--muted)"})+
+   T(180,228,"They land at the SAME time",{s:14}),
+   "A 1.5 kilogram book and a 15 kilogram rock dropped together land at the same time when there is no air resistance"),
+ speedup:()=>svg("0 0 360 240",
+   [0,1,2,3].map(i=>T(10,`${40+i*42}`,`After ${i} s`,{s:13,a:"start"})+`<rect x="95" y="${26+i*42}" width="${Math.max(i*9.8*6,3)}" height="20" rx="5" fill="#e0a100"/>`+T(`${105+i*9.8*6}`,`${41+i*42}`,`${(i*9.8).toFixed(1)} m/s`,{s:13,a:"start"})).join("")+
+   T(180,210,"Speed grows by 9.8 m/s each second.",{s:13})+T(180,230,"That growth (acceleration) never changes.",{s:13}),
+   "Each second the falling ball goes 9.8 meters per second faster; the speed grows but the acceleration stays constant"),
+ massweight:()=>svg("0 0 360 200",
+   BOX(10,10,165,180,"var(--card)")+T(92,38,"🌍 Earth",{s:16})+T(92,80,"Mass: 50 kg",{s:15})+T(92,110,"Weight: big",{s:15})+T(92,150,"strong gravity",{s:13,c:"var(--muted)"})+
+   BOX(185,10,165,180,"var(--card)")+T(267,38,"🌕 Moon",{s:16})+T(267,80,"Mass: 50 kg",{s:15})+T(267,110,"Weight: small",{s:15})+T(267,150,"weak gravity",{s:13,c:"var(--muted)"}),
+   "The same person has the same mass on Earth and the Moon, but a smaller weight on the Moon")
+};
+DIA.unbalanced=()=>tug(8,5,"Net force = 8 − 5 = 3 N → box accelerates RIGHT");
+
+/* Real photos from Unsplash (free license), hotlinked with credit. A photo that can't load hides itself. */
+const PH=(id,url,alt,name,user)=>`<figure class="ph"><img src="${url}&w=900&fit=max" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')"><figcaption>Photo: <a href="https://unsplash.com/@${user}?utm_source=study_arcade&utm_medium=referral" target="_blank" rel="noopener">${name}</a> on <a href="https://unsplash.com/photos/${id}?utm_source=study_arcade&utm_medium=referral" target="_blank" rel="noopener">Unsplash</a></figcaption></figure>`;
+const PHOTO={
+ cradle:()=>PH("KUeJcc4YUug","https://images.unsplash.com/photo-1611784601826-d17011218c7b?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","A Newton's cradle","engin akyurt","enginakyurt"),
+ chute:()=>PH("4VFzumAg1nQ","https://images.unsplash.com/photo-1591126992157-8f85b3913a7f?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","A person under an open parachute","Mario Majer","mariomajer"),
+ moon:()=>PH("UeSpvB0Qo88","https://images.unsplash.com/photo-1614726365930-627c75da663e?ixlib=rb-4.1.0&q=85&fm=jpg&crop=entropy&cs=srgb","Astronaut Buzz Aldrin on the Moon, 1969","NASA","nasa")
+};
+
+/* ===== The final test: built only from her four note sheets ===== */
+const TEST=[
+ {n:1,q:"A force is",o:["any push or pull on an object","the amount of matter in an object","the speed of an object","the energy stored in food"],a:[0],why:"A force is any push or pull exerted on an object."},
+ {n:2,q:"Forces are the cause of",o:["mass (the amount of matter)","acceleration (a change in velocity)","inertia (resisting any change in motion)","weight (the pull of gravity)"],a:[1],why:"Forces cause acceleration: a change in an object's velocity."},
+ {n:3,q:"Balanced forces",o:["make an object speed up","make an object change direction","do not change an object's motion","always stop a moving object"],a:[2],why:"Balanced forces cancel out, so they do not change motion."},
+ {n:4,q:"Unbalanced forces",o:["cancel out completely","cause an object to accelerate","never act on moving objects","are only found in space"],a:[1],why:"Unbalanced forces do not cancel out, so the object accelerates."},
+ {n:5,q:"The combination of all the forces acting on an object is called the",o:["net force","free fall","gravity","inertia"],a:[0],why:"All the forces together = the net force."},
+ {n:6,q:"Who described the relationship between motion and force in three laws?",o:["Albert Einstein","Sir Isaac Newton","Galileo Galilei","Thomas Edison"],a:[1],why:"Sir Isaac Newton: Newton's 3 laws of motion."},
+ {n:7,q:"Newton's 1st law: an object at rest stays at rest, and an object in motion stays in motion, unless",o:["it runs out of energy on its own","acted on by an unbalanced force","it has a very large mass","it is very far from Earth"],a:[1],why:"Unless an unbalanced force acts on it."},
+ {n:8,q:"Newton's 1st law is also called the law of",o:["gravity","acceleration","inertia","friction"],a:[2],why:"The law of inertia."},
+ {n:9,q:"Inertia is the tendency of an object to",o:["fall toward the center of Earth","resist a change in its motion","create heat when it rubs","push back on whatever pushes it"],a:[1],why:"Inertia: an object resists a change in its motion."},
+ {n:10,q:"You yank a tablecloth out fast and the dishes stay on the table. This shows",o:["inertia","air resistance","Newton's 3rd law","free fall"],a:[0],why:"The dishes resist the change in motion: inertia (Newton's 1st law)."},
+ {n:11,q:"Newton's 2nd law describes the relationship between",o:["mass, weight, and gravity","force, mass, and acceleration","action, reaction, and inertia","friction, heat, and speed"],a:[1],why:"Force, mass, and acceleration: F = m × a."},
+ {n:12,q:"Which formula is Newton's 2nd law?",o:["F = m + a","F = m × a","F = m ÷ a","F = a ÷ m"],a:[1],why:"F = m × a (force = mass times acceleration)."},
+ {n:13,q:"The unit for force is the",o:["kilogram (kg)","meter per second (m/s)","Newton (N)","Joule (J)"],a:[2],why:"Force is measured in Newtons (N)."},
+ {n:14,q:"What net force is needed for a 160 kg car to accelerate at 2.0 m/s²?",o:["80 N","162 N","320 N","3,200 N"],a:[2],why:"F = m × a = 160 × 2.0 = 320 N."},
+ {n:15,q:"A baseball accelerates down at 9.8 m/s². The gravitational force on it is 1.4 N. What is its mass?",o:["0.14 kg","7 kg","13.7 kg","11.2 kg"],a:[0],why:"m = F ÷ a = 1.4 ÷ 9.8 ≈ 0.14 kg."},
+ {n:16,q:"A 200 kg sailboat has an unbalanced force of 895 N pushing it. What is its acceleration?",o:["0.22 m/s²","4.48 m/s²","695 m/s²","179,000 m/s²"],a:[1],why:"a = F ÷ m = 895 ÷ 200 ≈ 4.48 m/s²."},
+ {n:17,q:"Newton's 3rd law: for every action there is",o:["a bigger reaction in the same direction","an equal and opposite reaction","no reaction at all","a smaller reaction a second later"],a:[1],why:"An equal and opposite reaction force."},
+ {n:18,q:"You push against a wall and the wall pushes back on you. Which law is this?",o:["Newton's 1st law","Newton's 2nd law","Newton's 3rd law","The law of gravity"],a:[2],why:"Action and reaction: Newton's 3rd law. (A Newton's cradle is another example.)"},
+ {n:19,q:"Friction is the force that ___ motion between two surfaces that are touching.",o:["speeds up","opposes","creates","ignores"],a:[1],why:"Friction opposes motion between touching surfaces."},
+ {n:20,q:"Rubbing your palms together makes friction that produces",o:["light","sound only","heat","magnetism"],a:[2],why:"Friction produces heat. Try it!"},
+ {n:21,q:"Because of friction, to keep a ball rolling on a flat floor you must",o:["keep applying a force","do nothing at all","make the ball heavier","push it only once"],a:[0],why:"Friction keeps slowing it, so a constant force is needed to keep it moving."},
+ {n:22,q:"Friction between two surfaces that are NOT moving past each other is",o:["sliding friction","rolling friction","static friction","air resistance"],a:[2],why:"Not moving yet = static friction."},
+ {n:23,q:"Which two types of friction are kinetic (moving) friction?",o:["static and rolling","rolling and sliding","sliding and static","static and air"],a:[1],why:"Rolling and sliding happen while things move: kinetic friction."},
+ {n:24,q:"A sled glides down a snowy hill. Which friction slows it?",o:["static friction","rolling friction","sliding friction","no friction at all"],a:[2],why:"The sled slides past the snow: sliding friction."},
+ {n:25,q:"Air resistance is caused by friction between the surface of a moving object and",o:["the ground","air molecules","sunlight","gravity"],a:[1],why:"Air resistance = friction with the air molecules."},
+ {n:26,q:"At the same speed, which object will feel more air resistance?",o:["one with a larger surface","one with a smaller surface","the heavier one","they always feel the same"],a:[0],why:"A larger surface pushes into more air, so more air resistance."},
+ {n:27,q:"As an object's speed increases, its air resistance",o:["decreases","stays the same","increases","disappears"],a:[2],why:"Faster = more air resistance."},
+ {n:28,q:"Every object exerts a ___ force on every other object in the universe.",o:["magnetic","frictional","gravitational","electric"],a:[2],why:"Every object pulls on every other object with a gravitational force."},
+ {n:29,q:"An object is in free fall when",o:["it is moving very fast","gravity is the only force acting on it","it is falling straight down","air resistance is the biggest force"],a:[1],why:"Free fall = gravity is the only force acting."},
+ {n:30,q:"Near Earth's surface, free-fall acceleration is about",o:["1 m/s²","9.8 m/s²","98 m/s²","0.98 m/s²"],a:[1],why:"9.8 m/s² (often rounded to 10 m/s²)."},
+ {n:31,q:"Without air resistance, you drop a 1.5 kg book and a 15 kg rock from the same height. Which lands first?",o:["the rock, because it is heavier","the book, because it is lighter","they land at the same time","the rock, because gravity pulls it harder"],a:[2],why:"All objects fall at the same rate, regardless of mass."},
+ {n:32,q:"Why does a heavy object fall at the same rate as a light one?",o:["It has more mass, so it is harder to accelerate","Gravity pulls a heavy object with less force","Air pushes heavy objects down faster","Heavy objects have no inertia when falling"],a:[0],why:"It gets more gravitational force, but its extra mass makes it harder to accelerate. The two cancel out exactly."},
+ {n:33,q:"For an object in free fall, what increases over time?",o:["its acceleration (9.8 m/s²)","its mass (amount of matter)","its velocity (speed)","its weight (pull of gravity)"],a:[2],why:"Velocity keeps increasing. Acceleration stays constant."},
+ {n:34,q:"Mass is",o:["the force of gravity on an object","the amount of matter in an object","how fast an object falls","a type of friction"],a:[1],why:"Mass = the amount of matter."},
+ {n:35,q:"The force on an object due to gravity is its",o:["mass","inertia","weight","volume"],a:[2],why:"The force of gravity on an object = its weight."},
+ {n:36,q:"An astronaut goes from Earth to the Moon. What happens?",o:["Mass and weight both stay the same","Mass stays the same; weight changes","Mass changes; weight stays the same","Mass and weight both change"],a:[1],why:"Mass never changes with location. Weight depends on gravity, and the Moon's gravity is weaker."}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+
+const LEVELS=[
+ {id:"force",name:"What Is a Force?",ico:"💪",sub:"Push, pull, balanced, unbalanced",
+  intro:"Hi! Everything that moves, stops, speeds up, or turns is caused by a force. Let's start from zero.",
+  cards:[
+   {w:"Force",pic:DIA.push,say:"A force is any push or pull on an object.",ex:"Kicking a ball is a push. Opening the fridge is a pull. That's it: push or pull.",he:""},
+   {w:"What forces do",pic:()=>emo("▶️ ⏹️ 🐢 ↪️"),say:"A force gives an object the energy to move, stop moving, slow down, or change direction.",ex:"Scientists say: forces cause ACCELERATION, which means any change in an object's velocity (its speed or direction).",he:""},
+   {w:"Balanced forces",pic:DIA.balanced,say:"When two forces are the same size and push in opposite directions, they are balanced. They cancel out.",ex:"Look: 10 N right and 10 N left. The box doesn't move. Balanced forces do NOT change motion.",he:""},
+   {w:"Unbalanced forces",pic:DIA.unbalanced,say:"When one side is stronger, the forces are unbalanced. They do not cancel out completely.",ex:"8 N right minus 5 N left = 3 N to the right. The box accelerates to the right. Unbalanced forces cause acceleration.",he:""},
+   {w:"Net force",pic:()=>emo("➕➖ = 🎯"),say:"Put ALL the forces on an object together and you get the NET FORCE.",ex:"Same direction: add them. Opposite directions: subtract and go with the bigger one. Net force 0 = balanced.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Before the games, say it out loud (or to someone):",ex:"What is a force? What's the difference between balanced and unbalanced? How do you find the net force?",he:""}],
+  acts:[{type:"sort",q:"Balanced or unbalanced?",bins:[{id:"b",t:"Balanced",e:"⚖️"},{id:"u",t:"Unbalanced",e:"🚀"}],
+    items:[{e:"🪢",t:"Tug-of-war, both teams pull 300 N, rope doesn't move",b:"b",why:"Equal and opposite: balanced. No change in motion."},
+     {e:"⚽",t:"You kick a ball that was sitting still",b:"u",why:"The ball starts moving, so the forces were unbalanced."},
+     {e:"📚",t:"A book resting on a table",b:"b",why:"Gravity down, table up, same size: balanced."},
+     {e:"🚲",t:"A bike speeds up as you pedal harder",b:"u",why:"Speeding up = acceleration = unbalanced."},
+     {e:"🛒",t:"A cart turns a corner",b:"u",why:"Changing direction is acceleration too: unbalanced."}]},
+   {type:"mcq",qs:[TQ(1),TQ(2),TQ(3),TQ(4),TQ(5),
+    TH("A box is pushed 15 N to the right and 9 N to the left. Net force?",["6 N right","24 N right","6 N left"],0,"Opposite directions: subtract. 15 − 9 = 6 N, toward the bigger push: right."),
+    TH("Forces on a box: 5 N right, 5 N right, and 12 N left. Net force?",["2 N left","2 N right","22 N left"],0,"Right: 5 + 5 = 10 N. Left: 12 N. 12 − 10 = 2 N to the left."),
+    TH("You toss a ball up. It slows down and falls back. Which force changes its motion?",["Gravity","Inertia","Air resistance only"],0,"Gravity pulls it down the whole time. Inertia is not a force."),
+    TH("Two kids push a box: 6 N to the right and 4 N to the right. What is the net force?",["10 N to the right","2 N to the right","0 N, balanced"],0,"Same direction: add them. 6 + 4 = 10 N right."),
+    TH("You push a box with 12 N right. Your friend pushes 12 N left. What happens?",["Nothing changes","It speeds up to the right","It speeds up to the left"],0,"12 − 12 = 0. Balanced forces do not change motion."),
+    TH("A car drives at a steady 50 mph in a straight line. Are the forces on it balanced?",["Yes","No, it is moving","Only when it is parked"],0,"Moving at a steady speed in a straight line = no acceleration = balanced. Moving does not mean unbalanced!")]}]},
+
+ {id:"n1",name:"Newton's 1st Law",ico:"🛋️",sub:"Inertia: things keep doing what they're doing",
+  intro:"Sir Isaac Newton explained motion with three laws. Here is the first one.",
+  cards:[
+   {w:"Sir Isaac Newton",pic:()=>emo("🍎🧑‍🔬"),say:"Sir Isaac Newton described the relationship between motion and force in three laws: Newton's 3 laws of motion.",ex:"Every motion you see is related to a force.",he:""},
+   {w:"The 1st law",pic:()=>emo("😴 ➡️ 😴 · 🏃 ➡️ 🏃"),say:"An object at REST stays at rest, and an object in MOTION stays in motion, unless an UNBALANCED force acts on it.",ex:"A ball on the grass won't roll by itself. A hockey puck on ice keeps gliding. Something has to push or stop it.",he:""},
+   {w:"Inertia",pic:DIA.inertia,say:"Inertia is the tendency of an object to resist a change in its motion. That's why the 1st law is called the LAW OF INERTIA.",ex:"Your notes say it short: \"Inertia is the tendency of an object to resist motion.\" Same idea. Tablecloth trick: pull it out fast, and the dishes resist the change. They stay put.",he:""},
+   {w:"Inertia in your life",pic:()=>emo("🚗💺"),say:"When a car stops suddenly, your body keeps moving forward.",ex:"Your body had motion and wants to keep it. The seatbelt is the unbalanced force that stops you.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What does the 1st law say? What is inertia? Give one example that is NOT the tablecloth.",he:""}],
+  acts:[{type:"mcq",qs:[TQ(6),TQ(7),TQ(8),TQ(9),TQ(10),
+    TH("A soccer ball sits on the field. What will it do if no unbalanced force acts on it?",["Stay at rest","Start rolling slowly","Float up"],0,"At rest stays at rest (1st law)."),
+    TH("You're on a bus that suddenly brakes. Why do you lurch forward?",["Inertia","The brakes push you forward","The seat pushes you forward"],0,"Your body resists the change in motion: inertia."),
+    TH("A puck slides on ice and slowly stops. What unbalanced force stopped it?",["Friction with the ice","Inertia","Nothing stopped it"],0,"Friction is the unbalanced force. Without it, the puck would keep going (1st law).")]}]},
+
+ {id:"n2",name:"Newton's 2nd Law: F = m × a",ico:"🧮",sub:"The math station",
+  intro:"Newton's 2nd law connects force, mass, and acceleration. One formula, three ways to use it.",
+  cards:[
+   {w:"The idea first",pic:()=>emo("🛒 vs 🚚"),say:"Push an empty shopping cart and a full truck with the same force. Which speeds up more? The cart!",ex:"More mass = harder to accelerate. More force = more acceleration. That's the 2nd law.",he:""},
+   {w:"F = m × a",pic:DIA.tri,say:"The unbalanced (net) force on an object EQUALS its mass times its acceleration: F = m × a.",ex:"Force in Newtons (N), mass in kilograms (kg), acceleration in m/s².",he:""},
+   {w:"The triangle trick",pic:DIA.tri,say:"Cover what you want to find. F: m and a are side by side, so multiply. m: F is over a, so F ÷ a. a: F is over m, so F ÷ m.",ex:"Find F → m × a. Find m → F ÷ a. Find a → F ÷ m.",he:""},
+   {w:"Example 1: find F",pic:()=>emo("🚗"),say:"A 160 kg car accelerates at 2.0 m/s². Net force?",ex:"F = m × a = 160 × 2.0 = 320 N.",he:""},
+   {w:"Example 2: find m",pic:()=>emo("⚾"),say:"A baseball falls at 9.8 m/s². The force of gravity on it is 1.4 N. Mass?",ex:"m = F ÷ a = 1.4 ÷ 9.8 ≈ 0.14 kg.",he:""},
+   {w:"Example 3: find a",pic:()=>emo("⛵"),say:"A 200 kg sailboat has 895 N of unbalanced force. Acceleration?",ex:"a = F ÷ m = 895 ÷ 200 ≈ 4.48 m/s².",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What is the formula? How do you find m? How do you find a? What's the unit for force?",he:""}],
+  acts:[{type:"sort",q:"What do you do to find it?",bins:[{id:"x",t:"×",e:"✖️"},{id:"d",t:"÷",e:"➗"}],
+    items:[{e:"❓",t:"Find the FORCE",b:"x",why:"F = m × a: multiply."},{e:"❓",t:"Find the MASS",b:"d",why:"m = F ÷ a: divide."},{e:"❓",t:"Find the ACCELERATION",b:"d",why:"a = F ÷ m: divide."}]},
+   {type:"mcq",qs:[TQ(11),TQ(12),TQ(13),TQ(14),TQ(15),TQ(16),
+    TH("A 50 kg skateboarder accelerates at 3 m/s². What net force acts on her?",["150 N","16.7 N","53 N"],0,"F = m × a = 50 × 3 = 150 N."),
+    TH("A 120 kg motorcycle gets a net force of 600 N. What is its acceleration?",["5 m/s²","720 m/s²","0.2 m/s²"],0,"a = F ÷ m = 600 ÷ 120 = 5 m/s²."),
+    TH("A 20 N force gives a box an acceleration of 4 m/s². What is its mass?",["5 kg","80 kg","24 kg"],0,"m = F ÷ a = 20 ÷ 4 = 5 kg."),
+    TH("A 40 N net force acts on an 8 kg cart. Then you load it until its mass doubles. Same force. New acceleration?",["2.5 m/s²","5 m/s²","10 m/s²"],0,"First a = 40 ÷ 8 = 5 m/s². New mass 16 kg: 40 ÷ 16 = 2.5 m/s²."),
+    TH("Same push, but the second cart has TWICE the mass. Its acceleration is",["half as much","twice as much","the same"],0,"a = F ÷ m. Double the mass → half the acceleration.")]}]},
+
+ {id:"n3",name:"Newton's 3rd Law",ico:"🚀",sub:"Action and reaction",
+  intro:"Forces always come in pairs. Always!",
+  cards:[
+   {w:"The 3rd law",pic:DIA.wall,say:"For every action, there is an EQUAL and OPPOSITE reaction force.",ex:"Push a wall: the wall pushes you back, just as hard, in the opposite direction.",he:""},
+   {w:"Newton's cradle",pic:PHOTO.cradle,say:"This is a Newton's cradle. Pull back one ball and let go.",ex:"Each ball pushes the next, and the next pushes back equally: action and reaction, all down the row. One ball flies out the other side.",he:""},
+   {w:"More examples",pic:()=>emo("🏊 🚀 🛶"),say:"A swimmer pushes the water back, and the water pushes the swimmer forward. A rocket pushes gas down, and the gas pushes the rocket up.",ex:"Find the pair: who pushes whom, and who pushes back?",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What does the 3rd law say? Give the wall example and one more of your own.",he:""}],
+  acts:[{type:"mcq",qs:[TQ(17),TQ(18),
+    TH("You jump off a small boat onto the dock. What happens to the boat?",["It moves backward, away from you","It moves forward toward the dock","It stays perfectly still in place"],0,"You push the boat back; the boat pushes you forward. Equal and opposite."),
+    TH("A rocket blasts hot gas DOWN. Why does the rocket go UP?",["The gas pushes back on the rocket","The rocket pushes against the ground","The air above pulls the rocket up"],0,"Action: rocket pushes gas down. Reaction: gas pushes rocket up."),
+    TH("You push a wall with 30 N. How hard does the wall push you?",["30 N, in the opposite direction","0 N, because walls cannot push","60 N, twice as hard as you"],0,"Equal and opposite: 30 N back at you.")]}]},
+
+ {id:"fric",name:"Friction",ico:"🔥",sub:"The force that slows things down",
+  intro:"Why does a rolling ball stop by itself? Meet friction.",
+  cards:[
+   {w:"Friction",pic:()=>emo("🧱↔️🧱"),say:"Friction is the force that OPPOSES motion between two surfaces that are TOUCHING. It happens when two things RUB together.",ex:"It tends to STOP things sliding past each other.",he:""},
+   {w:"Feel it",pic:()=>emo("🙌🔥"),say:"Rub your palms together fast for 5 seconds. Feel that?",ex:"Friction produces HEAT. That's why your hands get warm.",he:""},
+   {w:"Starting and keeping",pic:()=>emo("⚽ 🏁"),say:"To START a ball rolling, an unbalanced force must beat friction. To KEEP it rolling on a flat surface, you must keep applying a force.",ex:"Because friction keeps slowing it down.",he:""},
+   {w:"3 types of friction",pic:DIA.frictypes,say:"STATIC: surfaces not moving past each other. SLIDING: surfaces sliding past one another. ROLLING: one surface rolls across another.",ex:"Sliding + rolling = KINETIC friction (kinetic means moving). Static = not moving yet.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What is friction? What does it produce? Name the 3 types and say which are kinetic.",he:""}],
+  acts:[{type:"sort",q:"Which type of friction?",bins:[{id:"s",t:"Static",e:"🧍"},{id:"sl",t:"Sliding",e:"🛷"},{id:"r",t:"Rolling",e:"🛞"}],
+    items:[{e:"📦",t:"A heavy box you push that won't budge",b:"s",why:"Not moving yet: static."},
+     {e:"🛹",t:"A skateboard heading down the sidewalk",b:"r",why:"Wheels roll across the ground: rolling."},
+     {e:"🧦",t:"Socks on a wooden floor as you skid",b:"sl",why:"Sliding past: sliding friction."},
+     {e:"🚗",t:"A parked car on a hill that stays put",b:"s",why:"Not moving: static friction holds it."},
+     {e:"🎳",t:"A bowling ball on its way to the pins",b:"r",why:"The ball rolls across the lane: rolling."},
+     {e:"🧳",t:"A suitcase on wheels pulled through an airport",b:"r",why:"Wheels roll: rolling friction."},
+     {e:"🛞",t:"Brakes locked, tires skid on the road",b:"sl",why:"Tires that skid are sliding: sliding friction."},
+     {e:"✍️",t:"An eraser rubbing on paper",b:"sl",why:"Rubbing and sliding: sliding friction."}]},
+   {type:"mcq",qs:[TQ(19),TQ(20),TQ(21),TQ(22),TQ(23),TQ(24),
+    TH("Why is it easier to push a heavy box on wheels than to drag it?",["Rolling friction is less than sliding","Wheels add mass, so it moves easier","Wheels make static friction bigger"],0,"Rolling friction is smaller than sliding friction."),
+    TH("A ball sits still on a flat floor. To START it rolling you need",["an unbalanced force bigger than friction","balanced forces on both sides","no force, it will roll alone"],0,"An unbalanced force must act to overcome friction."),
+    TH("You push a couch and it won't move at first. Which friction is stopping it?",["Static friction","Rolling friction","Air resistance"],0,"Not moving yet = static friction.")]}]},
+
+ {id:"air",name:"Air Resistance",ico:"🪂",sub:"Friction with the air",
+  intro:"Air is made of tiny molecules. Moving through them causes friction too.",
+  cards:[
+   {w:"Air resistance",pic:()=>emo("✈️💨"),say:"Air resistance is friction between the SURFACE of a moving object and the AIR MOLECULES.",ex:"When a plane flies, friction with the air slows it down. That's air resistance.",he:""},
+   {w:"Surface size",pic:DIA.air,say:"Objects with LARGER surfaces experience greater air resistance.",ex:"A flat sheet of paper floats down slowly. Crumple it into a ball and it drops fast. Same paper, smaller surface!",he:""},
+   {w:"Speed matters",pic:()=>emo("🚴💨💨"),say:"As an object's speed INCREASES, so does its air resistance.",ex:"Stick your hand out of a car window: slow is gentle, fast pushes hard.",he:""},
+   {w:"What it depends on",pic:PHOTO.chute,say:"The amount of air resistance depends on the object's size and shape, and on its speed.",ex:"A parachute is huge, so it catches lots of air and slows the fall. Your worksheet has \"mass\" in this blank, but the usual answer is SIZE: same paper, same mass, and the crumpled ball still falls faster. Ask your teacher to confirm.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What causes air resistance? Name two things that make it bigger.",he:""}],
+  acts:[{type:"sort",q:"More or less air resistance?",bins:[{id:"m",t:"More",e:"⬆️"},{id:"l",t:"Less",e:"⬇️"}],
+    items:[{e:"🪁",t:"A big open umbrella in the wind",b:"m",why:"Large surface = more air resistance."},
+     {e:"🔘",t:"A paper ball the size of a grape",b:"l",why:"Smaller surface = less air resistance."},
+     {e:"🏎️",t:"A race car at 200 mph",b:"m",why:"Faster = more air resistance."},
+     {e:"🐌",t:"A car creeping through a parking lot",b:"l",why:"Slower = less air resistance."}]},
+   {type:"mcq",qs:[TQ(25),TQ(26),TQ(27),
+    TH("Why do bike racers crouch low?",["To shrink the surface that hits the air","To get more gravity pulling them forward","To make more friction with the road"],0,"Smaller surface facing the air = less air resistance."),
+    TH("Two balls are the same size and speed, but one is round and one is flat like a frisbee. Why can air resistance differ?",["Air resistance depends on shape","Air resistance depends on color","It can't: they are the same"],0,"Size, shape, and speed all matter."),
+    TH("A skydiver opens her parachute. What happens?",["Air resistance jumps up and she slows","Her inertia disappears","Her mass suddenly gets much smaller"],0,"The big surface catches much more air.")]}]},
+
+ {id:"grav",name:"Gravity & Free Fall",ico:"🍎",sub:"Why everything falls together",
+  intro:"Why does an apple fall from a tree? Gravity!",
+  cards:[
+   {w:"Gravity",pic:()=>emo("🌳🍎⬇️"),say:"Gravity is the reason an apple falls down from a tree. Gravity is a FORCE.",ex:"Every object pulls on every other object in the universe with a GRAVITATIONAL force. Earth is huge, so its pull is the one you feel.",he:""},
+   {w:"Free fall",pic:()=>emo("🪨⬇️"),say:"When gravity is the ONLY force acting on an object, it is in FREE FALL.",ex:"Free-fall acceleration points toward the CENTER of the Earth.",he:""},
+   {w:"9.8 m/s²",pic:DIA.speedup,say:"Near Earth's surface, free-fall acceleration is 9.8 m/s² (rounded: 10 m/s²). It is CONSTANT.",ex:"Every second, a falling object goes 9.8 m/s faster. Its VELOCITY keeps growing, but its ACCELERATION stays the same.",he:""},
+   {w:"Same rate!",pic:DIA.freefall,say:"Without air resistance, all objects fall at the same rate, no matter their mass.",ex:"Drop a 1.5 kg book and a 15 kg rock from the same height: they hit the ground at the same time.",he:""},
+   {w:"But why?",pic:()=>emo("🪨💪 = 📘"),say:"Acceleration depends on BOTH the force and the mass. The heavy rock gets MORE gravitational force, but it also has more mass, so it is HARDER to accelerate.",ex:"The extra mass exactly cancels the extra force. So both accelerate at 9.8 m/s².",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What is free fall? Why do the book and the rock land together? In free fall, what grows and what stays the same?",he:""}],
+  acts:[{type:"mcq",qs:[TH("A ball falls from rest (no air resistance). What is its speed after 2 seconds?",["19.6 m/s","9.8 m/s","4.9 m/s"],0,"Each second adds 9.8 m/s: 9.8 + 9.8 = 19.6 m/s."),TQ(28),TQ(29),TQ(30),TQ(31),TQ(32),TQ(33),
+    TH("Free-fall acceleration points toward",["the center of the Earth","straight up into the sky","whichever way it was thrown"],0,"Toward the center of the Earth."),
+    TH("Near Earth's surface, free-fall acceleration is",["constant: 9.8 (or 10) m/s²","bigger for heavier things","bigger the longer it falls"],0,"Constant: 9.8 m/s², rounded to 10 m/s²."),
+    TH("Gravity is a",["force","type of friction","unit of mass"],0,"Gravity is a force: the reason the apple falls."),
+    TH("A feather and a hammer are dropped on the Moon, where there is no air. What happens?",["They land at the same time","The hammer lands first: it is heavier","The feather lands first"],0,"No air resistance: everything falls at the same rate."),
+    TH("On Earth, a feather falls slower than a rock. Why?",["Air resistance on the feather","The feather has more inertia","The feather has more mass"],0,"The feather is not in free fall: air resistance slows it a lot."),
+    TH("A rock has been falling for 2 seconds. What is its acceleration now?",["9.8 m/s²","19.6 m/s²","0 m/s²"],0,"Acceleration stays constant at 9.8 m/s². Its SPEED is 19.6 m/s.")]}]},
+
+ {id:"mw",name:"Mass vs. Weight",ico:"⚖️",sub:"Not the same thing!",
+  intro:"Weight and mass are NOT the same. Here's the difference.",
+  cards:[
+   {w:"Mass",pic:()=>emo("🧱"),say:"Mass is a measure of the AMOUNT OF MATTER in an object.",ex:"Mass NEVER changes from location to location. You have the same mass on Earth, the Moon, or Mars.",he:""},
+   {w:"Weight",pic:()=>emo("🌍⬇️🧍"),say:"Weight is the FORCE on an object due to GRAVITY.",ex:"Weight depends on gravity, so changing location changes weight. (Weight is a force, so it's measured in Newtons.)",he:""},
+   {w:"Earth vs. Moon",pic:DIA.massweight,say:"On the Moon, gravity is weaker. Your mass is the same, but your weight is smaller.",ex:"That's why astronauts can bounce around on the Moon.",he:""},
+   {w:"On the Moon",pic:PHOTO.moon,say:"Astronaut Buzz Aldrin on the Moon in 1969.",ex:"Same astronaut, same mass as on Earth. Smaller weight, because the Moon's gravity is weaker.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What is mass? What is weight? Which one changes on the Moon, and why?",he:""}],
+  acts:[{type:"sort",q:"Mass or weight?",bins:[{id:"m",t:"Mass",e:"🧱"},{id:"w",t:"Weight",e:"🌍"}],
+    items:[{e:"🔢",t:"The amount of matter in you",b:"m",why:"Amount of matter = mass."},
+     {e:"🔢",t:"Changes when you go to the Moon",b:"w",why:"Weight depends on gravity, so it changes."},
+     {e:"🔢",t:"Never changes from place to place",b:"m",why:"Mass stays the same everywhere."},
+     {e:"🔢",t:"The force of gravity pulling on you",b:"w",why:"Force due to gravity = weight."},
+     {e:"📏",t:"600 N",b:"w",why:"Newtons measure force, and weight is a force."},
+     {e:"📏",t:"60 kg",b:"m",why:"Kilograms measure mass."}]},
+   {type:"mcq",qs:[TQ(34),TQ(35),TQ(36),
+    TH("An astronaut on the space station floats. Did her mass change?",["No, it stays the same","Yes, it became zero","Yes, it got smaller"],0,"Mass is the amount of matter. It doesn't change with location."),
+    TH("Which is measured in Newtons?",["Weight","Mass","Neither"],0,"Weight is a force, and force is measured in Newtons. Mass is in kilograms.")]}]}
+];
+
+/* Final test: new order every time, F = m × a with fresh numbers, plus 6 Think questions she hasn't memorized */
+const fmt=x=>(Math.round(x*100)/100).toString();
+const pick=a=>a[Math.random()*a.length|0];
+const MC=(q,right,wrongs,why)=>{const o=shuffle([right,...wrongs]);return {q,o,a:[o.indexOf(right)],why}};
+function genFma(){
+  const m=pick([40,55,72,90,120,150,250]),a=pick([1.5,2,3,4,6]),F=m*a;
+  const fq=MC(`What net force makes a ${m} kg object accelerate at ${a} m/s²?`,fmt(F)+" N",[fmt(m+a)+" N",fmt(m/a)+" N",fmt(F*10)+" N"],`F = m × a = ${m} × ${a} = ${fmt(F)} N.`);
+  const m2=pick([5,8,12,25,40]),a2=pick([2,4,5,9.8]),F2=m2*a2;
+  const mq=MC(`A net force of ${fmt(F2)} N gives an object an acceleration of ${a2} m/s². What is its mass?`,fmt(m2)+" kg",[fmt(F2*a2)+" kg",fmt(F2+a2)+" kg",fmt(m2*10)+" kg"],`m = F ÷ a = ${fmt(F2)} ÷ ${a2} = ${fmt(m2)} kg.`);
+  const m3=pick([20,50,80,100,400]),a3=pick([0.5,2.5,3,7]),F3=m3*a3;
+  const aq=MC(`A ${m3} kg object has an unbalanced force of ${fmt(F3)} N. What is its acceleration?`,fmt(a3)+" m/s²",[fmt(F3*m3)+" m/s²",fmt(F3-m3)+" m/s²",fmt(a3*10)+" m/s²"],`a = F ÷ m = ${fmt(F3)} ÷ ${m3} = ${fmt(a3)} m/s².`);
+  return [fq,mq,aq];
+}
+function buildFinal(){
+  const base=TEST.filter(q=>![14,15,16].includes(q.n));
+  const thinks=shuffle(LEVELS.flatMap(L=>L.acts.flatMap(a=>(a.qs||[]).filter(q=>q.think)))).slice(0,6).map(q=>MC(q.q,q.o[q.a[0]],q.o.filter((x,i)=>i!==q.a[0]),q.why)).map(q=>({...q,think:true}));
+  return shuffle([...base,...genFma(),...thinks]);
+}
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Nailed it!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("forces-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("forces-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">🍎</div><div class="bubble">Hi! Let's master forces and motion, from zero to test-ready. Start with station 1. Finish each station to win stars, then take the real test!</div></div>
+  <div class="row"><h1>Forces & Motion Quest</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Real Test</h3><small>42 questions, new order and new numbers every time. Aim for 90%!</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">🍎</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Real Test 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];const FQ=buildFinal();window.FQ=FQ;
+  function ask(){const q=FQ[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Question ${i+1} / ${FQ.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/FQ.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===FQ.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<FQ.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/FQ.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / ${FQ.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You're ready for the test!":pct>=85?"Excellent work!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.q}</b> ${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the test again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>

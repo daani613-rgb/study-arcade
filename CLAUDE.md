@@ -35,3 +35,9 @@
 - Diagrams are drawn SVG (DIA functions); colors read from CSS variables at render time (var() does not work in SVG attributes). Real photos were not added: image search returned nothing and commons.wikimedia.org could not be fetched from the build session.
 - Q3 follows Mishnah 6:1 (owner's rule: when the teacher's key and the Mishnah disagree, the Mishnah wins): dies before the goral = buy one goat to match (C); after = two goats and a new goral. The teacher's key said D.
 - Photos: four Unsplash photos are hotlinked with credit (PHOTO in content.js); two Wikimedia Commons photos of the Israel Museum model are stored in games/img/ with credit (public domain; CC BY-SA 3.0). Missing photos hide themselves.
+
+## Forces & Motion Quest (games/forces.html), built 2026-12-15
+- For the 9th-grade daughter's Physical Science test, all in English. Source: four note sheets (Forces; Newton's Laws; Friction, Gravity & Air Resistance; Mass vs Weight & Free Fall). Content in /home/claude/forces/content_main.js, built into the yoma6test engine by /home/claude/forces/build.py (outside the repo).
+- 8 stations, then a final test of 42: the 33 note questions in a new order every time, 3 F = m × a problems with fresh random numbers, and 6 random Think questions.
+- Air resistance: her sheet says "mass and shape"; the game teaches SIZE and shape (standard answer, and mass would contradict free fall) and tells her to confirm with the teacher. No question tests that blank.
+- Reviewed by a physics-teacher adversary (no errors; wording aligned to her notes) and a test-wise/design adversary (fixed: fixed-order test, self-revealing sort items, silly or "gravity" distractors that were always wrong, self-justifying answers, order activity giveaway, small SVG text, triangle ×, option-letter contrast, dark-mode focus box, All games button covering content). Not changed: in station games a wrong answer can be retried until right.
