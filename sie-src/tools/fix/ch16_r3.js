@@ -1,0 +1,12 @@
+const fs=require("fs"),P="/home/claude/sie/ch16/";const C=require(P+"ch16.js");
+const L=C.lessons,E=C.exam;
+let q=L[8].checks[2];if(!q.en.startsWith("Which plan does ERISA"))throw 1;
+q.o=[["A state government's pension plan","תוכנית פנסיה של ממשלת מדינה"],["A software company's 401(k)","401(k) של חברת תוכנה"],["An automaker's pension plan","תוכנית פנסיה של יצרנית רכב"],["A law firm's profit-sharing plan","תוכנית חלוקת רווחים של משרד עורכי דין"]];
+q=E[10];if(!q.en.startsWith("Maria"))throw 2;q.o=[["The grantor","היוצר (grantor)"],["The trustee","הנאמן (trustee)"],["The beneficiary","המוטב (beneficiary)"],["The executor","מנהל העיזבון (executor)"]];q.why="היוצר (grantor, נקרא גם settlor) מקים את הנאמנות וקובע את סמכויות הנאמן במסמך.";
+q=L[9].checks[2];if(q.o[0][0]!=="Nothing")throw 3;q.o[0]=["0%","0%"];
+q=E[3];q.o[3]=["A partnership account","חשבון שותפות"];
+q=E[23];if(q.o[3][0]!=="IRAs may hold only cash")throw 5;q.o[3]=["Regulation T bans margin in retirement accounts","Regulation T אוסר מרג'ין בחשבונות פרישה"];
+const s0=L[8].story[0];const a="ומגיל 50 עוד <b>8,000</b>.";if(s0.he.split(a).length!==2)throw "s0 "+s0.he.slice(0,400);s0.he=s0.he.replace(a,"ומגיל 50 עוד <b>8,000</b> (בגיל 60 עד 63: 11,250).");
+const s1=L[9].story[0];const b="בלי מס, בלי ניכוי, בלי הגבלה.";if(s1.he.split(b).length!==2)throw "s1";s1.he=s1.he.replace(b,b+" (מתוכנית מעסיק ל-IRA זה נקרא <span class=en>direct rollover</span>.)");
+const s2=L[2].story[1];const c="(<span class=en>institutional account</span>, כלל 4512(c)):";if(s2.he.split(c).length!==2)throw "s2";s2.he=s2.he.replace(c,"(<span class=en>institutional account</span>), לפי כלל 4512(c):");
+fs.writeFileSync(P+"ch16.js","/* Chapter 16 (v4, JSON). Claim IDs refer to LEDGER16.md. */\nmodule.exports="+JSON.stringify(C,null,1)+";\n");console.log("ok");
