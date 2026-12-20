@@ -1,0 +1,12 @@
+const fs=require("fs"),P="/home/claude/sie/ch18/";const C=require(P+"ch18.js");
+const L=C.lessons,E=C.exam,ck=(i,j)=>L[i].checks[j];
+const K=(q,was,en,he)=>{if(q.o[0][0]!==was)throw was;q.o[0]=[en,he]};
+K(ck(4,1),"Its employer's prior written consent","Its employer's prior written consent to the account","הסכמה מראש ובכתב של המעסיק לחשבון");
+K(ck(5,2),"Reach the customer with key facts","Reach the customer with key facts in time","להגיע ללקוח בזמן עם מידע חשוב");
+K(ck(7,1),"Give notice and a chance to opt out","Give notice and a reasonable chance to opt out","לתת הודעה והזדמנות סבירה לסרב");
+K(E[9],"Yes, if time is available on request","Yes, if time is available on written request","כן, אם השעה תימסר לפי בקשה בכתב");
+K(E[14],"Alternate communications with customers","Alternate means of communicating with customers","דרכים חלופיות לתקשר עם לקוחות");
+K(E[15],"At opening, online, and by mail on request","At account opening, online, and by mail on request","בפתיחת חשבון, באתר, ובדואר לפי בקשה");
+K(E[21],"Yes, until the customer revokes it","Yes, until the customer revokes it in writing","כן, עד שהלקוח מבטל אותו בכתב");
+K(E[30],"The customer's written authorization","The customer's written authorization to lend","הרשאה בכתב של הלקוח להשאלה");
+fs.writeFileSync(P+"ch18.js","/* Chapter 18 (v4, JSON). Claim IDs refer to LEDGER18.md. */\nmodule.exports="+JSON.stringify(C,null,1)+";\n");console.log("ok");
