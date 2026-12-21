@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
+button:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+#app{padding-bottom:24px}.lib-back{position:static!important;display:inline-flex;margin:8px 16px 24px}.opt.ok .l,.opt.no .l{color:var(--ink)}[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none!important}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Basar B'Chalav Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Basar B'Chalav (notes pages 9 to 12) for a 14-year-old: 6 stations, then a shuffled final test */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||15,14)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+/* ===== Basar B'Chalav Quest: drawings ===== */
+const KNIFE=(x,y,w,c)=>`<g transform="translate(${x},${y})"><rect x="0" y="-7" width="46" height="14" rx="5" fill="#5a3b22"/><path d="M46,-7 L${46+w},-2 L${46+w},4 L46,7 Z" fill="${c||"#b9c2cc"}" stroke="#7a8590"/></g>`;
+const DIA={
+ sixty:()=>svg("0 0 360 220",
+   `<rect x="20" y="30" width="200" height="120" rx="18" fill="#c8553d"/>`+T(110,72,"HOT MEAT",{s:18,c:"#fff"})+
+   `<g transform="translate(310,110) scale(-1,1)">`+KNIFE(0,0,120,"#9fc3e6")+`</g>`+T(160,138,"touched part",{s:13,c:"#fff"})+
+   T(300,60,"60×",{s:34})+
+   T(180,182,"Measure only the part of the blade",{s:14})+T(180,204,"that touched the meat",{s:14}),
+   "Is the meat at least 60 times the size of the part of the blade that touched it?"),
+ twoq:()=>svg("0 0 360 190",
+   BOX(10,10,340,76,"var(--card)")+T(180,38,"1. Is the knife BEN YOMO?",{s:16})+T(180,64,"(or is there RESIDUE on it?)",{s:14})+
+   BOX(10,100,340,76,"var(--card)")+T(180,128,"2. How much of the food",{s:16})+T(180,154,"becomes ASSUR?",{s:16}),
+   "Two things to decide: is the knife ben yomo or has residue, and how much of the food becomes assur"),
+ charif:()=>svg("0 0 360 210",DEFS+
+   `<ellipse cx="180" cy="160" rx="150" ry="26" fill="#e9eef5" stroke="#5b7fb0" stroke-width="3"/>`+T(180,198,"the PLATE",{s:14})+
+   `<circle cx="180" cy="120" r="40" fill="#e9d7b0" stroke="#a8763a" stroke-width="3"/>`+T(180,126,"ONION",{s:14,c:"#222"})+
+   KNIFE(60,62,140)+T(110,40,"KNIFE pressure",{s:14})+
+   ARROW(250,70,212,104)+T(300,60,"flavor in",{s:13})+ARROW(150,150,150,170)+T(110,168,"pressed",{s:13,c:"#222"}),
+   "A sharp food like an onion takes flavor from the knife and, when pressed, from the plate under it"),
+ table:()=>svg("0 0 360 180",
+   `<rect x="20" y="70" width="320" height="16" rx="4" fill="#8b6b4a"/>`+
+   T(80,60,"🍗 meat",{s:16})+T(280,60,"🧀 dairy",{s:16})+
+   `<rect x="172" y="34" width="16" height="36" rx="4" fill="#5b7fb0"/>`+T(180,110,"Something put between them",{s:14})+T(180,132,"that is NOT usually on the table",{s:14})+
+   T(180,160,"(or far apart, or separate tablecloths)",{s:13,c:"var(--muted)"}),
+   "Two people eating meat and dairy at one table need a reminder: something between them, distance, or separate tablecloths"),
+ six:()=>svg("0 0 360 170",DEFS+
+   `<line x1="30" y1="80" x2="330" y2="80" stroke="var(--ink)" stroke-width="4"/>`+
+   `<circle cx="40" cy="80" r="12" fill="#c8553d"/>`+T(40,50,"🍗 last bite",{s:13})+T(40,112,"of MEAT",{s:13})+
+   `<circle cx="320" cy="80" r="12" fill="#5b7fb0"/>`+T(320,50,"🧀 dairy",{s:13})+T(320,112,"OK now",{s:13})+
+   T(180,62,"6 hours",{s:22})+T(180,145,"Count from the LAST BITE of meat,",{s:13})+T(180,163,"not from the end of the meal",{s:13}),
+   "Six hours are counted from when you finished eating meat, not from the end of the meal")
+};
+
+/* ===== The final test: only from her notes, pages 9 to 12 ===== */
+const TEST=[
+ {n:1,q:"When a hot food is cut with a knife, what are the 2 things to determine?",o:["Is the knife ben yomo (or has residue), and how much of the food becomes assur","Is the knife sharp enough, and how many minutes the meat was cooking","Was the knife washed today, and is the meat from a cow or a chicken","Is the knife made of metal, and was the meat still steaming hot"],a:[0],why:"Page 9: 1) Is the knife ben yomo / is there residue on it? 2) How much of what is cut becomes assur?"},
+ {n:2,q:"You cut hot meat with a dairy knife. The meat is NOT 60 times the blade. What is the halacha?",o:["The whole piece of meat is assur, and the knife needs kashering","The meat is fine, and only the knife needs to be kashered","Only the area around the cut is removed; the knife needs kashering","The whole piece is assur, but the knife needs no kashering"],a:[0],why:"Not 60×: the entire piece of meat is assur, and the knife needs to be kashered."},
+ {n:3,q:"You cut hot meat with a dairy knife. The meat IS 60 times the blade. What is the halacha?",o:["The meat is OK except the area around the cut, and the knife needs kashering","The whole piece of meat is assur, and the knife needs kashering too","The meat is completely fine, and the knife does not need kashering","The meat is OK except the area around the cut, and the knife is fine"],a:[0],why:"60×: the meat is OK, except the area around the cut is removed (a thin layer or up to 3/4\"). The knife still needs kashering."},
+ {n:4,q:"How much of the meat around the cut is removed when the meat is 60 times the blade?",o:["A thin layer, or up to 3/4 of an inch","Everything within 60 times the blade","The whole piece, since the knife was hot","Only the meat that has residue on it"],a:[0],why:"Either a thin layer or up to 3/4\"."},
+ {n:5,q:"When we compare the meat to the knife, which part of the knife is measured?",o:["Only the part that touched the meat","The whole blade, every single time","The whole knife, including the handle","Only the sharp edge of the blade"],a:[0],why:"Only the part of the knife that contacted the meat is measured."},
+ {n:6,q:"You aren't sure how much of the blade touched the meat. What do you assume?",o:["The whole blade was used","Only the tip was used","Half the blade was used","Whatever part looks used"],a:[0],why:"If you are not sure, you must assume the whole blade was used."},
+ {n:7,q:"A knife that is NOT ben yomo, with no residue on it, cuts hot meat. Is the meat assur?",o:["No, it doesn't assur the meat","No, but only if the meat is 60×","Yes, the whole piece is assur","Yes, but only around the cut"],a:[0],why:"A knife which is not ben yomo would not assur the meat."},
+ {n:8,q:"A knife that is NOT ben yomo has dairy residue on it and cuts hot meat. What happens?",o:["The residue still makes the meat assur","Nothing, because it is not ben yomo","Only the knife becomes assur, not meat","The meat becomes dairy but not assur"],a:[0],why:"If there was residue on the knife, it would still assur the meat."},
+ {n:9,q:"Flavor absorbed in a knife for more than 24 hours is called",o:["Nosen taam lifgam","Ben yomo","Davar charif","Nat bar nat"],a:[0],why:"After 24 hours, absorbed flavor is nosen taam lifgam: a spoiled, bad flavor."},
+ {n:10,q:"Why is a knife stricter than a ladle that is not ben yomo?",o:["Residue on the knife assurs the food even after 24 hours","A knife is always considered ben yomo, even after a week","A ladle never absorbs any flavor from hot food at all","Knives absorb much more flavor than any pot or ladle"],a:[0],why:"Any residue on the knife still assurs the meat even after 24 hours."},
+ {n:11,q:"Non-sharp foods transfer flavor",o:["only when hot","even when cold","only when cut on a plate","only when sharp"],a:[0],why:"Non-sharply flavored foods transfer flavor only when hot."},
+ {n:12,q:"Why does a sharp food (like an onion) take flavor from a knife even when cold?",o:["Because of the pressure of the knife","Because the knife is always ben yomo","Because cold foods absorb more than hot","Because onions are counted as hot"],a:[0],why:"Sharply flavored foods transfer flavor when cut with a knife, due to the pressure of the knife."},
+ {n:13,q:"A bad (distasteful) flavor in a knife normally doesn't matter. With a sharp food,",o:["it is no longer considered distasteful","it still doesn't make the food dairy","it only counts if the knife is ben yomo","it counts only when cooked, not cut"],a:[0],why:"Distasteful flavor is no longer considered distasteful due to the sharpness of the food."},
+ {n:14,q:"You cut an onion with a dairy knife that is NOT ben yomo. The onion is",o:["dairy","parve","meat","assur"],a:[0],why:"Cutting an onion with a dairy knife: the onion is dairy, even if the knife is eino ben yomo."},
+ {n:15,q:"That onion (cut with a dairy knife) goes into your parve food processor. The blade becomes",o:["dairy (some are lenient)","parve (since it's nat bar nat)","meat (the blade was parve)","assur (two utensils mixed)"],a:[0],why:"The blade of the processor is also dairy (some are lenient in this case)."},
+ {n:16,q:"You cook onions in a dairy pot. What is the halacha?",o:["They are dairy; we don't apply nat bar nat","They stay parve, because of nat bar nat","They are assur, and the pot needs kashering","They are dairy only if milk is still in the pot"],a:[0],why:"Onions cooked in a dairy pot are dairy, and we don't apply the law of nat bar nat."},
+ {n:17,q:"Why does slicing an onion ON a plate matter?",o:["The onion is pressed onto the plate and absorbs from it","The plate takes flavor from the onion, not the reverse","The knife absorbs flavor from the plate as it cuts down","Only a ben yomo plate can give flavor to the onion"],a:[0],why:"Slicing sharp foods on a plate presses the food onto the plate, so it absorbs from the plate."},
+ {n:18,q:"An onion is sliced on a dairy plate with a parve knife. The onion is",o:["dairy","parve","meat","assur"],a:[0],why:"The onion absorbs from the dairy plate: dairy."},
+ {n:19,q:"An onion is sliced on a dairy plate with a meat knife. The onion is",o:["assur","dairy","meat","parve"],a:[0],why:"Meat from the knife and dairy from the plate: the onion is assur."},
+ {n:20,q:"You ate an onion that was cut with a meat knife. Must you wait before eating dairy?",o:["No, like parve food cooked in a meat pot","No, but only if you rinse the knife first","Yes, the full 6 hours, like eating meat","Yes, since a sharp food took meat flavor"],a:[0],why:"You don't have to wait (like parve food cooked in a meat pot)."},
+ {n:21,q:"You ate meat. Can you right away eat a sharp food that was cut with a dairy knife?",o:["Some hold you must wait the full time","Some hold you must wait only 1 hour","Everyone agrees it's fine right away","Some hold it's fine if you rinse first"],a:[0],why:"Some hold that you can't eat it without waiting the full time."},
+ {n:22,q:"Why did Chazal make the rabbinic \"fences\"?",o:["So we won't come to eat meat and milk together","So that a utensil never becomes ben yomo","So that sharp foods never absorb any flavor","So that we never need to wait 6 hours"],a:[0],why:"Fences put up by Chazal so that we shouldn't be over on eating meat and milk together."},
+ {n:23,q:"Two people who know each other eat at one table, one meat and one milchig. Which of these is NOT one of the ways that makes it allowed?",o:["They promise to be careful","They sit far apart (can't reach)","They use separate tablecloths","Something not usually on the table is put between them"],a:[0],why:"The three ways: far apart, separate tablecloths, or something not usually on the table between them. A promise is not one of them."},
+ {n:24,q:"Why should meat and milk not touch, even when they are cold?",o:["You may forget to rinse them off","Cold meat and milk are assur together","Cold foods pass flavor like hot ones","The cold makes them ben yomo"],a:[0],why:"One should avoid contact even cold, because you may forget to rinse them off."},
+ {n:25,q:"Baking bread that is milchig or fleishig is not allowed unless",o:["it is made into a special shape before baking","it is baked only on a Friday before Shabbos","it is eaten all up on the same day it's baked","it is baked in a separate oven for each kind"],a:[0],why:"Unless it was made into a special shape before baking."},
+ {n:26,q:"A tablecloth used for a meat meal",o:["should not be used for a dairy meal","may be used for dairy after 6 hours","may be used for dairy if no crumbs","is fine for dairy after a shake"],a:[0],why:"It should not be used for a dairy meal, and vice versa."},
+ {n:27,q:"Bread (or challah) was sliced at the table while meat was served. Can it be used for dairy?",o:["No, not for dairy","Yes, if it looks clean","No, unless it's toasted","Yes, after 6 hours"],a:[0],why:"It cannot be used for dairy, and vice versa."},
+ {n:28,q:"Parve food was served at a meat meal and kids were helping themselves. Use the leftovers at a dairy meal?",o:["No, you shouldn't","Yes, it's parve","No, unless it's cold","Yes, after 6 hours"],a:[0],why:"If children were helping themselves, you shouldn't use it."},
+ {n:29,q:"Do you need separate salt shakers for meat and dairy?",o:["Only if they are open (food is dipped in)","Only if they are glass (glass absorbs)","Only if one was ever used hot","Always, for every kind of shaker"],a:[0],why:"You don't need separate salt shakers unless they are open."},
+ {n:30,q:"Can you kasher a dairy pot to make it meat?",o:["No, unless you are kashering it for Pesach anyway","Yes, any time, if you kasher it with boiling water","Yes, once it is no longer ben yomo (after 24 hours)","No, never, not even when kashering it for Pesach"],a:[0],why:"We don't kasher dairy utensils for meat use and vice versa, unless kashering for Pesach anyway."},
+ {n:31,q:"How long do we wait after meat before dairy (by your notes)?",o:["6 hours","1 hour","30 minutes","24 hours"],a:[0],why:"Have to wait 6 hours between meat and milk."},
+ {n:32,q:"The 6 hours are counted from",o:["when you finished eating the meat","the end of the whole meal","when you first started eating","when you washed for bread"],a:[0],why:"Counted from when you finished eating meat, not the end of the meal."},
+ {n:33,q:"You tasted meat but did not chew or swallow it. Must you wait?",o:["No, you don't have to wait","No, unless it was hot meat","Yes, the full 6 hours","Yes, but only 1 hour"],a:[0],why:"If you tasted meat without chewing or swallowing it, you don't have to wait."},
+ {n:34,q:"After 6 hours you find meat stuck between your teeth. What do you do?",o:["Remove it, then clean and rinse your mouth","Start counting the 6 hours over again","Nothing, the 6 hours are already over","Wait one more hour and then eat dairy"],a:[0],why:"Remove it, and clean and rinse out your mouth."},
+ {n:35,q:"Some communities wait only 1 or 3 hours. What must still be true?",o:["It must be a separate meal","They must eat bread in between","They must wait the extra hours","Their hands must be washed"],a:[0],why:"Still must be in a separate meal."},
+ {n:36,q:"Someone who is ill may, if necessary, wait",o:["1 hour, in a separate meal, cleaning and rinsing the mouth","no time at all, and in the same meal, without rinsing","3 hours, in the same meal, without cleaning the mouth","30 minutes, in any meal, as long as hands are washed"],a:[0],why:"One who is ill may if necessary wait 1 hour; separate meal; clean and rinse the mouth."},
+ {n:37,q:"Dairy, then meat. What do you need to do?",o:["Clean and rinse your mouth and make sure your hands are clean","Wait 6 full hours, counted from when you finished the dairy","Wait 3 hours and then wash your hands before eating meat","Nothing at all: just start eating the meat right away"],a:[0],why:"No waiting is needed, but your mouth needs to be cleaned and rinsed, and your hands must be clean."},
+ {n:38,q:"How do you clean and rinse your mouth?",o:["Eat a parve food, then drink something","Drink something, then wait 30 minutes","Wash your hands, then wait one hour","Eat a dairy food, then rinse your hands"],a:[0],why:"Clean by eating a parve food in between; rinse by drinking something."},
+ {n:39,q:"If you only drank milk, then before meat you probably",o:["only need to rinse with another liquid","need to wait the full 6 hours first","need to eat bread and wait an hour","need nothing at all, not even a rinse"],a:[0],why:"You probably only have to rinse with another liquid, not eat something else."},
+ {n:40,q:"Why do some people eat dairy and then meat on Shavuos?",o:["To use 2 loaves, reminding us of the Shtei HaLechem","To have a dairy meal before the main meat meal","To show that dairy then meat needs no waiting","To remind us that Matan Torah was before meat"],a:[0],why:"In order to use 2 loaves, to remind us of the two loaves brought on Shavuos."},
+ {n:42,q:"Parve food at a meat meal; people didn't use clean serving utensils. Use the leftovers at a dairy meal?",o:["No, you shouldn't","Yes, it's parve","No, unless it's cold","Yes, after 6 hours"],a:[0],why:"If people were not careful to use a clean utensil, you should not."},
+ {n:43,q:"Can meat and dairy be eaten in one long meal, if 6 hours pass during it?",o:["No, it must be a separate meal","Yes, once 6 hours have passed","No, unless you rinse your mouth","Yes, if you said a bracha acharona"],a:[0],why:"Can't be eaten in the same meal, even one long meal."},
+ {n:44,q:"After the 6 hours, before dairy, what else do you need to do?",o:["Clean and rinse your mouth","Wash the dishes from the meat","Say a special bracha first","Nothing else at all"],a:[0],why:"You need to clean and rinse out your mouth by eating and drinking something."},
+ {n:45,q:"Between dairy and meat, some people",o:["wait a short time (1/2 hour or an hour)","wait a full 6 hours after any dairy","never rinse, because it isn't needed","wait 3 hours, just like after meat"],a:[0],why:"There's no requirement, but some wait a short time (1/2 hour or an hour)."},
+ {n:41,q:"After certain types of hard cheese, we are supposed to",o:["wait six hours before meat","wait one hour before meat","not eat meat that day","eat meat right away"],a:[0],why:"There are certain types of hard cheese after which we wait six hours before meat."}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+
+const LEVELS=[
+ {id:"words",name:"The Key Words",ico:"🗝️",sub:"Speak the language of the sugya",
+  intro:"Before the cases, learn the words. Every question uses them. (This is for learning: for a real kitchen question, ask your rav.)",
+  cards:[
+   {w:"Assur",pic:()=>emo("🚫"),say:"ASSUR means forbidden to eat.",ex:"Meat that cooked with milk is assur.",he:"אָסוּר"},
+   {w:"Ben yomo",pic:()=>emo("🔪⏱️"),say:"A utensil is BEN YOMO (\"of its day\") if it was used for something hot within the last 24 hours.",ex:"Its absorbed flavor is still fresh. After 24 hours it is EINO BEN YOMO.",he:"בֶּן יוֹמוֹ"},
+   {w:"Nosen taam lifgam",pic:()=>emo("🤢"),say:"After 24 hours, the flavor inside the utensil goes bad. A bad flavor is called NOSEN TAAM LIFGAM.",ex:"A spoiled flavor normally does NOT make food assur.",he:"נוֹתֵן טַעַם לִפְגַם"},
+   {w:"Residue",pic:()=>emo("🧀🔪"),say:"RESIDUE is real food stuck ON the knife (not flavor inside it).",ex:"Residue is real dairy, so the 24 hours don't help with it.",he:""},
+   {w:"60 times (shishim)",pic:DIA.sixty,say:"If the food is 60 times bigger than what gave the flavor, the flavor is cancelled.",ex:"Here we compare the meat to the part of the blade that touched it.",he:"שִׁשִּׁים"},
+   {w:"Davar charif",pic:()=>emo("🧅🌶️🧄"),say:"A DAVAR CHARIF is a sharply flavored food, like an onion.",ex:"Sharp foods follow special rules, even when cold. Station 3!",he:"דָּבָר חָרִיף"},
+   {w:"Nat bar nat",pic:()=>emo("🥛➡️🍲➡️🧅"),say:"NAT BAR NAT is a flavor that passed TWICE: milk into a pot, then from the pot into a parve food.",ex:"Usually that weak flavor leaves the food parve, at least after the fact (ask how your family does it). Your notes: with a sharp food, we do NOT apply it.",he:"נ״ט בַּר נ״ט"},
+   {w:"Kasher",pic:()=>emo("♨️"),say:"To KASHER a utensil is to make it kosher again (for example with boiling water).",ex:"\"The knife needs to be kashered.\"",he:"הַכְשָׁרָה"}],
+  acts:[{type:"sort",q:"Fresh flavor or spoiled flavor?",bins:[{id:"f",t:"Ben yomo",e:"⏱️"},{id:"s",t:"Eino ben yomo",e:"📅"}],
+    items:[{e:"🔪",t:"Cut hot chicken 2 hours ago",b:"f",why:"Used hot within 24 hours: ben yomo."},
+     {e:"🍲",t:"Pot last used hot 3 days ago",b:"s",why:"More than 24 hours: eino ben yomo."},
+     {e:"🥄",t:"Ladle used for hot soup last night",b:"f",why:"Within 24 hours: ben yomo."},
+     {e:"🍳",t:"Pan not used since last week",b:"s",why:"More than 24 hours: eino ben yomo."}]},
+   {type:"mcq",qs:[TQ(9),
+    TH("Which one is NOT about flavor inside the knife?",["Residue","Ben yomo","Nosen taam lifgam"],0,"Residue is real food ON the knife, not flavor absorbed inside it."),
+    TH("A dairy pot was last used hot 30 hours ago. Its absorbed flavor is",["Nosen taam lifgam","Fresh and strong","Meat"],0,"After 24 hours the absorbed flavor is a spoiled flavor.")]}]},
+
+ {id:"knife",name:"Hot Meat, Dairy Knife",ico:"🔪",sub:"Page 9",
+  intro:"Someone grabs the wrong knife for the hot brisket. Now what?",
+  cards:[
+   {w:"Two questions",pic:DIA.twoq,say:"Every time something hot is cut, ask 2 things.",ex:"1) Is the knife ben yomo, or is there residue on it? 2) How much of the food becomes assur?",he:""},
+   {w:"Less than 60×",pic:DIA.sixty,say:"Hot meat cut with a dairy knife, and the meat is NOT 60 times the blade: the ENTIRE piece of meat is assur.",ex:"And the knife needs to be kashered.",he:""},
+   {w:"60× or more",pic:()=>emo("🥩✂️"),say:"If the meat IS 60 times the blade: the meat is OK, EXCEPT the area around the cut.",ex:"Remove a thin layer, or up to 3/4 of an inch. The knife STILL needs kashering.",he:""},
+   {w:"What do we measure?",pic:()=>emo("📏🔪"),say:"Only the part of the knife that touched the meat is measured.",ex:"Not sure how much touched? Assume the WHOLE blade was used.",he:""},
+   {w:"Not ben yomo",pic:()=>emo("📅🔪"),say:"A knife that is NOT ben yomo does not make the meat assur: its old flavor is nosen taam lifgam.",ex:"BUT if there is RESIDUE on it, it still assurs the meat, even after 24 hours.",he:""},
+   {w:"Knife vs. ladle",pic:()=>emo("🔪 > 🥄"),say:"So a knife is STRICTER than a ladle that is not ben yomo.",ex:"Why? Knives often have residue stuck on them, and residue counts even after 24 hours.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What are the 2 questions? What changes at 60×? Why is the knife stricter than the ladle?",he:""}],
+  acts:[{type:"sort",q:"Hot meat + dairy knife. What happens to the MEAT?",bins:[{id:"a",t:"Meat is NOT fine",e:"🚫"},{id:"c",t:"Remove around the cut",e:"✂️"},{id:"o",t:"Meat is fine",e:"✅"}],
+    items:[{e:"🍖",t:"Small chop, NOT 60× the blade, knife used hot this morning",b:"a",why:"Ben yomo, and not 60×: the whole piece is assur."},
+     {e:"🦃",t:"8-lb roast, small paring knife used hot this morning",b:"c",why:"60×: OK except around the cut."},
+     {e:"🍗",t:"Knife washed, last used hot a week ago",b:"o",why:"Not ben yomo, no residue: doesn't assur the meat."},
+     {e:"🥩",t:"Knife last used last week, cheese stuck on it",b:"a",why:"Residue still assurs the meat, even after 24 hours."}]},
+   {type:"mcq",qs:[TQ(1),TQ(2),TQ(3),TQ(4),TQ(5),TQ(6),TQ(7),TQ(8),TQ(10),
+    TH("A dairy knife cut a big hot roast. You think only the tip touched, but you're not sure. You measure",["The whole blade","Just the tip","Nothing"],0,"Not sure? Assume the whole blade was used.")]}]},
+
+ {id:"charif",name:"Sharp Foods",ico:"🧅",sub:"Page 10",
+  intro:"Onions break the normal rules. Here's why.",
+  cards:[
+   {w:"Normal foods",pic:()=>emo("🥒❄️"),say:"Non-sharp foods transfer flavor only when HOT.",ex:"Cut a cold cucumber with a clean dairy knife: it stays parve.",he:""},
+   {w:"Sharp foods",pic:DIA.charif,say:"Sharp foods transfer flavor when cut with a knife, because of the PRESSURE of the knife.",ex:"Even cold!",he:""},
+   {w:"Bad flavor wakes up",pic:()=>emo("🤢➡️😋"),say:"A distasteful (spoiled) flavor is no longer considered distasteful, because of the sharpness of the food.",ex:"So even a knife that is NOT ben yomo counts.",he:""},
+   {w:"Onion + dairy knife",pic:()=>emo("🧅🔪🧀"),say:"Cut an onion with a dairy knife: the onion is DAIRY, even if the knife is eino ben yomo.",ex:"Put that onion in your parve food processor: the blade is also dairy (some are lenient).",he:""},
+   {w:"Onions in a dairy pot",pic:()=>emo("🧅🍲"),say:"Cook onions in a dairy pot: they are dairy. We don't apply nat bar nat.",ex:"A normal vegetable could stay parve. Sharp foods don't.",he:""},
+   {w:"The plate counts too",pic:DIA.charif,say:"Slicing a sharp food ON a plate presses it onto the plate, so it absorbs from the plate.",ex:"Dairy plate + parve knife = dairy onion. Dairy plate + meat knife = assur onion!",he:""},
+   {w:"Waiting and sharp foods",pic:()=>emo("⏳🧅"),say:"Ate a sharp food cut with a meat knife? You DON'T have to wait before dairy (like parve food cooked in a meat pot).",ex:"Ate meat? Some hold you can't eat a sharp food cut with a dairy knife without waiting the full time.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"Why does an onion take flavor when cold? What happens with a dairy plate and a meat knife?",he:""}],
+  acts:[{type:"sort",q:"What is the onion now?",bins:[{id:"d",t:"Dairy",e:"🧀"},{id:"m",t:"Meat",e:"🍗"},{id:"p",t:"Parve",e:"🌿"},{id:"x",t:"Assur",e:"🚫"}],
+    items:[{e:"🧅",t:"Dairy knife (not ben yomo), parve board",b:"d",why:"Sharp food: dairy, even if not ben yomo."},
+     {e:"🧅",t:"Parve knife, dairy plate",b:"d",why:"Pressed onto the dairy plate: dairy."},
+     {e:"🧅",t:"Meat knife, dairy plate",b:"x",why:"Meat from the knife, dairy from the plate: assur."},
+     {e:"🧅",t:"Parve knife, parve board",b:"p",why:"Nothing dairy or meat touched it: parve."},
+     {e:"🧅",t:"Meat knife, parve board",b:"m",why:"Sharp food takes the meat flavor from the knife: meat."}]},
+   {type:"mcq",qs:[TQ(11),TQ(12),TQ(13),TQ(14),TQ(15),TQ(16),TQ(17),TQ(18),TQ(19),TQ(20),TQ(21),
+    TH("A cold cucumber (not sharp) is cut with a clean dairy knife on a parve board. It is",["Parve","Dairy","Assur"],0,"Non-sharp foods transfer flavor only when hot."),
+    TH("Garlic is cut with a meat knife used 3 days ago. The garlic is",["Meat","Parve, it's not ben yomo","Assur"],0,"Sharp food: even old (distasteful) flavor counts.")]}]},
+
+ {id:"fence",name:"Chazal's Fences",ico:"🚧",sub:"Page 11",
+  intro:"Chazal put up fences so we never come to eat meat and milk together.",
+  cards:[
+   {w:"Why fences?",pic:()=>emo("🚧"),say:"These are rabbinic laws: fences so that we won't come to eat meat and milk together.",ex:"Each one stops a mistake BEFORE it happens.",he:""},
+   {w:"Two people, one table",pic:DIA.table,say:"Two people who know each other may not eat at the same table if one has meat and one has milchig.",ex:"Unless: they're far apart (can't reach), they use separate tablecloths, or something NOT usually on the table is put between them.",he:""},
+   {w:"Even cold",pic:()=>emo("🧊🍗🧀"),say:"Avoid meat and milk touching, even cold.",ex:"Why? You may forget to rinse them off.",he:""},
+   {w:"Bread",pic:()=>emo("🍞"),say:"No baking milchig or fleishig bread, unless it's made into a special shape before baking.",ex:"Bread is eaten with everything, so it must look different.",he:""},
+   {w:"Tablecloths and bread",pic:()=>emo("🧺"),say:"A tablecloth used for a meat meal shouldn't be used for dairy, and vice versa.",ex:"Same for bread or challah sliced at the table while meat was served.",he:""},
+   {w:"Parve leftovers",pic:()=>emo("🥗👧"),say:"Parve food from a meat meal: don't use it at a dairy meal if people weren't careful to use a clean utensil, or if children were helping themselves.",ex:"",he:""},
+   {w:"Salt and kashering",pic:()=>emo("🧂♨️"),say:"Separate salt shakers? Only if they're open (food is dipped in).",ex:"And we don't kasher dairy utensils for meat (or the reverse), unless we're kashering for Pesach anyway.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"Name the 3 ways two people can share a table. When can't you use parve leftovers?",he:""}],
+  acts:[{type:"sort",q:"Allowed or not?",bins:[{id:"y",t:"Allowed",e:"👍"},{id:"n",t:"Not allowed",e:"👎"}],
+    items:[{e:"🍽️",t:"Two friends, meat and milchig, a schoolbag put on the table between them",b:"y",why:"Something not usually on the table is between them."},
+     {e:"🍽️",t:"Two friends, meat and milchig, side by side, same cloth",b:"n",why:"No separation: not allowed."},
+     {e:"🧺",t:"Using last night's fleishig tablecloth for a dairy lunch",b:"n",why:"Not for dairy, and vice versa."},
+     {e:"🧂",t:"One closed salt shaker for meat and dairy",b:"y",why:"Only open ones need to be separate."},
+     {e:"♨️",t:"Kashering a dairy pot to use it for meat, in the middle of the year",b:"n",why:"Only if kashering for Pesach anyway."}]},
+   {type:"mcq",qs:[TQ(22),TQ(23),TQ(24),TQ(25),TQ(26),TQ(27),TQ(28),TQ(42),TQ(29),TQ(30),
+    TH("Two sisters, one meat and one dairy, put the ketchup bottle between them. It is always on the table. Is that enough?",["No, it must be something not usually there","Yes, anything put between them is enough","Yes, as long as the bottle is very tall"],0,"It must be something NOT usually on the table, so it reminds them."),
+    TH("Before Pesach your family kashers a dairy pot for Pesach. Could it become a meat pot then?",["Yes, kashering for Pesach anyway","No, a dairy pot stays dairy forever","Only if the pot is brand new"],0,"Unless we are kashering it for Pesach anyway.")]}]},
+
+ {id:"wait",name:"Meat, Then Milk",ico:"⏳",sub:"Page 12",
+  intro:"The 6-hour rule and all its details.",
+  cards:[
+   {w:"6 hours",pic:DIA.six,say:"Wait 6 hours between meat and milk. They can't be eaten in the same meal, even one long meal.",ex:"Count from when you FINISHED eating meat, not the end of the meal.",he:""},
+   {w:"Just a taste",pic:()=>emo("👅"),say:"Tasted meat without chewing or swallowing it? You don't have to wait.",ex:"But you need to clean and rinse your mouth by eating and drinking something.",he:""},
+   {w:"Stuck in your teeth",pic:()=>emo("🦷"),say:"Found meat stuck between your teeth after 6 hours?",ex:"Remove it, and clean and rinse your mouth.",he:""},
+   {w:"Other customs",pic:()=>emo("🕐 🕒"),say:"Some communities wait only 1 or 3 hours. Still: a separate meal.",ex:"Someone who is ill may, if necessary, wait 1 hour: separate meal, clean and rinse the mouth.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"When does the clock start? What if you only tasted? What does someone who's ill do?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(31),TQ(43),TQ(32),TQ(33),TQ(44),TQ(34),TQ(35),TQ(36),
+    TH("You finish your chicken at 1:00 but stay at the table until 2:30. When can you have ice cream (6 hours)?",["7:00","8:30","7:30"],0,"Count from the last bite of meat: 1:00 + 6 = 7:00."),
+    TH("Your community waits 3 hours. You finish meat at 6:00 and stay at the same long meal. At 9:30, still the same meal, can you eat dairy?",["No, it must be a separate meal","Yes, the 3 hours have passed","Yes, but only if you rinse first"],0,"Even with 1 or 3 hours, it must be a separate meal.")]}]},
+
+ {id:"milk",name:"Milk, Then Meat",ico:"🧀",sub:"Page 12",
+  intro:"The other direction is much easier, but not zero!",
+  cards:[
+   {w:"No waiting",pic:()=>emo("🧀➡️🍗"),say:"You don't need to wait between dairy and then meat.",ex:"But: your mouth must be cleaned and rinsed, and your hands must be clean.",he:""},
+   {w:"Clean and rinse",pic:()=>emo("🍪🥤"),say:"CLEAN your mouth by eating a parve food. RINSE it by drinking something.",ex:"Only drank milk? You probably only need to rinse with another liquid.",he:""},
+   {w:"Some wait a little",pic:()=>emo("⏲️"),say:"There's no requirement to wait, but some people wait a short time (1/2 hour or an hour).",ex:"And after certain HARD cheeses, we're supposed to wait six hours before meat.",he:""},
+   {w:"Shavuos",pic:()=>emo("🍞🍞"),say:"On Shavuos some people eat dairy and then meat, in order to use 2 loaves.",ex:"It reminds us of the two loaves (Shtei HaLechem) brought on Shavuos.",he:"שְׁתֵּי הַלֶּחֶם"},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What 3 things do you do between dairy and meat? Why 2 loaves on Shavuos?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(37),TQ(38),TQ(39),TQ(45),TQ(40),TQ(41),
+    TH("You had a yogurt and want a hamburger now. What's the plan?",["Eat a cracker, drink water, check your hands","Wait 6 hours, then eat the hamburger","Just wash your hands, nothing else"],0,"Clean (parve food), rinse (drink), clean hands."),
+    TH("You had aged hard cheese. Meat in 10 minutes after rinsing?",["No, wait six hours","Yes, dairy to meat has no wait","Yes, after hand washing"],0,"Certain hard cheeses need six hours before meat.")]}]}
+];
+
+/* Final test: new order every time, plus 6 Think questions */
+const MC=(q,right,wrongs,why)=>{const o=shuffle([right,...wrongs]);return {q,o,a:[o.indexOf(right)],why}};
+function buildFinal(){
+  const thinks=shuffle(FX).slice(0,6).map(q=>({...MC(q.q,q.o[q.a[0]],q.o.filter((x,i)=>i!==q.a[0]),q.why),think:true}));
+  return shuffle([...TEST,...thinks]);
+}
+
+/* New cases that appear ONLY in the final test, so she can't memorize them from the stations */
+const FX=[
+ TH("Cold cheese and cold salami touched in the fridge. Now what?",["Rinse them off; neither is assur","Both are assur; throw them out","Only the cheese becomes assur"],0,"Cold doesn't pass flavor. Chazal's fence is to avoid contact, because you might forget to rinse."),
+ TH("A cold cucumber was cut with a dairy knife that still had butter on it. The cucumber is",["Dairy, because of the residue","Parve, it's cold and not sharp","Assur"],0,"Residue is real dairy, and it got onto the cucumber."),
+ TH("You finished the chicken at 12:15 but dessert lasted until 1:30. Dairy (6 hours) at",["6:15","7:30","6:00"],0,"Count from your last bite of meat: 12:15 + 6 hours."),
+ TH("Your only dairy was coffee with milk. Before a meat meal you probably",["Just rinse with another drink","Wait a full hour after the coffee","Need nothing at all, it was a drink"],0,"If you only drank milk, rinsing with another liquid is probably enough."),
+ TH("You tasted the cholent to check the salt and spat it out. Must you wait before dairy?",["No, you didn't chew or swallow","Yes, a full 6 hours","No, but only after 1 hour"],0,"Tasting without chewing or swallowing: no waiting."),
+ TH("Garlic is sliced on a dairy plate with a parve knife. The garlic is",["Dairy","Parve","Meat"],0,"Sharp food pressed onto a dairy plate absorbs from it."),
+ TH("Two cousins, one meat and one milchig, put a pile of schoolbooks on the table between them. Allowed?",["Yes, books aren't usually on the table","No, they must use two separate tables","No, only a tablecloth change helps"],0,"Something not usually on the table, put between them, is a reminder."),
+ TH("A huge hot brisket (way more than 60× the blade) was cut with a dairy knife used hot an hour ago. The brisket is",["OK, except around the cut","Entirely assur, all of it","Completely fine, no removal"],0,"60×: the meat is OK except the area around the cut. The knife needs kashering.")
+];
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("basar-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("basar-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">🍽️</div><div class="bubble">Hi! Let's master basar b'chalav, from the key words to test-ready. Start with station 1. Finish each station to win stars, then take the real test!</div></div>
+  <div class="row"><h1>Basar B'Chalav Quest</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Real Test</h3><small>42 questions, new order and new numbers every time. Aim for 90%!</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">🍽️</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Real Test 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];const FQ=buildFinal();window.FQ=FQ;
+  function ask(){const q=FQ[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Question ${i+1} / ${FQ.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/FQ.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===FQ.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<FQ.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/FQ.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / ${FQ.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You're ready for the test!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.q}</b> ${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the test again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>
