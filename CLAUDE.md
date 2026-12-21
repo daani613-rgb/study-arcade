@@ -52,3 +52,9 @@
 - For a 14-year-old, all in English, from her handwritten notes pages 9 to 12 (hot knife and 60×, sharp foods, Chazal's fences, waiting). Content in /home/claude/basar/content_main.js, built into the yoma6test engine by /home/claude/basar/build.py (outside the repo).
 - 6 stations, then a final test of 51: the 45 note questions in a new order every time, plus 6 drawn from FX, new kitchen cases that appear ONLY in the final test (so she can't memorize them from the stations).
 - Reviewed by a halacha-teacher adversary (all note answers match; fixed: a Think question that misquoted the notes, an arguable nat bar nat option, the vase case, residue sort item, kasher Hebrew הַכְשָׁרָה, "clean" knife, nat bar nat b'dieved; added questions for untested note items) and a test-wise/design adversary (fixed: lone "No" always right, glosses revealing Q9, silly distractors, answer echoes, sort items naming their bin, dark-mode diagram labels, "All games" button made static so it never covers answers).
+
+## Yoma Perek 7 (games/yoma7.html), growing game, started 2026-12-21
+- Built on the bo12 engine (story cards with pictures, for learning from zero) by /home/claude/yoma7/build.py from /home/claude/yoma7/img.js and /home/claude/yoma7/data.js, outside the repo. First sheet: Mishnah 7:1 Part 1 (6 blanks, all match Rabbi Morris's key). Every phrase needs a `g` (section label) or learn() crashes.
+- New sheet from Perek 7: add one unit to UNITS in data.js, rebuild, and update `total` in index.html (stations + worksheet units + 1).
+- Pictures: drawn chain (chazzan, rosh hakneses, sgan, Kohen Gadol), drawn linen clothes vs his own white robe, Unsplash photo of a Torah reading.
+- Reviewed by a rebbe adversary: Hebrew and key all match. Fixed: why he reads standing (Gemara 69b: the reading was in the Ezras Nashim where sitting is allowed; he stood anyway, for honor), weak check options. The sheet says וְאִם לֹא (standard text: לָאו); kept the sheet.
