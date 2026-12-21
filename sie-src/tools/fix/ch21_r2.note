@@ -1,0 +1,3 @@
+W("מהנדסת שיודעת על","מהנדסת בחברה שיודעת על"); // applied by sed after r2
+// later: must randomized above/below (CAP±3P, CAP or 2*CAP) to balance rank
+// final: removed must; pools now hold several non-round cap-based values (CAP±P, CAP±3P, 2*CAP, 3P+CAP) so the cap answer is not the lone odd number
