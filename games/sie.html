@@ -53,6 +53,9 @@ h2{font-size:1.15rem;font-weight:800}
 <script>
 /* Add each new chapter here, in outline order. key = the chapter's localStorage key; total = number of lessons. */
 const SECTIONS=[
+ {name:"Section 1",title:"Knowledge of Capital Markets",chapters:[
+  {file:"sie-ch23.html",n:23,title:"The Securities and Exchange Commission (SEC)",code:"1.1.1",key:"sie-ch23",total:9,c:"#2f4f6b"}
+ ],next:{n:24,title:"Self-regulatory Organizations (SROs)",code:"1.1.2"}},
  {name:"Section 2",title:"Understanding Products and Their Risks",chapters:[
   {file:"sie-ch1.html",n:1,title:"Equity Securities",code:"2.1.1",key:"sie-ch1",total:8,c:"#0f6b5c"},
   {file:"sie-ch2.html",n:2,title:"Debt Instruments",code:"2.1.2",key:"sie-ch2",total:11,c:"#1d4e89"},
@@ -78,7 +81,7 @@ const SECTIONS=[
   {file:"sie-ch20.html",n:20,title:"Market Manipulation",code:"3.3.1",key:"sie-ch20",total:9,c:"#3b4a6b"},
   {file:"sie-ch21.html",n:21,title:"Insider Trading",code:"3.3.2",key:"sie-ch21",total:9,c:"#6b3b5a"},
   {file:"sie-ch22.html",n:22,title:"Other Prohibited Activities",code:"3.3.3",key:"sie-ch22",total:10,c:"#5a5a2f"}
- ],next:{n:23,title:"The Securities and Exchange Commission (SEC)",code:"1.1.1"}}
+ ]}
 ];
 const read=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
 const all=SECTIONS.flatMap(s=>s.chapters);

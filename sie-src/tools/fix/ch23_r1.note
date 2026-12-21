@@ -1,0 +1,2 @@
+W("An SEC action freezing trading in one security","An SEC action that freezes all buying and selling of one security"); // LEAK fix after r1
+W("אנואיטי קבוע? לא ה-SEC","אנונה קבועה? לא ה-SEC"); // after r1
