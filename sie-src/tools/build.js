@@ -7,5 +7,5 @@ const sh=q=>{const idx=q.o.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j
 const D={id:C.id,section:C.section,title:C.title,heTitle:C.heTitle,lessons:C.lessons.map(l=>({...l,checks:l.checks.map(sh)})),exam:C.exam.map(sh),calcs:Wd.calcs,words:Wd.words,examWords:Wd.examWords,sorter:Wd.sorter,pairs:Wd.pairs};
 const tpl=fs.readFileSync(`${root}/engine_site.html`,"utf8");
 const out=tpl.replace("__DATA__",()=>JSON.stringify(D)).replace(/<title>[^<]*<\/title>/,()=>`<title>SIE Study: ${C.title.replace(/^Chapter \d+: /,"")}</title>`);
-fs.writeFileSync(`/home/claude/study-arcade/games/sie-ch${N}.html`,out);fs.writeFileSync(`${root}/sie-ch${N}.html`,out);
+if(!/<\/html>\s*$/.test(out)||out.split("</html>").length!==2||out.split("<script").length!==out.split("</script>").length)throw new Error("build guard: text after </html> or unbalanced script tags");fs.writeFileSync(`/home/claude/study-arcade/games/sie-ch${N}.html`,out);fs.writeFileSync(`${root}/sie-ch${N}.html`,out);
 console.log("built",N,out.length);

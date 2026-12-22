@@ -744,176 +744,40 @@ const CF={
   else if(c==="E"){A=Rn([100000,150000,200000]);J=0}
   else{A=Rn([100000,150000,200000]);J=Rn([600000,700000,800000])}
   const half=J/2,ok=Math.min(A,250000)+Math.min(half,250000),T=A+half;
-  return {en:J?`At one FDIC-insured bank, Dana has a single account with $${nm(A)} and a joint account with her husband holding $${nm(J)}. Assume equal shares. How much of Dana's money is insured?`:`At one FDIC-insured bank, Dana has a single account with $${nm(A)}. How much is insured?`,he:J?`בבנק אחד שמבוטח ב-FDIC, לדנה יש חשבון אישי עם ${nm(A)} דולר, וחשבון משותף עם בעלה עם ${nm(J)} דולר. הנחה: חלקים שווים. כמה מהכסף של דנה מבוטח?`:`בבנק אחד שמבוטח ב-FDIC, לדנה יש חשבון אישי עם ${nm(A)} דולר. כמה מבוטח?`,ok:usd(ok),rank:1,
-   bad:grid(ok,[T,A+J,250000,500000,Math.min(A+J,250000),Math.min(A,250000)+Math.min(J,250000),Math.min(A,250000)+half,A+Math.min(half,250000),half,Math.min(A,250000),Math.min(half,250000),750000]).map(usd),
-   why:J?`שלב 1: חשבון אישי: עד 250,000, כלומר ${usd(Math.min(A,250000))}. שלב 2: החלק של דנה בחשבון המשותף: ${nm(J)} ÷ 2 = ${usd(half)}, ומבוטח עד 250,000, כלומר ${usd(Math.min(half,250000))}. שלב 3: אלה קטגוריות נפרדות: סך הכל ${usd(ok)}.`:`שלב 1: חשבון אישי מבוטח עד 250,000. שלב 2: לכן מבוטחים ${usd(ok)}.`}}},
- /* chapter 1 */
- cumvote:{t:"הצבעה מצטברת ורגילה",f:"Cumulative: total votes = shares × seats, any split. Statutory: at most (shares) votes per candidate",x:"500 shares × 4 seats = 2,000 votes",g(){const s=Rn([100,200,300,500,1000,2500,10000]),k=Rn([3,4,5,6]),v=Rn([0,1,2]);
-  const base=`שלב 1: כל מניה נותנת קול אחד לכל מושב פנוי. שלב 2: ${nm(s)} מניות × ${k} מושבים = ${nm(s*k)} קולות בסך הכל, בשתי השיטות. שלב 3: ההבדל הוא איך מחלקים: `;
-  if(v===0)return {en:`A shareholder owns ${nm(s)} shares. ${k} directors are being elected. Under cumulative voting, how many votes does the shareholder have in total?`,he:`לבעל מניות יש ${nm(s)} מניות. בוחרים ${k} דירקטורים. בהצבעה מצטברת, כמה קולות יש לו בסך הכל?`,ok:nm(s*k),bad:[nm(s),nm(s*(k+1)),nm(s+k),nm(s*(k-1)),nm(s/2)],why:base+`ב-cumulative אפשר לחלק אותם איך שרוצים, גם הכל על מועמד אחד.`};
-  if(v===1)return {en:`A shareholder owns ${nm(s)} shares. ${k} directors are being elected. Under statutory voting, what is the most votes the shareholder can give one candidate?`,he:`לבעל מניות יש ${nm(s)} מניות. בוחרים ${k} דירקטורים. בהצבעה רגילה, כמה קולות לכל היותר הוא יכול לתת למועמד אחד?`,ok:nm(s),bad:[nm(s*k),nm(s*(k-1)),nm(k),nm(s/k),nm(s*2)],why:base+`ב-statutory כל מושב מצביעים לבד, ולכל מושב יש לו רק ${nm(s)} קולות. לכן מועמד אחד מקבל ממנו לכל היותר ${nm(s)}.`};
-  return {en:`A shareholder owns ${nm(s)} shares. ${k} directors are being elected. Under cumulative voting, what is the most votes the shareholder can give one candidate?`,he:`לבעל מניות יש ${nm(s)} מניות. בוחרים ${k} דירקטורים. בהצבעה מצטברת, כמה קולות לכל היותר הוא יכול לתת למועמד אחד?`,ok:nm(s*k),bad:[nm(s),nm(s*(k-1)),nm(s+k),nm(s*(k+1)),nm(s/2)],why:base+`ב-cumulative מותר לשים את כל ${nm(s*k)} הקולות על מועמד אחד. זה מה שעוזר לבעלי מניות מיעוט.`}}},
- prefdiv:{t:"דיבידנד של מניית בכורה",f:"Annual dividend per share = stated rate × liquidation preference",x:"6% × $100 = $6 a year",g(){const w=Rn(WHO),lp=Rn([25,50,100]),r=Rn([4,5,6,7,8]),n=Rn([100,200,500]),per=lp*r/100;
-  return {en:`${w[0]} owns ${n} preferred shares with a $${lp} liquidation preference and a ${r}% stated dividend rate. What are ${w[3]} total yearly dividends, if all are paid?`,he:`ל${w[1]} יש ${n} מניות בכורה עם ערך פירוק של ${lp} דולר ושיעור דיבידנד נקוב של ${r}%. כמה דיבידנד בשנה בסך הכל, אם הכל משולם?`,
-  ok:usd(per*n),bad:[usd(per),usd(r*n),usd(per*n/4),usd(per*n*2),usd(per*n/2)],why:`שלב 1: דיבידנד למניה = ${r}% × $${lp} = ${usd(per)} לשנה. שלב 2: כפול מספר המניות: ${usd(per)} × ${n} = ${usd(per*n)}.`}}},
- arrears:{t:"דיבידנדים שלא שולמו",f:"Cumulative: all skipped dividends + this year's, before any common dividend. Non-cumulative: only this year's",x:"$6 a year, 2 years skipped → $18",g(){const r=Rn([4,5,6,7,8]),y=Rn([1,2,3]),cum=Math.random()<.6;
-  return {en:`A company skipped the dividend on its $100, ${r}% ${cum?"cumulative":"non-cumulative"} preferred stock for the past ${y} year${y>1?"s":""}. Before it may pay any common dividend this year, how much must it pay per preferred share?`,he:`חברה דילגה על הדיבידנד של מניית הבכורה ${cum?"המצטברת":"הלא מצטברת"} שלה (100 דולר, ${r}%) ב-${y} השנים האחרונות. כמה עליה לשלם לכל מניית בכורה לפני שתשלם השנה דיבידנד כלשהו למניות הרגילות?`,
-  ok:usd(cum?r*(y+1):r),bad:cum?[usd(r),usd(r*y),usd(r*(y+2)),"$0"]:[usd(r*(y+1)),usd(r*(y+2)),"$0",usd(r*2+1)],why:`שלב 1: דיבידנד לשנה = ${r}% × $100 = ${usd(r)}. שלב 2: ${cum?`cumulative = מה שדולג נשאר חוב (in arrears): ${y} × ${usd(r)} = ${usd(r*y)}. שלב 3: ועוד השנה הנוכחית: ${usd(r*y)} + ${usd(r)} = ${usd(r*(y+1))}.`:`non-cumulative = מה שדולג לא נצבר. רק הדיבידנד של השנה: ${usd(r)}.`}`}}},
- conv:{t:"המרת מניית בכורה",f:"Common shares received = liquidation preference ÷ conversion price",x:"$100 ÷ $25 = 4 shares",g(){const cp=Rn([10,12.5,20,25,40,50]),m=r2(cp*Rn([.8,1.2,1.5])),sh=100/cp;
-  return {en:`A convertible preferred share has a $100 liquidation preference and a ${usd(cp)} conversion price. The common stock trades at ${usd(m)}. How many common shares does one preferred share convert into?`,he:`למניית בכורה ניתנת להמרה יש ערך פירוק של 100 דולר ומחיר המרה של ${cp} דולר. המניה הרגילה נסחרת ב-${m} דולר. לכמה מניות רגילות מומרת מניית בכורה אחת?`,
-  ok:String(r2(sh)),bad:[String(r2(100/m)),String(r2(sh*2)),String(r2(sh/2)),String(r2(cp)),String(r2(sh+1))],why:`מספר המניות = ערך הפירוק ÷ מחיר ההמרה = $100 ÷ ${usd(cp)} = ${r2(sh)}. מחיר השוק (${usd(m)}) לא נכנס לחישוב: הוא רק פיתיון.`}}},
- vol144:{t:"מגבלת הכמות ב-Rule 144",f:"Affiliate, per 3 months: the greater of 1% of shares outstanding or average weekly volume (last 4 weeks)",x:"8,000,000 shares → 1% = 80,000",g(){const O=Rn([4,6,8,10,20,50])*1e6,one=O/100,V=Math.round(one*Rn([.5,.8,1.3,1.6])/1000)*1000;
-  return {en:`An affiliate wants to sell under Rule 144. The company has ${nm(O)} shares outstanding. The stock is listed on an exchange, and its average weekly reported trading volume over the 4 weeks before the Form 144 filing was ${nm(V)} shares. What is the most the affiliate may sell in a 3-month period?`,he:`בעל שליטה רוצה למכור לפי Rule 144. לחברה ${nm(O)} מניות במחזור. המניה רשומה למסחר בבורסה, ומחזור המסחר השבועי הממוצע ב-4 השבועות האחרונים היה ${nm(V)} מניות. מה הכמות המקסימלית שמותר לו למכור בתקופה של 3 חודשים?`,
-  ok:nm(Math.max(one,V))+" shares",bad:[nm(Math.min(one,V))+" shares",nm(4*V)+" shares",nm(one+V)+" shares",nm(O/10)+" shares",nm(Math.max(one,V)/2)+" shares"],why:`שלב 1: 1% מהמניות במחזור = ${nm(O)} × 1% = ${nm(one)}. שלב 2: המחזור השבועי הממוצע = ${nm(V)} (ממוצע לשבוע, לא סכום של 4 שבועות). שלב 3: לוקחים את הגדול מבין השניים: ${nm(Math.max(one,V))}.`}}}
-};
-const mathLtr=h=>String(h).replace(/\b([TS])\+(\d+)\b/g,'<bdi dir="ltr">$1+$2</bdi>').replace(/(?<![A-Za-z\d.,])(?:\b[A-Z]{2,5} = )?(?:[−+×÷] ?)?[$\d(](?:(?:[\d$,%\s×÷−+=()]|\.(?=\d))*[\d%)])?(?: = <b>[$\d.,%]+<\/b>)?/g,m=>/[×÷−+=]/.test(m)?`<bdi dir="ltr" class="math">${m.trim().split(/ (?==)/).map(x=>`<span class="mp">${x}</span>`).join(m.trim().length<=22?"&nbsp;":" ")}</bdi>${/\s$/.test(m)?" ":""}`:m);
-function calcItem(k){let g,b,tries=0;do{g=CF[k].g();const must=(g.must||[]).filter(x=>x!==g.ok);const pool=[...new Set(g.bad)].filter(x=>x!==g.ok&&!must.includes(x));const n=g.n||3;
-  if(g.rank){const num=x=>+String(x).replace(/[^0-9.]/g,""),o=num(g.ok),lo=shuffle(pool.filter(x=>num(x)<o)),hi=shuffle(pool.filter(x=>num(x)>o)),mLo=must.filter(x=>num(x)<o).length,need=n-must.length,Ls=[];for(let L=0;L<=n;L++){const kk=L-mLo;if(kk>=0&&kk<=need&&kk<=lo.length&&need-kk<=hi.length)Ls.push(L)}if(Ls.length){const kk=Rn(Ls)-mLo;b=[...must,...lo.slice(0,kk),...hi.slice(0,need-kk)]}else b=[...must,...shuffle(pool)].slice(0,n)}
-  else b=[...must,...shuffle(pool)].slice(0,n);tries++}while(tries<30&&b.length<(g.n||3));
-  return {q:`<p class="q enq" lang="en">${g.en}</p>`,qHe:g.he,opts:shuffle([{h:g.ok,ok:1},...b.map(h=>({h}))]),why:mathLtr(bidi(g.why)).replace(/(^|\s)(שלב \d+:)/g,"<br>$2"),regen:()=>calcItem(k)}}
-function calcHome(){
-  toTop();const K=D.calcs.filter(k=>CF[k]);
-  app.innerHTML=`<div class="row"><button class="btn soft" id="back">→ לתפריט</button><span class="pill">תרגול חישובים</span></div>
-   <div class="panel"><h2>תרגול חישובים</h2><p class="muted" style="margin:0">בכל סבב המספרים חדשים, כדי לתרגל את הנוסחה ולא לזכור תשובה. אחרי כל שאלה מופיע פתרון צעד אחר צעד עם המספרים של השאלה.</p>
-   ${K.map(k=>`<div class="term"><span class="t-he">${CF[k].t}</span><p class="t-def" lang="en" dir="ltr">${CF[k].f}</p><p class="muted" lang="en" dir="ltr" style="margin:0">${/^Example/.test(CF[k].x)?"":"Example: "}${CF[k].x}</p></div>`).join("")}
-   <button class="btn" id="go">התחל סבב (${K.length*2} שאלות) ←</button></div>`;
-  $("back").onclick=home;$("go").onclick=()=>runDrill(shuffle(K.flatMap(k=>[calcItem(k),calcItem(k)])),"תרגול חישובים",r=>{S.calc=r;save()},calcHome,"לרשימת הנוסחאות");focusPanel();
-}
-
-/* ---------- sorter: fixed grid of options (e.g. the four option positions) ---------- */
-function sorterItems(){const T=D.sorter;if(!T)return [];
-  const grid=hit=>`<table class="grid4" dir="ltr" lang="en"><tr>${T.labels.slice(0,2).map((l,i)=>`<td class="${i===hit?"hit":""}">${l}</td>`).join("")}</tr><tr>${T.labels.slice(2,4).map((l,i)=>`<td class="${i+2===hit?"hit":""}">${l}</td>`).join("")}</tr></table>`;
-  return T.items.map(([en,he,a])=>({q:`<p class="q enq" lang="en">${en}</p><p class="muted" dir="ltr" lang="en" style="margin:0;text-align:left">${T.ask}</p>`,qHe:he,
-    opts:T.labels.map((l,i)=>({h:enSpan(l),ok:i===a?1:0})),fixed:1,why:`${grid(a)}${T.rule}`,say:T.labels[a],term:W[T.labels[a]]?T.labels[a]:null}));
-}
-function sorter(){toTop();const T=D.sorter;
-  app.innerHTML=`<div class="row"><button class="btn soft" id="back">→ לתפריט</button><span class="pill">${T.title}</span></div>
-   <div class="panel"><h2>${T.title}</h2><p class="muted" style="margin:0">${T.intro}</p>${T.table}
-   <button class="btn" id="go">התחל סבב (${Math.min(20,sorterItems().length)}) ←</button></div>`;
-  $("back").onclick=home;$("go").onclick=()=>runDrill(shuffle(sorterItems()).slice(0,20),T.title,r=>{S.sorter=r;save()},sorter,"חזרה לטבלה");focusPanel();
-}
-
-function lessonEnd(li,r){
-  S.done[D.lessons[li].id]=true;save();toTop();const nxt=li<D.lessons.length-1;
-  app.innerHTML=`<div class="panel" style="text-align:center;align-items:center"><span class="eyebrow">שיעור ${li+1} הושלם</span><h2>${D.lessons[li].he}</h2>
-  <p style="margin:0">ענית נכון על ${r} מתוך ${D.lessons[li].checks.length} בדיקות.</p>
-  <div class="row" style="justify-content:center"><button class="btn soft" id="again">→ לחזור על השיעור</button><button class="btn" id="on">${nxt?"לשיעור הבא ←":"לתפריט: תרגול המילים של הפרק ←"}</button></div>
-  <button class="btn soft" id="home">לתפריט</button></div>`;
-  $("again").onclick=()=>story(li,0);$("home").onclick=home;$("on").onclick=()=>nxt?story(li+1,0):home();focusPanel();
-}
-
-function examIntro(){
-  toTop();
-  app.innerHTML=`<div class="row"><button class="btn soft" id="back">→ לתפריט</button><span class="pill">מבחן הפרק</span></div>
-  <div class="panel"><h2>מבחן בסגנון FINRA</h2>
-  ${S.practice==null||S.practice<80?`<p class="heq" style="margin:0">המלצה: לפני המבחן, תרגל את המילים ואת התרגול המעורב עד 80% ומעלה. כך המבחן בודק ידע, ולא היכרות ראשונה עם המילים.</p>`:""}
-  <p style="margin:0">${D.exam.length} שאלות באנגלית, 4 תשובות לכל שאלה, תשובה נכונה אחת. סדר השאלות וסדר התשובות מתערבבים בכל פעם.</p>
-  <p style="margin:0">כמו במבחן האמיתי: אין משוב באמצע. אפשר לחזור לשאלות ולשנות תשובה. בסוף תקבל ציון, הסבר לכל שאלה, ורשימת מילים לתרגל. ציון עובר: 70%.</p>
-  <p class="muted" style="margin:0">במבחן האמיתי יש 105 דקות ל-85 שאלות. השעון כאן רק מראה כמה זמן עבר.</p>
-  <button class="btn" id="start">התחל מבחן ←</button></div>`;
-  $("back").onclick=home;$("start").onclick=exam;focusPanel();
-}
-
-function exam(){
-  const Q=shuffle(D.exam.map((q,i)=>i)).map(i=>({i,ord:shuffle([0,1,2,3])}));const ans=new Array(Q.length).fill(null);let cur=0;const t0=Date.now();let tick;
-  function draw(){
-    const e=Q[cur],q=D.exam[e.i];toTop();
-    const mm=()=>{const s=Math.floor((Date.now()-t0)/1000);return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`};
-    const answered=()=>ans.filter(x=>x!=null).length;
-    app.innerHTML=`<div class="row"><span class="pill">שאלה ${cur+1} / ${Q.length}</span><span class="pill" id="clock">${mm()}</span><span class="pill" id="cnt">נענו ${answered()}</span></div>
-    <div class="bar" aria-hidden="true"><i id="pbar" style="width:${answered()/Q.length*100}%"></i></div>
-    <div class="panel"><p class="q enq" lang="en">${q.en}</p>
-     <button class="btn soft" id="tr" style="align-self:flex-start">הצג תרגום לעברית</button><p class="heq" id="heq" hidden>${bidiH(q.he)}</p>
-     <div class="opts">${e.ord.map((oi,p)=>`<button class="opt${ans[cur]===oi?" sel":""}" data-i="${p}" lang="en" aria-pressed="${ans[cur]===oi}"><span class="l">${L[p]}</span><span>${q.o[oi][0]}${q.o[oi][1]!==q.o[oi][0]?`<span class="tr" lang="he" hidden>${q.o[oi][1]}</span>`:""}</span></button>`).join("")}</div>
-     <div class="row"><button class="btn soft" id="prev" ${cur===0?"disabled":""}>→ הקודמת</button>${cur<Q.length-1?`<button class="btn" id="next">הבאה ←</button>`:`<button class="btn" id="fin">הגש מבחן</button>`}</div></div>
-    <div class="panel"><span class="muted">מעבר מהיר בין שאלות</span><div class="grid">${Q.map((x,k)=>`<button class="dot${ans[k]!=null?" ans":""}${k===cur?" cur":""}" data-k="${k}" aria-label="שאלה ${k+1}${ans[k]!=null?", נענתה":""}">${k+1}</button>`).join("")}</div>
-     <button class="btn soft" id="quit">יציאה בלי לשמור</button></div>`;
-    clearInterval(tick);tick=setInterval(()=>{const c=$("clock");if(c)c.textContent=mm();else clearInterval(tick)},1000);
-    $("tr").onclick=()=>{$("heq").hidden=!$("heq").hidden;app.querySelectorAll(".opt .tr").forEach(x=>x.hidden=$("heq").hidden);$("tr").textContent=$("heq").hidden?"הצג תרגום לעברית":"הסתר תרגום"};
-    app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ans[cur]=e.ord[+b.dataset.i];app.querySelectorAll(".opt").forEach(x=>{x.classList.toggle("sel",x===b);x.setAttribute("aria-pressed",String(x===b))});
-      app.querySelectorAll(".dot")[cur].classList.add("ans");$("cnt").textContent="נענו "+answered();$("pbar").style.width=answered()/Q.length*100+"%"});
-    app.querySelectorAll(".dot").forEach(b=>b.onclick=()=>{cur=+b.dataset.k;draw()});
-    $("prev").onclick=()=>{if(cur>0){cur--;draw()}};
-    if($("next"))$("next").onclick=()=>{cur++;draw()};
-    if($("fin"))$("fin").onclick=()=>{const left=ans.filter(x=>x==null).length;if(left&&!$("confirm")){$("fin").insertAdjacentHTML("beforebegin",`<p class="fb no" id="confirm" role="alert">יש ${left} שאלות בלי תשובה. במבחן האמיתי אין עונש על ניחוש, אז כדאי לענות על הכל. לחץ שוב על "הגש" כדי להגיש בכל זאת.</p>`);return}clearInterval(tick);result(Q,ans,Date.now()-t0)};
-    $("quit").onclick=()=>{if(!$("qconf")){$("quit").insertAdjacentHTML("beforebegin",`<p class="fb no" id="qconf" role="alert">יציאה תמחק את התשובות במבחן הזה. לחץ שוב כדי לצאת.</p>`);return}clearInterval(tick);home()};
-    focusPanel();
-  }
-  draw();
-}
-
-function result(Q,ans,ms){
-  const right=Q.filter((e,k)=>ans[k]===D.exam[e.i].a).length,pct=Math.round(right/Q.length*100),pass=pct>=70;
-  S.attempts++;if(S.best==null||pct>S.best)S.best=pct;save();toTop();
-  const mins=Math.round(ms/60000);
-  /* words to practice: terms whose claim IDs match the questions answered wrong */
-  const wrongQ=Q.filter((e,k)=>ans[k]!==D.exam[e.i].a).map(e=>new Set(D.exam[e.i].c||[]));
-  const toPractice=ALLT.map(x=>({t:x.t,n:wrongQ.filter(cs=>(x.t[3]||[]).some(c=>cs.has(c))).length})).filter(x=>x.n>0&&!(W[x.t[0]]||{}).noDrill).sort((a,b)=>b.n-a.n).slice(0,8).map(x=>x.t);
-  app.innerHTML=`<div class="panel"><span class="eyebrow">תוצאות המבחן</span>
-   <div class="row" style="justify-content:flex-start;gap:14px;align-items:flex-end"><span class="big">${pct}%</span><span class="pill">${right} / ${Q.length} נכונות</span><span class="pill">${mins} דק'</span></div>
-   <h2>${pass?"עברת את קו ה-70%.":"עוד לא. קו המעבר הוא 70%."}</h2>
-   <p class="muted" style="margin:0">${pass?"כדי להיות בטוח במבחן האמיתי, כדאי להגיע ל-85% ומעלה באופן עקבי.":"עבור על ההסברים למטה, תרגל את המילים שקשורות לטעויות, ונסה שוב. השאלות והתשובות יתערבבו מחדש."}</p>
-   ${toPractice.length?`<div class="heq" style="margin:0"><b>מילים שקשורות לשאלות שטעית בהן:</b><span class="en-block" lang="en" dir="ltr" style="font-weight:500;margin-top:4px">${toPractice.map(t=>t[0]).join(" · ")}</span></div><button class="btn" id="pw">תרגל את המילים האלה ←</button>`:""}
-   <div class="row"><button class="btn soft" id="home">לתפריט</button><button class="btn soft" id="again">מבחן חוזר</button></div></div>
-  <div class="panel"><h3>סקירת כל השאלות</h3><div class="review">${Q.map((e,k)=>{const q=D.exam[e.i],ok=ans[k]===q.a;
-    return `<div class="rv${ok?"":" wrong"}"><span class="rv-lab">${ok?"✓ נכון":"✗ טעות"}</span><p class="rv-en" lang="en" dir="ltr">${q.en}</p>
-     ${ok?"":`<span class="rv-lab">התשובה שלך</span><p class="rv-en" lang="en" dir="ltr">${ans[k]==null?"(no answer)":q.o[ans[k]][0]}</p>`}
-     <span class="rv-lab">התשובה הנכונה</span><p class="rv-en" lang="en" dir="ltr">${q.o[q.a][0]}</p><span>${mathLtr(bidi(q.why))}</span></div>`}).join("")}</div></div>`;
-  $("home").onclick=home;$("again").onclick=exam;
-  if($("pw"))$("pw").onclick=()=>{const its=wordItems(toPractice);const defs=its.filter(it=>it.qHe!==undefined&&/Which term/.test(it.q));runDrill(defs.length?defs:its,"מילים מהטעויות במבחן",null,home)};
-  focusPanel();
-}
-
-function glossary(){
-  toTop();
-  app.innerHTML=`<div class="row"><button class="btn soft" id="back">→ לתפריט</button><span class="pill">${ALLT.length} מונחים</span></div>
-  <div class="panel"><h2>מילון מונחים</h2><input class="search" id="q" dir="auto" placeholder="חיפוש בעברית או באנגלית" aria-label="חיפוש"><p class="muted" id="cnt" role="status" aria-live="polite" style="margin:0"></p><div id="list" style="display:flex;flex-direction:column;gap:8px"></div></div>`;
-  const draw=f=>{const fl=(f||"").toLowerCase().trim();
-    let res=ALLT.filter(x=>!fl||(x.t[0]+" "+x.t[1]+" "+x.t[2]+" "+((W[x.t[0]]||{}).def||"")).toLowerCase().includes(fl));
-    if(fl)res=res.sort((a,b)=>((b.t[0].toLowerCase().includes(fl)||b.t[1].includes(fl))?1:0)-((a.t[0].toLowerCase().includes(fl)||a.t[1].includes(fl))?1:0));
-    $("cnt").textContent=fl?`${res.length} תוצאות`:"";
-    $("list").innerHTML=res.map(x=>termCard(x.t,x.li)).join("")||`<p class="muted">לא נמצא.</p>`};
-  draw("");$("q").oninput=e=>draw(e.target.value);$("back").onclick=home;focusPanel();
-}
-
-home();
-</script>
-</body></html> /* chapter 25 (test-wiseness review 2026-12-22: wrong options match the key's roundness; SIPC/FDIC cases weighted so the limit values are not a shortcut) */
- f25bw:{t:"ניכוי גיבוי 24%",f:"Backup withholding = payment × 24% (no correct TIN on file)",x:"$1,000 dividend → $240 withheld, $760 paid",g(){const sd=v=>{v=Math.round(v*100);if(!v)return 0;while(v%10===0)v/=10;return String(v).length},same=(ok,a)=>{a=[...new Set(a)].filter(x=>x>0&&Number.isInteger(Math.round(x*100)/100)&&Math.abs(x-ok)>.5);const e=a.filter(x=>sd(x)===sd(ok)),u=10**(String(Math.round(ok)).length-sd(ok));for(let k=1;k<40;k++)for(const x of [ok-k*u,ok+k*u])if(x>0&&Math.abs(x-ok)>=ok*.08&&sd(x)===sd(ok)&&!e.includes(x)&&(e.filter(y=>y<ok).length<3&&x<ok||e.filter(y=>y>ok).length<3&&x>ok))e.push(x);return e};
-  const P=Rn([400,600,750,800,1250,1500,2000,2500,3000,3500,4000,5000]),kind=Rn([["dividends","דיבידנדים"],["bond interest","ריבית על אג״ח"],["sale proceeds","תמורה ממכירה"]]),ask=Math.random()<.5,ok=ask?P*0.24:P*0.76;
-  const M=ask?[.12,.14,.18,.2,.22,.26,.28,.3,.32,.34,.36,.37,.48,.76]:[.24,.62,.63,.66,.68,.7,.72,.74,.78,.8,.82,.84,.86,.88];
-  return {en:`A customer never gave the broker a correct taxpayer ID number. She is due $${nm(P)} of ${kind[0]}. ${ask?"How much must the broker withhold?":"How much does she receive now?"}`,he:`לקוחה לא נתנה לברוקר מספר מזהה נכון למס. מגיעים לה ${nm(P)} דולר ${kind[1]}. ${ask?"כמה הברוקר חייב לעכב?":"כמה היא מקבלת עכשיו?"}`,ok:usd(ok),rank:1,bad:same(ok,M.map(m=>P*m)).map(usd),why:`שלב 1: אין מספר מזהה נכון, אז יש ניכוי גיבוי של 24%. שלב 2: ${nm(P)} × 24% = ${usd(P*0.24)} מעוכבים. ${ask?"":`שלב 3: ${nm(P)} − ${nm(P*0.24)} = ${usd(P*0.76)} היא מקבלת.`}`}}},
- f25regt:{t:"Reg T: כמה מפקידים",f:"Reg T initial margin: purchase × 50%; short sale: 150% requirement, the proceeds count, so the deposit is 50%",x:"$20,000 purchase → $10,000 deposit",g(){const sd=v=>{v=Math.round(v*100);if(!v)return 0;while(v%10===0)v/=10;return String(v).length},same=(ok,a)=>{a=[...new Set(a)].filter(x=>x>0&&Number.isInteger(x)&&Math.abs(x-ok)>.5);const e=a.filter(x=>sd(x)===sd(ok)),u=10**(String(Math.round(ok)).length-sd(ok));for(let k=1;k<40;k++)for(const x of [ok-k*u,ok+k*u])if(x>0&&Math.abs(x-ok)>=ok*.08&&sd(x)===sd(ok)&&!e.includes(x)&&(e.filter(y=>y<ok).length<3&&x<ok||e.filter(y=>y>ok).length<3&&x>ok))e.push(x);return e};
-  const V=Rn([22000,26000,28000,32000,34000,36000,38000,42000,44000,46000,48000]),sh=Math.random()<.3,ok=V*0.5;
-  const M=sh?[.2,.25,.3,.35,.4,.45,.55,.6,.65,.7,.75,1,1.5]:[.2,.25,.3,.35,.4,.45,.55,.6,.65,.7,.75,.8,1.25,1.5];
-  return {en:sh?`A customer sells short $${nm(V)} of stock. Reg T requires 150% and the sale proceeds count. How much must he deposit?`:`A customer buys $${nm(V)} of stock in a margin account. How much must she deposit under Reg T?`,he:sh?`לקוח מוכר בחסר מניות ב-${nm(V)} דולר. Reg T דורש 150%, ותמורת המכירה נספרת. כמה הוא צריך להפקיד?`:`לקוחה קונה מניות ב-${nm(V)} דולר בחשבון מרג'ין. כמה היא צריכה להפקיד לפי Reg T?`,ok:usd(ok),rank:1,bad:same(ok,M.map(m=>V*m)).map(usd),why:sh?`שלב 1: במכירה בחסר Reg T דורש 150%: ${nm(V)} × 150% = ${usd(V*1.5)}. שלב 2: תמורת המכירה (${usd(V)}) כבר בחשבון. שלב 3: ${nm(V*1.5)} − ${nm(V)} = ${usd(ok)} מפקידים, כלומר 50%.`:`שלב 1: לפי Reg T המרג'ין ההתחלתי הוא 50%. שלב 2: ${nm(V)} × 50% = ${usd(ok)}. שלב 3: הברוקר מלווה את השאר, ${usd(V-ok)}.`}}},
- f25sipc:{t:"כמה SIPC מכסה",f:"SIPC per separate capacity: covered = min(securities + min(cash, $250,000), $500,000), when nothing is recovered from customer property",x:"$600,000 securities + $100,000 cash → $500,000",g(){const sd=v=>{v=Math.round(v);if(!v)return 0;while(v%10===0)v/=10;return String(v).length},grid=(ok,a)=>{a=[...new Set(a)].filter(x=>x>0&&x!==ok);const e=a.filter((x,i)=>i===0||x===250000||x===500000||sd(x)===sd(ok));for(const any of [0,1])for(let k=1;k<12;k++)for(const x of [ok-k*50000,ok+k*50000])if(x>0&&(any||sd(x)===sd(ok))&&!e.includes(x)&&(e.filter(y=>y<ok).length<3&&x<ok||e.filter(y=>y>ok).length<3&&x>ok))e.push(x);return e};
-  /* five cases, weighted so that "pick $250,000 or $500,000" scores about chance */
-  const c=Rn(["A","A","A","B","B","B","C","C","D","E","E"]);let S,C;
-  if(c==="A"){do{S=Rn([50000,100000,150000,200000,250000,300000]);C=Rn([50000,100000,150000,200000])}while(S+C>=500000||S+C===250000)}
-  else if(c==="B"){S=Rn([50000,100000,150000,200000]);C=Rn([300000,350000,400000])}
-  else if(c==="C"){do{S=Rn([300000,350000,400000,450000,600000]);C=Rn([100000,150000,200000,300000])}while(S+Math.min(C,250000)<=500000)}
-  else if(c==="D"){S=0;C=Rn([300000,350000,400000,450000])}
-  else{S=Rn([300000,350000,400000,450000]);C=0}
-  const ok=Math.min(S+Math.min(C,250000),500000),T=S+C;
-  const what=C===0?`$${nm(S)} in securities and no cash`:S===0?`$${nm(C)} in cash and no securities`:`$${nm(S)} in securities and $${nm(C)} in cash`;
-  const whatHe=C===0?`${nm(S)} דולר בניירות ערך, בלי מזומן`:S===0?`${nm(C)} דולר במזומן, בלי ניירות ערך`:`${nm(S)} דולר בניירות ערך ו-${nm(C)} דולר במזומן`;
-  return {en:`A customer at a failed SIPC member has one individual account with ${what}. Nothing is recovered from the firm's customer property. How much does SIPC cover?`,he:`ללקוח בברוקר חבר SIPC שקרס יש חשבון אישי אחד עם ${whatHe}. לא נמצא כלום מנכסי הלקוחות של הברוקר. כמה SIPC מכסה?`,ok:usd(ok),rank:1,
-   bad:grid(ok,[T,250000,500000,S+Math.min(C,100000),Math.min(T,250000),750000]).map(usd),
-   why:`שלב 1: מזומן מכוסה עד 250,000: ${usd(Math.min(C,250000))}. שלב 2: ניירות ערך ומזומן יחד: ${nm(S)} + ${nm(Math.min(C,250000))} = ${usd(S+Math.min(C,250000))}. שלב 3: הגבול הכולל 500,000, אז SIPC מכסה ${usd(ok)}.`}}},
- f25fdic:{t:"כמה ה-FDIC מבטח",f:"FDIC: $250,000 per depositor, per insured bank, per ownership category; a joint account counts $250,000 per co-owner",x:"Single $300,000 + half of a $400,000 joint account at one bank → $250,000 + $200,000 = $450,000",g(){const sd=v=>{v=Math.round(v);if(!v)return 0;while(v%10===0)v/=10;return String(v).length},grid=(ok,a)=>{a=[...new Set(a)].filter(x=>x>0&&x!==ok);const e=a.filter((x,i)=>i===0||x===250000||x===500000||sd(x)===sd(ok));for(const any of [0,1])for(let k=1;k<12;k++)for(const x of [ok-k*50000,ok+k*50000])if(x>0&&(any||sd(x)===sd(ok))&&!e.includes(x)&&(e.filter(y=>y<ok).length<3&&x<ok||e.filter(y=>y>ok).length<3&&x>ok))e.push(x);return e};
-  /* six cases, weighted so that "pick $250,000 or $500,000" scores about chance */
-  const c=Rn(["A","A","A","B","B","B","C","C","D","E","F","F"]);let A,J;
-  if(c==="A"){do{A=Rn([100000,150000,200000]);J=Rn([200000,300000,400000])}while(A+J/2===250000)}
-  else if(c==="B"){A=Rn([300000,350000,400000]);J=Rn([100000,200000,300000,400000])}
-  else if(c==="C"){A=Rn([300000,350000,400000]);J=Rn([600000,700000,800000])}
-  else if(c==="D"){A=Rn([300000,350000,400000,450000]);J=0}
-  else if(c==="E"){A=Rn([100000,150000,200000]);J=0}
-  else{A=Rn([100000,150000,200000]);J=Rn([600000,700000,800000])}
-  const half=J/2,ok=Math.min(A,250000)+Math.min(half,250000),T=A+half;
   return {en:J?`At one FDIC-insured bank, Dana has a single account with $${nm(A)} and a joint account with her husband holding $${nm(J)}. Assume equal shares. How much of Dana's money is insured?`:`At one FDIC-insured bank, Dana has a single account with $${nm(A)}. How much is insured?`,he:J?`בבנק אחד שמבוטח ב-FDIC, לדנה יש חשבון אישי עם ${nm(A)} דולר, וחשבון משותף עם בעלה, ובו ${nm(J)} דולר. הנחה: חלקים שווים. כמה מהכסף של דנה מבוטח?`:`בבנק אחד שמבוטח ב-FDIC, לדנה יש חשבון אישי עם ${nm(A)} דולר. כמה מבוטח?`,ok:usd(ok),rank:1,
    bad:grid(ok,[T,A+J,250000,500000,Math.min(A+J,250000),Math.min(A,250000)+Math.min(J,250000),Math.min(A,250000)+half,A+Math.min(half,250000),half,Math.min(A,250000),Math.min(half,250000),750000]).map(usd),
    why:J?`שלב 1: חשבון אישי: עד 250,000, כלומר ${usd(Math.min(A,250000))}. שלב 2: החלק של דנה בחשבון המשותף: ${nm(J)} ÷ 2 = ${usd(half)}, ומבוטח עד 250,000, כלומר ${usd(Math.min(half,250000))}. שלב 3: אלה קטגוריות נפרדות: סך הכל ${usd(ok)}.`:`שלב 1: חשבון אישי מבוטח עד 250,000. שלב 2: לכן מבוטחים ${usd(ok)}.`}}},
+ /* chapter 26 */
+ f26nw:{t:"שווי נקי של משקיע מוכר",f:"Accredited net worth = (assets − primary home) − other debts − any mortgage above the home's value; must EXCEED $1,000,000",x:"$1,600,000 assets incl. $700,000 home, $400,000 mortgage, $100,000 other debt → $800,000",g(){
+  let A,H,M,C,K,ok;do{H=Rn([400000,450000,500000,600000,650000,700000,800000,900000]);A=H+Rn([600000,700000,800000,900000,1000000,1100000,1200000,1300000,1400000])+Rn([0,20000,40000,60000,80000]);C=Rn([20000,30000,40000,50000,60000]);K=Rn([10000,20000,30000,40000,70000]);M=Math.random()<.2?H+Rn([30000,60000,90000,120000]):Rn([100000,150000,200000,250000,300000,350000].filter(x=>x<H));ok=(A-H)-C-K-Math.max(0,M-H)}while(ok<=200000);
+  const pass=ok>1000000,under=M>H,E=Math.max(0,M-H),D=C+K;
+  const bad=[A-H-M-D,A-M-D,A-H,A-D,A-H-C,A-H-K,A-H-M-C,A-H-M-K,A-H-M,A-H+D,A-M,A-H-D,A-H-C-E,A-H-K-E,A-H-M-D-E].filter(x=>x>0&&x!==ok&&![A,H,M,C,K].includes(x));
+  return {en:`A client has total assets of $${nm(A)}, including her home worth $${nm(H)}. The mortgage on the home is $${nm(M)} and was not increased in the last 60 days. She also owes $${nm(C)} on a car loan and $${nm(K)} on credit cards. What is her net worth for the accredited investor test?`,he:`ללקוחה יש נכסים של ${nm(A)} דולר, כולל הבית שלה ששווה ${nm(H)} דולר. המשכנתא על הבית היא ${nm(M)} דולר, והיא לא גדלה ב-60 הימים האחרונים. יש לה גם הלוואת רכב של ${nm(C)} דולר וחוב בכרטיסי אשראי של ${nm(K)} דולר. מה השווי הנקי שלה למבחן משקיע מוכר?`,ok:usd(ok),rank:1,bad:bad.map(usd),why:`שלב 1: מוציאים את הבית: ${nm(A)} − ${nm(H)} = ${nm(A-H)}. שלב 2: ${under?`המשכנתא גבוהה מהבית ב-${nm(E)}, והחלק הזה נחשב חוב. `:"המשכנתא עד שווי הבית לא נחשבת חוב. "}מורידים חובות: ${nm(A-H)} − ${nm(D+E)} = ${nm(ok)}. שלב 3: ${pass?`${nm(ok)} יותר ממיליון, אז היא עוברת את מבחן השווי.`:`${nm(ok)} לא יותר ממיליון, אז היא לא עוברת את מבחן השווי.`}`}}},
+ f26spread:{t:"פער החיתום: מי מקבל כמה",f:"Spread = POP − amount to issuer = manager's fee + underwriting fee + selling concession (exam convention)",x:"POP $20, issuer gets $19: $0.20 + $0.25 + $0.55 = $1.00; a selling group member keeps $0.55",g(){const r=v=>Math.round(v*100)/100,nb=(ok,a)=>[...new Set(a.map(r))].filter(x=>x>0&&x!==ok),bal=(ok,a)=>a.filter(x=>x<ok).length>=3&&a.filter(x=>x>ok).length>=3;
+  let P,m,u,c,S,N,K,mode,ok,bad,tries=0;do{P=Rn([14.5,16,18,19.5,22,24.5,26,28,31.5]);m=Rn([.1,.15,.2]);u=Rn([.2,.25,.3]);c=Rn([.45,.55,.65,.7]);S=r(m+u+c);N=Rn([8000,12000,15000,20000,24000,30000]);K=Rn([3000,4000,6000,9000]);mode=Rn([0,0,1,1,2,2]);
+   if(mode===0){ok=r(N*c);bad=nb(ok,[N*S,N*(u+c),N*u,N*(m+c),N*m,N*(m+u),N*(S+c)/2])}
+   else if(mode===1){ok=r(N*(u+c)+K*u);bad=nb(ok,[N*(u+c),(N+K)*(u+c),N*S+K*u,(N+K)*S,N*(u+c)+K*c,N*c+K*u,(N+K)*u,N*u+K*c,N*(u+c)+K*(m+u)])}
+   else{ok=r(N*r(P-S));bad=nb(ok,[N*P,N*r(P-c),N*r(P-m),N*r(P-u),N*r(P-m-u),N*r(P-S-c),N*r(P-S-m),N*r(P-S-u),N*r(P-2*S),N*r(P-u-c),N*r(P-m-c)])}
+  }while(!bal(ok,bad)&&++tries<40);
+  const deal=`A stock is offered at $${P.toFixed(2)}. The spread${mode<2?` of $${S.toFixed(2)} a share`:""} is split: manager's fee $${m.toFixed(2)}, underwriting fee $${u.toFixed(2)}, selling concession $${c.toFixed(2)}.`,dh=`מניה מוצעת ב-${P.toFixed(2)} דולר. הפער${mode<2?` של ${S.toFixed(2)} דולר למניה`:""} מתחלק כך: דמי ניהול ${m.toFixed(2)}, דמי חיתום ${u.toFixed(2)}, עמלת מכירה ${c.toFixed(2)}.`;
+  if(mode===0)return {en:`${deal} A selling group member sells ${nm(N)} shares. How much does it earn?`,he:`${dh} חבר בקבוצת המכירה מוכר ${nm(N)} מניות. כמה הוא מרוויח?`,ok:usd(ok),rank:1,bad:bad.map(usd),why:`שלב 1: חבר בקבוצת המכירה מקבל רק את עמלת המכירה: ${c.toFixed(2)} למניה. שלב 2: ${nm(N)} × ${c.toFixed(2)} = ${usd(ok)}.`};
+  if(mode===1)return {en:`${deal} A syndicate member that is not the manager sells ${nm(N)} of its shares itself, and a selling group member sells another ${nm(K)} shares from that syndicate member's allotment. How much does the syndicate member earn?`,he:`${dh} חבר בסינדיקט, שאינו החתם המוביל, מוכר בעצמו ${nm(N)} מהמניות שלו, וחבר בקבוצת המכירה מוכר עוד ${nm(K)} מניות מתוך המכסה של החבר בסינדיקט. כמה מרוויח החבר בסינדיקט?`,ok:usd(ok),rank:1,bad:bad.map(usd),why:`שלב 1: על מה שמכר בעצמו הוא מקבל דמי חיתום ועמלת מכירה: ${nm(N)} × ${r(u+c).toFixed(2)} = ${usd(N*(u+c))}. שלב 2: על מה שמכר חבר בקבוצת המכירה, עמלת המכירה הולכת לו, ולחבר בסינדיקט נשארים דמי החיתום: ${nm(K)} × ${u.toFixed(2)} = ${usd(K*u)}. שלב 3: ${usd(N*(u+c))} + ${usd(K*u)} = ${usd(ok)}. דמי הניהול הולכים לחתם המוביל.`};
+  return {en:`${deal} How much does the issuer receive for ${nm(N)} shares?`,he:`${dh} כמה המנפיק מקבל על ${nm(N)} מניות?`,ok:usd(ok),rank:1,bad:bad.map(usd),why:`שלב 1: הפער: ${m.toFixed(2)} + ${u.toFixed(2)} + ${c.toFixed(2)} = ${S.toFixed(2)}. שלב 2: המנפיק מקבל את המחיר לציבור פחות הפער: ${P.toFixed(2)} − ${S.toFixed(2)} = ${r(P-S).toFixed(2)}. שלב 3: ${nm(N)} × ${r(P-S).toFixed(2)} = ${usd(ok)}.`}}},
+ f26mm:{t:"Bid, Ask ופער של עושה שוק",f:"A market sell gets the bid; a market buy pays the ask; spread = ask − bid; buying and selling the same shares earns shares × spread",x:"Bid $10.00, ask $10.05, 1,000 shares: sell → $10,000; buy → $10,050; both → $50",g(){const r=v=>Math.round(v*100)/100;
+  const mode=Rn([0,0,1,1,2,2]),B=Rn([12.43,18.71,24.15,31.67,42.26,57.89]),sp=Rn([.03,.04,.06,.07,.09]),A=r(B+sp),L=r(mode===0?Rn([B-.02,B-.05,B-.08]):mode===1?Rn([A+.02,A+.05,A+.08]):Rn([B-.03,B-.02,B+.01,B+.02,A+.01,A+.02,A+.03])),Lo=r(Math.min(B,L)-Rn([.13,.21,.34,.47])),Hi=r(Math.max(A,L)+Rn([.13,.21,.34,.47])),Q=Rn([300,700,900,1300,1700,2300]);
+  const q=`A market maker quotes ${B.toFixed(2)} bid, ${A.toFixed(2)} ask. The last trade was at ${L.toFixed(2)}; today's low is ${Lo.toFixed(2)} and today's high is ${Hi.toFixed(2)}.`,qh=`עושה שוק מצטט Bid ${B.toFixed(2)}, Ask ${A.toFixed(2)}. העסקה האחרונה הייתה ב-${L.toFixed(2)}; השפל של היום ${Lo.toFixed(2)} והשיא של היום ${Hi.toFixed(2)}.`;
+  const nb=(ok,a)=>[...new Set(a.map(r))].filter(x=>x>0&&x!==ok).map(usd),P=[Q*B,Q*A,Q*L,Q*Lo,Q*Hi,Q*r(B-sp),Q*r(A+sp)];
+  if(mode===0){const ok=r(Q*B);return {en:`${q} A customer sells ${nm(Q)} shares at the market. How much does she receive, before commission?`,he:`${qh} לקוחה מוכרת ${nm(Q)} מניות במחיר השוק. כמה היא מקבלת, לפני עמלה?`,ok:usd(ok),rank:1,must:Math.random()<.5?nb(ok,[Rn([Q*Lo,Q*Hi])]):[],bad:nb(ok,P),why:`שלב 1: מי שמוכר במחיר השוק מקבל את ה-Bid: ${B.toFixed(2)}. העסקה האחרונה, השפל והשיא לא קובעים. שלב 2: ${nm(Q)} × ${B.toFixed(2)} = ${usd(ok)}.`}}
+  if(mode===1){const ok=r(Q*A);return {en:`${q} A customer buys ${nm(Q)} shares at the market. How much does he pay, before commission?`,he:`${qh} לקוח קונה ${nm(Q)} מניות במחיר השוק. כמה הוא משלם, לפני עמלה?`,ok:usd(ok),rank:1,must:Math.random()<.5?nb(ok,[Rn([Q*Lo,Q*Hi])]):[],bad:nb(ok,P),why:`שלב 1: מי שקונה במחיר השוק משלם את ה-Ask: ${A.toFixed(2)}. העסקה האחרונה, השפל והשיא לא קובעים. שלב 2: ${nm(Q)} × ${A.toFixed(2)} = ${usd(ok)}.`}}
+  const ok=r(Q*sp),dL=r(Math.abs(L-B)),dA=r(Math.abs(A-L));return {en:`${q} It buys ${nm(Q)} shares at its bid and sells ${nm(Q)} shares at its ask. Before costs, what does it earn?`,he:`${qh} הוא קונה ${nm(Q)} מניות ב-Bid שלו, ומוכר ${nm(Q)} מניות ב-Ask שלו. לפני עלויות, כמה הוא מרוויח?`,ok:usd(ok),rank:1,must:Math.random()<.5?nb(ok,[Q*Math.min(dL,dA)]):[],bad:nb(ok,[Q*Math.abs(L-B),Q*Math.abs(A-L),Q*(Hi-Lo),Q*(Hi-A),Q*(B-Lo),Q*(Hi-B),Q*(A-Lo),Q*(Hi-L),Q*(L-Lo),Q*r(sp-.01),Q*r(sp-.02),Q*r(sp+.01),Q*r(sp+.02),Q*sp*2,Q*sp/2]),why:`שלב 1: הפער: ${A.toFixed(2)} − ${B.toFixed(2)} = ${sp.toFixed(2)}. העסקה האחרונה, השפל והשיא לא משנים. שלב 2: ${nm(Q)} × ${sp.toFixed(2)} = ${usd(ok)}.`}}},
+ f26net:{t:"קיזוז במסלקה",f:"Net shares = shares bought − shares sold in the same security that day; only the difference moves",x:"Buy 1,000, sell 600 → receive 400",g(){
+  let X,Y,Z,ok,b2,bad;do{X=Rn([600,700,900,1200,1500,1800,2400]);Y=Rn([300,500,800,1100,1300,1700,2100]);Z=Rn([200,400,600,900,1000,1400]);b2=Math.random()<.5;ok=Math.abs(b2?X+Z-Y:X-Y-Z);
+   bad=[...new Set([X+Y+Z,Math.abs(X-Y),Math.abs(X+Y-Z),Math.abs(X-Z),Y+Z,X+Z,X+Y,Math.abs(Y-Z),Math.abs(b2?X-Y-Z:X+Z-Y)])].filter(x=>x>0&&x!==ok&&![X,Y,Z].includes(x))}while(ok<200||X===Y||X===Z||Y===Z||bad.filter(x=>x<ok).length<3||bad.filter(x=>x>ok).length<3);
+  const buy=b2?X+Z>Y:X>Y+Z,B=b2?X+Z:X,S=b2?Y:Y+Z;
+  const t2=b2?`buys ${nm(Z)} more`:`sells ${nm(Z)} more`,t2h=b2?`קונה עוד ${nm(Z)}`:`מוכרת עוד ${nm(Z)}`;
+  return {en:`On one day a member firm buys ${nm(X)} shares of a stock, sells ${nm(Y)} shares of the same stock, and later ${t2}, all cleared through NSCC. With netting, how many shares move to or from the firm?`,he:`ביום אחד חברה קונה ${nm(X)} מניות של מניה, מוכרת ${nm(Y)} מניות של אותה מניה, ואחר כך ${t2h}, והכל נסלק דרך ה-NSCC. עם קיזוז, כמה מניות זזות אל החברה או ממנה?`,ok:nm(ok),rank:1,bad:bad.map(nm),why:`שלב 1: כל הקניות: ${b2?`${nm(X)} + ${nm(Z)} = ${nm(B)}`:nm(B)}. כל המכירות: ${b2?nm(S):`${nm(Y)} + ${nm(Z)} = ${nm(S)}`}. שלב 2: מקזזים: ${nm(B)} − ${nm(S)} = ${buy?nm(ok):"−"+nm(ok)}. ${buy?`החברה מקבלת ${nm(ok)} מניות.`:`החברה מוסרת ${nm(ok)} מניות.`} בלי קיזוז היו זזות ${nm(X+Y+Z)}.`}}},
+ f26settle:{t:"יום הסליקה ב-T+1",f:"Regular way (Rule 15c6-1, since May 28, 2024): settlement = trade date + 1 business day; skip Saturday and Sunday",x:"Trade Monday → settles Tuesday; trade Friday → settles Monday",g(){const D=["Monday","Tuesday","Wednesday","Thursday","Friday"],DH=["שני","שלישי","רביעי","חמישי","שישי"],t=Math.random()*5|0,s=(t+1)%5,others=D.filter((_,i)=>i!==s).sort(()=>Math.random()-.5).slice(0,3);
+  return {en:`A customer buys stock regular way on a ${D[t]}. There are no holidays that week or the next. On what day does the trade settle?`,he:`לקוח קונה מניה בדרך הרגילה ביום ${DH[t]}. אין חגים באותו שבוע ובשבוע שאחריו. באיזה יום העסקה מסתיימת?`,ok:D[s],rank:0,bad:others,why:`שלב 1: מאז 28 במאי 2024 הסליקה היא T+1: יום עסקים אחד אחרי יום העסקה. שלב 2: ${t===4?"אחרי יום שישי באים שבת וראשון, שאינם ימי עסקים. לכן העסקה מסתיימת ביום שני.":`אחרי יום ${DH[t]} בא יום ${DH[s]}, והוא יום עסקים.`}`}}},
  /* chapter 1 */
  cumvote:{t:"הצבעה מצטברת ורגילה",f:"Cumulative: total votes = shares × seats, any split. Statutory: at most (shares) votes per candidate",x:"500 shares × 4 seats = 2,000 votes",g(){const s=Rn([100,200,300,500,1000,2500,10000]),k=Rn([3,4,5,6]),v=Rn([0,1,2]);
   const base=`שלב 1: כל מניה נותנת קול אחד לכל מושב פנוי. שלב 2: ${nm(s)} מניות × ${k} מושבים = ${nm(s*k)} קולות בסך הכל, בשתי השיטות. שלב 3: ההבדל הוא איך מחלקים: `;
