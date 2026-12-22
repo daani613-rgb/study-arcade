@@ -58,3 +58,8 @@
 - New sheet from Perek 7: add one unit to UNITS in data.js, rebuild, and update `total` in index.html (stations + worksheet units + 1).
 - Pictures: drawn chain (chazzan, rosh hakneses, sgan, Kohen Gadol), drawn linen clothes vs his own white robe, Unsplash photo of a Torah reading.
 - Reviewed by a rebbe adversary: Hebrew and key all match. Fixed: why he reads standing (Gemara 69b: the reading was in the Ezras Nashim where sitting is allowed; he stood anyway, for honor), weak check options. The sheet says וְאִם לֹא (standard text: לָאו); kept the sheet.
+
+## Navi Test Prep: Shmuel Beis 8 to 10 (games/navi-sb810.html), built 2026-12-21
+- For the 13-year-old daughter, all in English, from 19 photos of her class notes (perek 8 with meforshim, officers matching, perek 9 with Malbim/Metzudas/Radak, perek 10 with Rashi). Content in /home/claude/navi/content_main.js, built into the yoma6test engine by /home/claude/navi/build.py (outside the repo).
+- 7 stations (one is the officers matching), then a final test of 54: 48 note questions shuffled + 6 from FX (final-only).
+- Reviewed by a Navi-teacher adversary: all answers and names match the notes and pesukim. Not in her notes, flagged "check with your teacher": לא ירבה לו נשים (her test list line is unclear), Rashi on 8:1-2, and her unanswered question "why ben Yehonasan ben Shaul".

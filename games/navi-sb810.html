@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
+button:focus-visible,input:focus-visible,[tabindex="-1"]:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+#app{padding-bottom:24px}.lib-back{position:static!important;display:inline-flex;margin:8px 16px 24px}.opt.ok .l,.opt.no .l{color:var(--ink)}[tabindex="-1"]:focus,[tabindex="-1"]:focus-visible{outline:none!important}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Navi Test Prep: Shmuel Beis 8 to 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Navi test prep, Shmuel Beis 8-10, from her class notes: 7 stations, then a shuffled final test */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||15,14)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+/* ===== Navi test prep: Shmuel Beis 8 to 10 (from her class notes) ===== */
+const TREE=()=>svg("0 0 360 300",DEFS+
+  ["Shaul (שָׁאוּל)","Yehonasan (יְהוֹנָתָן)","Mefiboshes (מְפִיבֹשֶׁת)","Micha (מִיכָא)"].map((n,i)=>BOX(70,10+i*72,220,48,i===2?"#fff4d6":"var(--card)")+T(180,40+i*72,n,{s:16})+(i<3?ARROW(180,60+i*72,180,80+i*72):"")).join(""),
+  "Family tree: Shaul, then his son Yehonasan, then his son Mefiboshes, then his son Micha");
+const MOAV=()=>svg("0 0 360 170",
+  [0,1,2].map(i=>`<rect x="${20+i*112}" y="20" width="100" height="90" rx="12" fill="${i<2?"#f6d5d0":"#d8eadc"}" stroke="${i<2?"#c0392b":"#2e7d4f"}" stroke-width="3"/>`+T(70+i*112,60,"1/3",{s:22})+T(70+i*112,90,i<2?"killed":"servants",{s:14})).join("")+
+  T(180,145,"Moav: 2/3 killed, 1/3 left alive as servants",{s:14})+T(180,165,"who had to pay a yearly tax",{s:14}),
+  "Moav was measured in three lines: two thirds killed, one third left alive as servants who paid a yearly tax");
+
+const TEST=[
+ /* Perek 8 */
+ {n:1,q:"Perek 8 starts with \"וַיְהִי אַחֲרֵי כֵן\". What is the connection, according to the meforshim?",o:["Dovid wants even more peace, so his son will have peace to build the Beis Hamikdash","Dovid wants to show all the nations that he is the strongest king in the world","Dovid needs a lot of gold to build a beautiful new palace for himself","Dovid wants revenge on all the nations that ever fought against Shaul"],a:[0],why:"Dovid couldn't build the Beis Hamikdash. He made even more peace so his son would have peace to build it."},
+ {n:2,q:"According to your notes, what were Dovid's THREE enemies in perek 8?",o:["The Plishtim, Moav, and Tzova (Hadadezer)","The Plishtim, Amon, and Amalek (Agag)","Moav, Edom, and Mitzrayim (Pharaoh)","Amon, Aram, and the Plishtim (Achish)"],a:[0],why:"Your notes: 1) Plishtim 2) Moav 3) Tzova (Hadadezer)."},
+ {n:3,q:"What did Dovid do to Moav?",o:["Made them lie on the ground: 2/3 killed, 1/3 servants","Made them lie on the ground: 1/3 killed, 2/3 servants","Killed all of them, and took over their land","Sent all of them away into exile in Mitzrayim"],a:[0],why:"He made them lie on the ground: 2/3 were killed, 1/3 became servants who paid taxes."},
+ {n:4,q:"Why did Dovid do this unusual thing to Moav?",o:["It was meant to humiliate them","It was a test of his soldiers","It was the custom of every king","It was to count how many there were"],a:[0],why:"It was meant to humiliate them."},
+ {n:5,q:"Why was Dovid so harsh with Moav?",o:["A message to Dovid's enemies: don't mess with Dovid","Moav had once killed Dovid's parents and brothers","He wanted to take over all of Moav's land for Israel","Shaul had commanded him to do it before he died"],a:[0],why:"It's a message to Dovid's enemies: don't mess with Dovid."},
+ {n:6,q:"Why did Dovid kill only 2/3 of Moav?",o:["He needed to; if they had too much, they could come back","He ran out of time before the battle was over","The rest of Moav ran away before he could reach them","Moav paid him a lot of gold to stop the killing"],a:[0],why:"He needed to, because if they had too much (strength), they could come back. And he was being merciful: he could have killed all of them."},
+ {n:7,q:"What happened to the remaining 1/3 of Moav?",o:["They lived, as servants who paid a yearly tax","They were sent away to the desert forever","They joined Dovid's army as soldiers","They were freed and went home in peace"],a:[0],why:"He let them live, but they became servants and had to pay a yearly tax."},
+ {n:8,q:"What did Dovid do with the many horses he took from Hadadezer?",o:["He hamstrung them, so they could only walk slowly","He gave all of them to the Kohanim in the Mishkan","He sold all of them in Mitzrayim for lots of gold","He kept all of them for his own army's cavalry"],a:[0],why:"He hamstrung the horses: a procedure on the horse's leg so it can only walk slowly."},
+ {n:9,q:"What is cavalry?",o:["The soldiers of an army who ride on horseback","The soldiers who shoot arrows from a wall","The servants who take care of the king","The army's supply of food and water"],a:[0],why:"Cavalry: the branch of an army of soldiers who ride on horseback."},
+ {n:10,q:"Why did Dovid hamstring the horses?",o:["A king may not have too many horses: לֹא יַרְבֶּה לּוֹ סוּסִים","A king may not ride a horse, only a mule: לֹא יַרְבֶּה לּוֹ זָהָב","The horses were sick and could not be used in a battle anymore","Hadadezer's horses were trained to attack only Dovid's soldiers"],a:[0],why:"\"לֹא יַרְבֶּה לּוֹ סוּסִים\": a king may not increase horses for himself."},
+ {n:11,q:"Why can't a king have too many horses?",o:["People will end up traveling to Mitzrayim to trade horses","Horses eat too much food and the people will go hungry","The king will become too proud and stop listening to the Navi","Horses make too much noise near the Beis Hamikdash"],a:[0],why:"Because people will end up traveling to Mitzrayim to trade horses."},
+ {n:12,q:"Who came to help Tzova (Hadadezer)?",o:["Aram, and they did not succeed","Moav, and they did not succeed","Amon, and they won the battle","Nobody came to help Hadadezer"],a:[0],why:"Aram came to help Tzova. They did not succeed."},
+ {n:13,q:"What did Dovid do with the golden shields and the copper?",o:["Donated them to the Beis Hamikdash fund","Melted them into a crown for himself","Gave them back to Hadadezer for peace","Split them among all of his soldiers"],a:[0],why:"Dovid donated the golden shields, and the copper too, to the Beis Hamikdash fund."},
+ {n:14,q:"Who heard that Dovid defeated Hadadezer and helped Dovid?",o:["Toi (תֹּעִי), king of Chamas","Chanun (חָנוּן), king of Amon","Achish (אָכִישׁ), king of Gas","Nachash (נָחָשׁ), king of Amon"],a:[0],why:"Toi, king of Chamas, heard that Dovid defeated Hadadezer and helped Dovid."},
+ {n:15,q:"\"לֹא יַרְבֶּה לּוֹ זָהָב\" means a Jewish king",o:["shouldn't have too much gold","shouldn't have too many wives","shouldn't have too many horses","shouldn't wear a gold crown"],a:[0],why:"A Jewish king shouldn't have an excessive amount of gold."},
+ {n:16,q:"Why shouldn't a Jewish king have too much gold?",o:["So he keeps knowing that Hashem is above him","So the people won't be jealous of the king","So thieves won't come to rob the king's palace","So the king will need to work for his money"],a:[0],why:"So they should still keep knowing that Hashem is above them."},
+ {n:17,q:"Who made Dovid successful in everything?",o:["Hashem","Yoav","Toi","His army"],a:[0],why:"Hashem made Dovid successful in everything."},
+ /* Jobs (matching) */
+ {n:18,q:"Who was the general (שַׂר הַצָּבָא), who enforced Dovid's law?",o:["Yoav","Yehoshafat","Seraya","Evyasar"],a:[0],why:"Yoav: שר הצבא, the general."},
+ {n:19,q:"Who was the מַזְכִּיר, the royal reminder and records keeper?",o:["Yehoshafat","Yoav","Benayahu","Achimelech"],a:[0],why:"Yehoshafat: the מזכיר."},
+ {n:20,q:"Who was the כֹּהֵן מְשׁוּחַ מִלְחָמָה, who boosted morale in war?",o:["Tzadok ben Achituv","Achimelech ben Evyasar","Evyasar the Kohen","Seraya the Sofer"],a:[0],why:"Tzadok ben Achituv: the Kohen anointed for war."},
+ {n:21,q:"Who was the סְגַן כֹּהֵן גָּדוֹל, the assistant of the Kohen Gadol?",o:["Achimelech","Tzadok ben Achituv","Evyasar","Yehoshafat"],a:[0],why:"Achimelech: סגן כהן גדול."},
+ {n:22,q:"Who was the כֹּהֵן גָּדוֹל?",o:["Evyasar","Achimelech","Tzadok ben Achituv","Benayahu"],a:[0],why:"Evyasar: Kohen Gadol."},
+ {n:23,q:"Who was the סוֹפֵר, who recorded events?",o:["Seraya","Yehoshafat","Yoav","Achimelech"],a:[0],why:"Seraya: סופר."},
+ {n:24,q:"Who was head of the archers, a huge talmid chacham and a friend of Dovid?",o:["Benayahu ben Yehoyada","Yoav","Seraya","Tzadok ben Achituv"],a:[0],why:"Benayahu ben Yehoyada."},
+ {n:25,q:"Who headed various departments?",o:["Dovid's sons","Yoav's soldiers","The Levi'im","Toi's servants"],a:[0],why:"Bnei Dovid headed various departments."},
+ /* Perek 9 */
+ {n:26,q:"Why did Dovid look for someone left from Shaul's family?",o:["To do chesed with him, for Yehonasan's sake","To make sure no one could claim the throne","To give him a job in Dovid's army","To ask him where Shaul hid his gold"],a:[0],why:"Dovid wanted to do chesed for Shaul's family, for the sake of Yehonasan."},
+ {n:27,q:"Who was Shaul's servant who told Dovid about Mefiboshes?",o:["Tziva","Machir","Micha","Yoav"],a:[0],why:"There was a servant named Tziva."},
+ {n:28,q:"How did Tziva belittle Mefiboshes?",o:["He said he's only crippled, didn't mention he's a tzaddik, and hinted \"Lo Devar\"","He said he's a rasha, didn't mention he's crippled, and hinted he was a spy for Amon","He said he's too young, didn't mention his son Micha, and hinted he was very poor","He said he's sick, didn't mention Yehonasan at all, and hinted he hated King Dovid"],a:[0],why:"1) Says he's only crippled. 2) Neglects to mention Mefiboshes is a tzaddik. 3) Hints \"Lo Devar\": nothing special."},
+ {n:29,q:"What does \"חֶסֶד אֱלֹקִים\" mean?",o:["Metzudas: a tremendous chesed. Radak: a chesed he swore to do","Metzudas: a chesed he swore to do. Radak: a tremendous chesed","Metzudas: a chesed for Hashem. Radak: a chesed for the Kohanim","Metzudas: a small chesed. Radak: a chesed done in secret"],a:[0],why:"Metzudas: a tremendous chesed. Radak: a chesed he swore to do."},
+ {n:30,q:"What did Mefiboshes do when he came to Dovid's palace?",o:["He bowed down to Dovid","He ran away from Dovid","He asked for Shaul's crown","He brought Dovid a gift of gold"],a:[0],why:"Mefiboshes came to the palace and bowed to Dovid."},
+ {n:31,q:"Why was Mefiboshes bowing so much?",o:["He was humbling himself, especially because Shaul chased Dovid","His feet were hurt, so he could not stand up straight for long","It was the custom for every prince to bow down this way to a king","He wanted Dovid to give him an important job in the palace"],a:[0],why:"Mefiboshes was humbling himself before Dovid, especially because Shaul had chased Dovid."},
+ {n:32,q:"What did Dovid promise Mefiboshes?",o:["To return Shaul's field, and he'll eat at Dovid's table","To make him a general, and he'll live in Chevron forever","To give him gold, and he'll go back home to Lo Devar","To find him a wife, and he'll work in Tziva's fields"],a:[0],why:"1) I will return to you the field of Shaul. 2) You will eat food at my table."},
+ {n:33,q:"Mefiboshes said: \"How could you turn to ___ like me?\"",o:["a dead dog","a lost sheep","a poor servant","a broken stick"],a:[0],why:"\"How could you turn to a dead dog like me?\""},
+ {n:34,q:"According to the Malbim, what did Mefiboshes mean by \"הִנֵּה עַבְדֶּךָ\"?",o:["I am ready to accept any punishment you decree","I am ready to fight in any battle you send me","I am ready to be the king after you","I am ready to go back to my home now"],a:[0],why:"Malbim: I am ready to accept any punishment that you decree."},
+ {n:35,q:"What did Dovid tell Tziva?",o:["All of Shaul's belongs to Mefiboshes; Tziva and his family work the field","All of Shaul's belongs to Tziva now; Mefiboshes must work in the field","All of Shaul's belongs to Dovid; Tziva brings the produce to the palace","All of Shaul's belongs to Machir; Mefiboshes stays in Lo Devar"],a:[0],why:"All that belongs to Shaul is Mefiboshes's. Tziva, his children and servants must work the field and bring him food."},
+ {n:36,q:"What did Tziva answer?",o:["\"Whatever the king says\"","\"Only if I get half of it\"","\"I need to ask Mefiboshes first\"","\"The field belongs to me\""],a:[0],why:"\"Whatever the king says,\" Tziva said."},
+ {n:37,q:"Who was Mefiboshes's son?",o:["Micha","Machir","Yehonasan","Tziva"],a:[0],why:"Family tree: Shaul, Yehonasan, Mefiboshes, Micha."},
+ {n:38,q:"Where did Mefiboshes move to?",o:["Yerushalayim","Chevron","Lo Devar","Yericho"],a:[0],why:"Mefiboshes relocated to Yerushalayim."},
+ /* Perek 10 */
+ {n:39,q:"Who became king of Amon when his father died?",o:["Chanun","Nachash","Hadadezer","Toi"],a:[0],why:"Nachash died, and the kingdom passed down to Chanun."},
+ {n:40,q:"Why did Dovid send servants to Chanun?",o:["To express condolences, to do chesed","To spy on the land of Amon","To demand a yearly tax from Amon","To ask for help against Aram"],a:[0],why:"Dovid wanted to do chesed, so he sent servants to express condolences."},
+ {n:41,q:"What chesed had Nachash done for Dovid?",o:["He hid Dovid's brothers","He gave Dovid horses for war","He saved Dovid from Shaul's army","He sent gold for the Beis Hamikdash"],a:[0],why:"They hid Dovid's brothers."},
+ {n:42,q:"What did Chanun's advisors say about Dovid's servants?",o:["They asked if they were spies, or really doing chesed","They said Dovid's servants should get great honor","They said Dovid's servants came to make a peace treaty","They said Dovid's servants brought gifts of gold"],a:[0],why:"Chanun's advisors asked if they were spies, or making chesed in your eyes."},
+ {n:43,q:"What did Chanun do to Dovid's servants?",o:["Shaved half their beards, cut their shirts in half, sent them back","Put them all in prison, and sent an angry letter back to Dovid","Gave them lots of gifts and sent them back home to Dovid","Killed half of them, and sent the other half back to Dovid"],a:[0],why:"He had them shave half of their beards, cut their shirts in half, and sent them back to Dovid."},
+ {n:44,q:"Why did they cut the shirts in half?",o:["To embarrass them, and: we respect only half of your ancestry","To make them run faster on the long way home to Yerushalayim","To check carefully if they were hiding swords or weapons","Because it was Amon's custom to wear only half a shirt"],a:[0],why:"1) To embarrass them. 2) \"We respect only half of your ancestry.\""},
+ {n:45,q:"Rashi: \"לֹא תִדְרֹשׁ שְׁלֹמָם\" means",o:["Do not seek their peace","Do not go to war with them","Do not take their gold","Do not marry their daughters"],a:[0],why:"\"Do not seek their peace.\""},
+ {n:46,q:"So how could Dovid send servants to Amon?",o:["He felt it was an exception: an obligation of hakaras hatov","He forgot about that pasuk at the time he sent them","The pasuk is only about Moav, and not about Amon at all","Gad HaNavi told him that the pasuk didn't apply here"],a:[0],why:"Dovid felt it was an exception: he had an obligation to express hakaras hatov."},
+ {n:47,q:"What did Dovid tell his embarrassed servants?",o:["Stay in Yericho (lay low there)","Come straight back to Yerushalayim","Go to war against Amon right away","Go and hide in the desert"],a:[0],why:"Dovid sent messengers to greet them and told them to lay low in Yericho."},
+ {n:48,q:"What did Amon do next?",o:["Got ready for battle, with help from other nations","Sent gifts to Dovid to say they were very sorry","Ran away from their land into the desert","Made a peace treaty with Dovid right away"],a:[0],why:"Amon got ready for battle, with the help of other nations."}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+
+const LEVELS=[
+ {id:"p8a",name:"Perek 8: Plishtim and Moav",ico:"⚔️",sub:"8:1 to 2, with the meforshim",
+  intro:"Dovid is king, and he starts winning battle after battle. (Your test includes Rashi on 8:1 to 2: review it from class too.)",
+  cards:[
+   {w:"\"After this\"",pic:()=>emo("👑🕍"),say:"Dovid couldn't build the Beis Hamikdash (his son will). The perek starts \"וַיְהִי אַחֲרֵי כֵן\": after this...",ex:"The meforshim connect it: Dovid wants to make even MORE peace, so his son will have peace to build the Beis Hamikdash.",he:"וַיְהִי אַחֲרֵי כֵן"},
+   {w:"Dovid's enemies",pic:()=>emo("⚔️ ⚔️ ⚔️"),say:"Three enemies in perek 8: 1) the Plishtim, 2) Moav, 3) Tzova (King Hadadezer).",ex:"First Dovid defeats the Plishtim.",he:""},
+   {w:"Moav",pic:MOAV,say:"Dovid makes Moav lie on the ground. 2/3 are killed, 1/3 become servants who pay taxes.",ex:"Why so unusual? It was meant to HUMILIATE them.",he:""},
+   {w:"Why so harsh?",pic:()=>emo("📢"),say:"It's a message to all of Dovid's enemies: \"Don't mess with Dovid!\"",ex:"Why kill 2/3? He needed to: if they had too much, they could come back. And he was being merciful: he could have killed all of them.",he:""},
+   {w:"The last 1/3",pic:()=>emo("💰"),say:"He lets them live, but they will be servants and pay a yearly tax.",ex:"",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What's the connection of \"אַחֲרֵי כֵן\"? Why was Dovid harsh with Moav, and why only 2/3?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(1),TQ(2),TQ(3),TQ(4),TQ(5),TQ(6),TQ(7)]}]},
+
+ {id:"p8b",name:"Perek 8: Hadadezer's horses",ico:"🐎",sub:"8:3 to 8, with the meforshim",
+  intro:"Dovid beats Hadadezer, king of Tzova, and wins lots of horses. What does he do with them?",
+  cards:[
+   {w:"Hadadezer",pic:()=>emo("🗺️"),say:"Hadadezer, king of Tzova, goes to extend his territory.",ex:"Dovid fights him and wins.",he:"הֲדַדְעֶזֶר"},
+   {w:"Cavalry and horses",pic:()=>emo("🏇"),say:"In the battle Dovid acquires many cavalry and horses.",ex:"CAVALRY: the branch of an army of soldiers who ride on horseback.",he:""},
+   {w:"Hamstring",pic:()=>emo("🐎🐢"),say:"Dovid HAMSTRINGS the horses.",ex:"HAMSTRING: a procedure to the horse's leg so it can only walk slowly.",he:""},
+   {w:"Why?",pic:()=>emo("📜"),say:"A king cannot have too many horses: \"לֹא יַרְבֶּה לּוֹ סוּסִים\", do not increase horses for himself.",ex:"Why not? Because people will end up traveling to Mitzrayim to trade horses.",he:"לֹא יַרְבֶּה לּוֹ סוּסִים"},
+   {w:"Aram",pic:()=>emo("🛡️"),say:"Aram comes to help Tzova. They do not succeed.",ex:"",he:""},
+   {w:"Gold and copper",pic:()=>emo("🛡️✨ 🥉"),say:"Dovid donates the golden shields to the Beis Hamikdash fund. He donates the copper too.",ex:"",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What is cavalry? What does hamstring mean? Why did Dovid do it, and why can't a king have too many horses?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(8),TQ(9),TQ(10),TQ(11),TQ(12),TQ(13)]}]},
+
+ {id:"p8c",name:"Perek 8: Toi and the gold",ico:"🪙",sub:"8:9 to 14",
+  intro:"Even a far-away king comes to help Dovid.",
+  cards:[
+   {w:"Toi, king of Chamas",pic:()=>emo("🤝"),say:"Toi (תֹּעִי), king of Chamas, hears that Dovid defeated Hadadezer, and helps Dovid.",ex:"Dovid donates the spoils to the Beis Hamikdash.",he:"תֹּעִי מֶלֶךְ חֲמָת"},
+   {w:"Not too much gold",pic:()=>emo("🚫🪙"),say:"\"לֹא יַרְבֶּה לּוֹ זָהָב\": a Jewish king shouldn't have an excessive amount of gold.",ex:"Why? So they should still keep knowing that Hashem is above them.",he:"לֹא יַרְבֶּה לּוֹ זָהָב"},
+   {w:"One more: wives",pic:()=>emo("📜"),say:"Your test list may also have \"לֹא יַרְבֶּה לּוֹ נָשִׁים\": a Jewish king shouldn't have too many wives.",ex:"The Torah (Devarim 17:17) gives the reason: so his heart won't turn away. This isn't in your notes, so check with your teacher.",he:"לֹא יַרְבֶּה לּוֹ נָשִׁים"},
+   {w:"The secret of success",pic:()=>emo("⭐"),say:"Hashem made Dovid successful in everything.",ex:"",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"Who was Toi? Why can't a king have too much gold? Who made Dovid successful?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(14),TQ(15),TQ(16),TQ(17),
+    TH("Which TWO \"לֹא יַרְבֶּה לּוֹ\" laws explain what Dovid did with the spoils in perek 8?",["Horses and gold","Horses and wives","Gold and land"],0,"לֹא יַרְבֶּה לּוֹ סוּסִים and לֹא יַרְבֶּה לּוֹ זָהָב.")]}]},
+
+ {id:"jobs",name:"Dovid's officers (matching)",ico:"🧑‍⚖️",sub:"8:16 to 18",
+  intro:"Your test has a MATCHING section on the jobs. Learn who did what.",
+  cards:[
+   {w:"Yoav",pic:()=>emo("🗡️"),say:"YOAV: שַׂר הַצָּבָא, the general. He enforced Dovid's law.",ex:"",he:"יוֹאָב"},
+   {w:"Yehoshafat",pic:()=>emo("📒"),say:"YEHOSHAFAT: מַזְכִּיר, the royal reminder and records keeper.",ex:"",he:"יְהוֹשָׁפָט"},
+   {w:"Tzadok ben Achituv",pic:()=>emo("📯"),say:"TZADOK BEN ACHITUV: כֹּהֵן מְשׁוּחַ מִלְחָמָה, the Kohen anointed for war. He boosted morale in war.",ex:"",he:"צָדוֹק בֶּן אֲחִיטוּב"},
+   {w:"Achimelech",pic:()=>emo("🤲"),say:"ACHIMELECH: סְגַן כֹּהֵן גָּדוֹל, the assistant of the Kohen Gadol.",ex:"",he:"אֲחִימֶלֶךְ"},
+   {w:"Evyasar",pic:()=>emo("👑"),say:"EVYASAR: כֹּהֵן גָּדוֹל.",ex:"Trick to remember: Achimelech is the assistant, Evyasar is the Kohen Gadol himself.",he:"אֶבְיָתָר"},
+   {w:"Seraya",pic:()=>emo("✍️"),say:"SERAYA: סוֹפֵר, recorded events.",ex:"Don't mix up: the MAZKIR (Yehoshafat) keeps records and reminders; the SOFER (Seraya) writes down events.",he:"שְׂרָיָה"},
+   {w:"Benayahu ben Yehoyada",pic:()=>emo("🏹"),say:"BENAYAHU BEN YEHOYADA: head of the archers, a huge talmid chacham, and a friend of Dovid.",ex:"",he:"בְּנָיָהוּ בֶּן יְהוֹיָדָע"},
+   {w:"Bnei Dovid",pic:()=>emo("👥"),say:"BNEI DOVID (Dovid's sons): headed various departments.",ex:"",he:"בְּנֵי דָוִד"}],
+  acts:[
+   {type:"sort",q:"Match the job: military or records?",bins:[{id:"w",t:"Army",e:"⚔️"},{id:"r",t:"Records",e:"📜"}],
+    items:[{e:"👤",t:"Yoav",b:"w",why:"Yoav: שר הצבא, the general."},{e:"👤",t:"Yehoshafat",b:"r",why:"Yehoshafat: מזכיר, records keeper."},{e:"👤",t:"Seraya",b:"r",why:"Seraya: סופר, recorded events."},{e:"👤",t:"Benayahu ben Yehoyada",b:"w",why:"Benayahu: head of the archers."}]},
+   {type:"sort",q:"Match the Kohen to his job",bins:[{id:"g",t:"Kohen Gadol",e:"👑"},{id:"s",t:"Segan",e:"🤲"},{id:"m",t:"Mashuach Milchamah",e:"📯"}],
+    items:[{e:"👤",t:"Evyasar",b:"g",why:"Evyasar: Kohen Gadol."},{e:"👤",t:"Achimelech",b:"s",why:"Achimelech: Segan Kohen Gadol."},{e:"👤",t:"Tzadok ben Achituv",b:"m",why:"Tzadok: Kohen Mashuach Milchamah."}]},
+   {type:"mcq",qs:[TQ(18),TQ(19),TQ(20),TQ(21),TQ(22),TQ(23),TQ(24),TQ(25)]}]},
+
+ {id:"p9a",name:"Perek 9: Finding Mefiboshes",ico:"🔎",sub:"9:1 to 8, with Malbim and meforshim",
+  intro:"Dovid remembers his best friend Yehonasan, and looks for his family.",
+  cards:[
+   {w:"Chesed for Yehonasan",pic:()=>emo("💛"),say:"Dovid asks: is anyone left of Shaul's family? He wants to do chesed, for the sake of Yehonasan.",ex:"What is \"חֶסֶד אֱלֹקִים\"? Metzudas: a TREMENDOUS chesed. Radak: a chesed he SWORE to do.",he:"חֶסֶד אֱלֹקִים"},
+   {w:"Tziva",pic:()=>emo("🧔"),say:"There was a servant named TZIVA. He tells Dovid about Mefiboshes, Yehonasan's son.",ex:"",he:"צִיבָא"},
+   {w:"Tziva belittles Mefiboshes",pic:()=>emo("👎"),say:"1) He says Mefiboshes is only crippled. 2) He doesn't mention Mefiboshes is a tzaddik. 3) He hints \"לֹא דְבָר\" (Lo Devar, where Mefiboshes lived): \"nothing special\".",ex:"",he:"לֹא דְבָר"},
+   {w:"At the palace",pic:()=>emo("🙇"),say:"Mefiboshes comes to the palace and bows to Dovid.",ex:"Why bow so much? He is humbling himself before Dovid, especially because Shaul had chased Dovid.",he:""},
+   {w:"\"Here is your servant\"",pic:()=>emo("🙏"),say:"Mefiboshes says \"הִנֵּה עַבְדֶּךָ\".",ex:"Malbim: \"I am ready to accept any punishment that you decree.\"",he:"הִנֵּה עַבְדֶּךָ"},
+   {w:"Dovid's chesed",pic:()=>emo("🌾🍽️"),say:"Dovid says: don't be afraid, I want to do chesed. 1) I will return to you the field of Shaul. 2) You will eat food on my table.",ex:"Mefiboshes: \"How could you turn to a dead dog like me?\"",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"3 ways Tziva belittled Mefiboshes. 2 meanings of חסד אלקים. What did Mefiboshes mean by הנה עבדך?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(26),TQ(27),TQ(28),TQ(29),TQ(30),TQ(31),TQ(32),TQ(33),TQ(34)]}]},
+
+ {id:"p9b",name:"Perek 9: At the king's table",ico:"🌳",sub:"9:9 to 13",
+  intro:"Dovid makes sure Mefiboshes is taken care of.",
+  cards:[
+   {w:"Dovid's order",pic:()=>emo("📜"),say:"Dovid tells Tziva: all that belongs to Shaul is Mefiboshes's.",ex:"You, your children and servants must all work Mefiboshes's field and bring him food.",he:""},
+   {w:"Tziva's answer",pic:()=>emo("🫡"),say:"\"Whatever the king says,\" Tziva said.",ex:"",he:""},
+   {w:"Family tree",pic:TREE,say:"Shaul, then Yehonasan, then Mefiboshes, then Micha.",ex:"Tziva and his servants bring produce to Micha.",he:""},
+   {w:"A question to ask",pic:()=>emo("❓"),say:"Your notes ask: why does the pasuk say \"ben Yehonasan ben Shaul\"?",ex:"There is no answer written in your notes. Ask your teacher.",he:"בֶּן יְהוֹנָתָן בֶּן שָׁאוּל"},
+   {w:"Moving",pic:()=>emo("🏙️"),say:"Mefiboshes relocates to Yerushalayim.",ex:"",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What did Dovid order Tziva? Say the family tree from Shaul down.",he:""}],
+  acts:[{type:"mcq",qs:[TQ(35),TQ(36),TQ(37),TQ(38)]}]},
+
+ {id:"p10",name:"Perek 10: Chanun and Amon",ico:"✂️",sub:"10:1 to 6, with Rashi",
+  intro:"Dovid tries to do chesed for a king. It goes very wrong.",
+  cards:[
+   {w:"A new king in Amon",pic:()=>emo("👑"),say:"Nachash, king of Amon, died. The kingdom passed down to his son CHANUN.",ex:"",he:"חָנוּן"},
+   {w:"Condolences",pic:()=>emo("💐"),say:"Dovid wants to do chesed, so he sends servants to express condolences.",ex:"What chesed did Nachash do? They hid Dovid's brothers.",he:""},
+   {w:"Rashi: the advisors",pic:()=>emo("🕵️"),say:"Chanun's advisors ask: \"Is Dovid honoring your father? They are spies!\"",ex:"Rashi: \"לֹא תִדְרֹשׁ שְׁלֹמָם\", do not seek their peace, and you think he is seeking YOUR peace?",he:"לֹא תִדְרֹשׁ שְׁלֹמָם"},
+   {w:"So how could Dovid?",pic:()=>emo("🙏"),say:"If the Torah says not to seek their peace, how could Dovid send them?",ex:"Dovid felt it was an exception: he had an obligation to express HAKARAS HATOV.",he:"הַכָּרַת הַטּוֹב"},
+   {w:"The insult",pic:()=>emo("✂️🧔"),say:"Chanun has Dovid's servants' beards shaved in half and their shirts cut in half, and sends them back.",ex:"Why the shirts? 1) To embarrass them. 2) \"We respect only half of your ancestry.\"",he:""},
+   {w:"What next",pic:()=>emo("🏕️"),say:"Dovid sends messengers to greet them and tells them to lay low in Yericho.",ex:"Amon gets ready for battle, with the help of other nations.",he:""},
+   {w:"Explain it in your own words",pic:()=>emo("🗣️"),say:"Say it out loud:",ex:"What chesed had Nachash done? Why the half shirts? How could Dovid send them if \"לא תדרש שלמם\"?",he:""}],
+  acts:[{type:"mcq",qs:[TQ(39),TQ(40),TQ(41),TQ(42),TQ(43),TQ(44),TQ(45),TQ(46),TQ(47),TQ(48)]}]}
+];
+
+/* Final-only questions: the same notes asked a different way, so she can't just remember the station answers */
+const FX=[
+ TH("Put Dovid's enemies from perek 8 in your notes' order",["Plishtim, Moav, Tzova","Moav, Plishtim, Tzova","Tzova, Moav, Plishtim"],0,"1) Plishtim 2) Moav 3) Tzova (Hadadezer)."),
+ TH("Which pasuk explains why Dovid hamstrung the horses?",["לֹא יַרְבֶּה לּוֹ סוּסִים","לֹא יַרְבֶּה לּוֹ זָהָב","לֹא תִדְרֹשׁ שְׁלֹמָם"],0,"Horses: לֹא יַרְבֶּה לּוֹ סוּסִים."),
+ TH("Which pasuk was Rashi talking about in perek 10?",["לֹא תִדְרֹשׁ שְׁלֹמָם","לֹא יַרְבֶּה לּוֹ סוּסִים","לֹא יַרְבֶּה לּוֹ זָהָב"],0,"About Amon: לֹא תִדְרֹשׁ שְׁלֹמָם."),
+ TH("Mazkir or Sofer: who wrote down EVENTS?",["Seraya, the Sofer","Yehoshafat, the Mazkir","Yoav, the general"],0,"Seraya the Sofer recorded events; Yehoshafat the Mazkir kept reminders and records."),
+ TH("Which commentary said \"a chesed he SWORE to do\"?",["Radak","Metzudas","Malbim"],0,"Radak. Metzudas: a tremendous chesed."),
+ TH("\"לֹא יַרְבֶּה לּוֹ נָשִׁים\" means a Jewish king shouldn't have too many",["Wives","Horses","Soldiers"],0,"Too many wives, so his heart won't turn away (Devarim 17:17). Check with your teacher."),
+ TH("Dovid was merciful to Moav because",["He could have killed all of them","He let all of Moav go free","He gave all of them gold"],0,"He could have killed all of them, but left 1/3 alive."),
+ TH("Mefiboshes is Shaul's",["Grandson","Son","Great-grandson"],0,"Shaul, Yehonasan, Mefiboshes: Mefiboshes is Shaul's grandson."),
+ TH("\"We respect only half of your ancestry\" explains",["Why they cut the shirts in half","Why Dovid sent condolences","Why the servants stayed in Yericho"],0,"The half shirts: an insult to half of Dovid's ancestry.")
+];
+const MC=(q,right,wrongs,why)=>{const o=shuffle([right,...wrongs]);return {q,o,a:[o.indexOf(right)],why}};
+function buildFinal(){
+  const thinks=shuffle(FX).slice(0,6).map(q=>({...MC(q.q,q.o[q.a[0]],q.o.filter((x,i)=>i!==q.a[0]),q.why),think:true}));
+  return shuffle([...TEST,...thinks]);
+}
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("navi-sb810-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("navi-sb810-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">👑</div><div class="bubble">Hi! Let's get you ready for your Navi test: Shmuel Beis perakim 8, 9 and 10. Start with station 1. Finish each station to win stars, then take the real test!</div></div>
+  <div class="row"><h1>Navi Test Prep</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Real Test</h3><small>All your notes, in a new order every time. Aim for 90%!</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">👑</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Real Test 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];const FQ=buildFinal();window.FQ=FQ;
+  function ask(){const q=FQ[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Question ${i+1} / ${FQ.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/FQ.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===FQ.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<FQ.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/FQ.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / ${FQ.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You're ready for the test!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.q}</b> ${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the test again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>
