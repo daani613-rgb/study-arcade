@@ -48,6 +48,7 @@
 - New sheet from Perek 12: add one unit to UNITS in data.js (same shape as "12-5"), add its pictures to img.js, rebuild, and update `total` in index.html (stations + worksheet units + 1 for Whole Perek).
 - IMG values can be a data URL or {src, credit}; imgTag shows the credit and hides a picture that fails to load. Pictures: the sheet's two drawings (cropped), a drawn doorway with doorposts and lintel labeled, a drawn matzah and maror, Unsplash lamb and romaine photos.
 - Reviewed by a Chumash rebbe adversary (Hebrew and key all match; fixed alts that fit, e.g. "perfect" as a verb; added Rashi: checked for a mum four days; mezuzah means doorpost) and a rule-breaker/design adversary (fixed silly or echoing check options, caption crops, small SVG text, maror drawing, bottom padding). Not changed: typed practice does not accept "14th" for "fourteenth"; the blood is drawn outside, as on the sheet (Rashi 12:13 says inside).
+- 2026-12-27: added sheet 12:1-4 with Rashi (4 stations, 19 blanks, all match the key); it comes before 12:5-8. Total 23.
 
 ## Basar B'Chalav Quest (games/basar.html), built 2026-12-20
 - For a 14-year-old, all in English, from her handwritten notes pages 9 to 12 (hot knife and 60×, sharp foods, Chazal's fences, waiting). Content in /home/claude/basar/content_main.js, built into the yoma6test engine by /home/claude/basar/build.py (outside the repo).
@@ -64,3 +65,11 @@
 - For the 13-year-old daughter, all in English, from 19 photos of her class notes (perek 8 with meforshim, officers matching, perek 9 with Malbim/Metzudas/Radak, perek 10 with Rashi). Content in /home/claude/navi/content_main.js, built into the yoma6test engine by /home/claude/navi/build.py (outside the repo).
 - 7 stations (one is the officers matching), then a final test of 54: 48 note questions shuffled + 6 from FX (final-only).
 - Reviewed by a Navi-teacher adversary: all answers and names match the notes and pesukim. Not in her notes, flagged "check with your teacher": לא ירבה לו נשים (her test list line is unclear), Rashi on 8:1-2, and her unanswered question "why ben Yehonasan ben Shaul".
+
+## Bo Test Quest (games/botest.html), built 2026-12-27
+- For a 9-year-old from zero, for Rabbi Morris's test on Shemos 11 to 12:28. Source in the repo: `botest-src/` (content.js = cards and stations, test.js = the test, engine.js, dia.js = drawings, style.css). Rebuild: `python3 botest-src/build.py`. Checks: `node check.js` (taught before asked, why_not, key, answer lengths), `python3 words.py` (every uncommon word is on an earlier card; needs `pip install wordfreq`), `python3 playtest.py <html> <out folder>` (full play, 3 sizes, light and dark, wrong and random answers, reload, double taps, review days).
+- 9 stations (Start here + 8 notches), then the test in 6 parts of up to 10: 24 questions, 29 bonuses and up to 7 of 10 new cases. Engine: one try, an explanation for each wrong answer, misses come back, stars on first tries only, review after 1, 3 and 7 days, saved place. New stations: keep card main text to 30 words.
+- Q17 (where was the blood) is NOT asked: the key says lintel and doorposts, but Rashi 12:13 says inside, so "on the inside" is also true (owner approved 2026-12-27). A card teaches both and says to ask the teacher. Q17's bonus is asked.
+- Q5(d) is wrong by the key, but Rashi 12:29 gives that reason too: the feedback says so. Q20: burned, and Rashi says not on Yom Tov but the next day. Q13's bonus has no answer in the key; the answer is from the 12:3 sheet.
+- Chanan is an invented boy; his cards are labelled "Our story".
+- Not verified with the learner yet.

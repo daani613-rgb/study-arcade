@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bo Test Quest</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#f4ead6;--card:#fffaf0;--ink:#26304a;--muted:#5f5a6e;--line:#dfcba4;--accent:#1f5fae;--accent-soft:#dbe8f8;--good:#17784a;--good-soft:#d6f1e2;--bad:#b83227;--bad-soft:#fadfdb;--sun:#f0a92b;--on:#fff;
+--display:"Baloo 2","Trebuchet MS",system-ui,sans-serif;--body:"Nunito","Segoe UI",system-ui,sans-serif;--heb:"Frank Ruhl Libre","Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#151a26;--card:#212a3b;--ink:#f3eedf;--muted:#bdb8c6;--line:#43506a;--accent:#8dbcf5;--accent-soft:#263c5c;--good:#5fd69a;--good-soft:#1b4231;--bad:#ff8f84;--bad-soft:#55262a;--sun:#f5be55;--on:#10203a}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:600 18px/1.45 var(--body);padding:calc(16px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) calc(28px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));overflow-wrap:anywhere}
+.wrap{width:100%;max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+h1,h2,p{margin:0}h1,h2{font-family:var(--display);line-height:1.12;text-wrap:balance}h1{font-size:2.1rem}h2{font-size:1.55rem}.hero p{color:var(--muted)}
+button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}[tabindex="-1"]:focus{outline:none}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.18em;line-height:1.3}.hbig{font-family:var(--heb);font-weight:700;font-size:1.9rem;line-height:1.35;text-align:center;color:var(--accent)}
+.blank{display:inline-block;width:3.2em;border-bottom:3px solid var(--accent);margin:0 .2em;vertical-align:baseline}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:13px}.mid{align-items:stretch;text-align:center}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:2px solid transparent;border-radius:16px;padding:11px 18px;min-height:50px;cursor:pointer;background:var(--accent);color:var(--on)}
+.btn.soft{background:var(--card);color:var(--ink);border-color:var(--line)}.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:4px 13px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:11px}
+.station{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:11px 13px;cursor:pointer;text-align:left;width:100%;min-height:76px}
+.station.now{border-color:var(--accent);border-width:3px}.station h2{font-size:1.2rem}.station small{display:block;color:var(--muted);font-weight:700;font-size:.92rem;line-height:1.3}
+.station .ico{font-size:1.9rem;width:52px;height:52px;display:grid;place-items:center;background:var(--bg);border-radius:14px;flex:none}.station .txt{flex:1;min-width:0}
+.station .stars{white-space:nowrap;font-size:.95rem}.station.final,.station.due{background:var(--accent-soft);border-color:var(--accent)}.station.final small,.station.due small{color:var(--ink)}
+.picbox{background:var(--bg);border-radius:18px;padding:10px;display:grid;place-items:center;min-height:104px;text-align:center}.picbox:has(.dia){display:block}
+.dia{margin:0;width:100%}.dia svg{width:100%;height:auto;display:block;max-height:330px}.dia text{font-family:var(--body)}.dia text[direction="rtl"]{font-family:var(--heb)}
+.emo{font-size:3.1rem;line-height:1.2;letter-spacing:4px;text-align:center}
+.wr{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.wr>:first-child{flex:1;min-width:0}
+.saybtn{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--line);background:var(--bg);font-size:1.25rem;cursor:pointer}
+.say{font-size:1.17rem;font-weight:700}.ex{background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}.src{color:var(--muted);font-weight:700;font-size:.92rem}
+.hook{font-family:var(--display);font-weight:700;font-size:1.3rem;color:var(--accent);line-height:1.25}
+.q{font-size:1.28rem;font-weight:800;line-height:1.35}.tags{display:flex;gap:8px;flex-wrap:wrap}.tag{font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px}.tag.m{background:var(--accent);color:var(--on)}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:10px 13px;min-height:52px;text-align:left;font-weight:800;cursor:pointer;display:flex;gap:10px;align-items:center}.opt .l{font-family:var(--display);color:var(--accent);flex:none;min-width:1.2em;text-align:center}
+.opt:disabled,.bin:disabled{cursor:default}.opt.pick{border-color:var(--sun)}.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.bin{position:relative}.bin.ok::after,.bin.no::after{position:absolute;top:2px;right:9px;font-size:1.3rem}.bin.ok::after{content:"✓"}.bin.no::after{content:"✗"}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:12px;text-align:center;font-size:1.15rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:10px 8px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-weight:800;font-size:1rem;line-height:1.2}.bin span{font-size:1.9rem}.bin .hb{font-size:1.1em}
+.tray{display:flex;flex-direction:column;gap:7px;background:var(--bg);border-radius:16px;padding:9px}.boxes{display:flex;flex-direction:column;gap:9px}.box{border:3px dashed var(--line);border-radius:18px;padding:7px;display:flex;flex-direction:column;gap:7px}.boxh{font-family:var(--display);font-weight:700;font-size:1.1rem;border:0;border-radius:12px;background:var(--accent-soft);min-height:50px;padding:8px 12px;text-align:left;cursor:pointer}.boxh:disabled{cursor:default}
+.chip{display:flex;gap:9px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:13px;padding:7px 11px;min-height:48px;font-weight:800;font-size:1rem;cursor:pointer}.chip.pick{border:3px solid var(--accent)}.chip.ok{border-color:var(--good);background:var(--good-soft)}.chip.no{border-color:var(--bad);background:var(--bad-soft)}.cw{font-size:.95rem;font-weight:700;padding:0 8px}
+.seq{margin:0;padding:10px 12px 10px 40px;background:var(--bg);border-radius:16px;min-height:52px}.seq li{font-weight:800}
+.fb{scroll-margin:16px;font-weight:700;padding:11px 13px;border-radius:14px}.fb.ok{background:var(--good-soft)}.fb.no{background:var(--bad-soft)}.fb:empty{padding:0}.wn{display:block}.wn+.wn{margin-top:6px}
+.bar{height:11px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--good)}
+.bigstars{font-size:2.8rem;letter-spacing:5px}.huge{font-family:var(--display);font-size:3.2rem;font-weight:800;line-height:1}
+.riv{display:flex;justify-content:center;gap:4px;font-size:1.7rem;background:var(--bg);border-radius:16px;padding:10px}.riv span{width:1.4em;text-align:center}
+.lib-back{align-self:flex-start;display:inline-flex;align-items:center;min-height:46px;padding:6px 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);color:var(--ink);font-weight:800;text-decoration:none}
+@media (max-width:360px){.picbox:has(.dia){padding:4px}body{font-size:17px}.station .stars{font-size:.8rem}.emo{font-size:2.6rem}}
+@media (prefers-reduced-motion:no-preference){.panel{animation:pop .22s ease-out}@keyframes pop{from{transform:translateY(8px);opacity:.4}}}
+</style></head><body>
+<div class="wrap"><main class="wrap" id="app"></main><a class="lib-back" href="../">&larr; All games</a></div>
+<script>
+/* Bo Test Quest: content. Source: Rabbi Morris's packet (Shemos 11 to 12:28), his test and short key, Chumash and Rashi.
+   C(k, pic, title, main, example, source, hebrew)      a teaching card. k = knowledge ids it teaches
+   Q(k, question, correct, [[wrong, why_not]...], why, {t, gl})   correct = string, or array for "choose all" */
+const C=(k,pic,w,s,ex,src,he)=>({y:"c",k:[].concat(k),pic,w,s,ex,src,he});
+const Q=(k,q,c,w,why,x={})=>({y:"q",k:[].concat(k),q,c:[].concat(c),w,why,t:x.t||"q",gl:x.gl,n:x.n,b:x.b});
+const S=(id,q,bins,items,note)=>({y:"s",id,q,bins,items,note});
+const O=(id,k,q,items,done)=>({y:"o",id,k:[].concat(k),q,items,done});
+const HE={kesef:"כְּלֵי כֶסֶף",both:"כְּלֵי כֶסֶף וּכְלֵי זָהָב",by:"בְּנֵי יִשְׂרָאֵל"};
+
+const ST=[
+{id:"s0",ico:"🪵",name:"Start here",sub:"Chanan's riddle, and who is who",notch:null,steps:[
+ C("st",{d:"staff",a:0},"Chanan's stick","This is Chanan. He is 49 years old. He stands by a river, holding an old walking stick with 8 notches (small cuts).","Chanan is a made-up person. But the big things he remembers are in the Chumash and Rashi.","Our story"),
+ C("st","🪵 📅 ❓","The riddle","\"I started cutting these notches when I was 9,\" he says. \"Today's DATE is hidden in one of them. Can you find it?\"","Let's go back 40 years and collect the notches, one by one.","Our story"),
+ C("p1","🏜️ 🧱","Slaves in Mitzrayim","Mitzrayim is Egypt. The Egyptians are called Mitzrim. The Bnei Yisrael were SLAVES there: they had to work very hard for no pay.","Bnei Yisrael, Klal Yisrael, the Yidden: these all mean the Jewish people. (One is a Yid.) Slavery means being a slave.","Chumash","בְּנֵי יִשְׂרָאֵל"),
+ C("p2","👑 🧔 🧔","Pharaoh, Moshe and Aharon","Pharaoh was the king of Mitzrayim. HASHEM (God) sent Moshe and his brother Aharon to tell him: let My people go!","Pharaoh said no, again and again.","Chumash"),
+ C("p3","🩸 🐸 🧊 🦗 🌑","Nine makkos","A makkah is a punishment that Hashem sent on Mitzrayim. Nine makkos came already. The ninth was Choshech: DARKNESS.","Makkah is one. Makkos is many.","Chumash"),
+ C("p4","📖 ✍️","Pasuk and Rashi","The CHUMASH is the book of the Torah. A PASUK is one sentence in it. RASHI is the great teacher who explains the pesukim.","Each card tells you where it comes from. \"Rabbi Morris's key\" is your teacher's answer sheet for the test.","Good to know"),
+ Q("p1","Who were the slaves in our story?","The Bnei Yisrael",[["The Mitzrim (the Egyptians)","The Mitzrim made the others work."],["The king's sons","The king's family gave the orders."]],"The Bnei Yisrael had to work for no pay."),
+ C("p5","✅ 🚫","Mitzvah and aveira","A MITZVAH is something Hashem tells us to do. An AVEIRA is something Hashem tells us not to do.","Giving money to the poor is a mitzvah. Stealing is an aveira.","Good to know"),
+ C("p6","🐏 🙇","Idols","An IDOL is a thing or an animal that people bow to, as if it were a god.","The Mitzrim worshiped (bowed and prayed to) animals, like sheep.","Good to know"),
+ Q("p3","What was the ninth makkah?","Choshech, darkness",[["The notches on the stick","The notches are on Chanan's stick. They are not a makkah."],["Pharaoh's army","That is not a makkah that Hashem sent."]],"Choshech means darkness. We will need it soon!"),
+ Q("p4","What does Rashi do?","He explains the pesukim",[["He rules over Mitzrayim","That is Pharaoh, the king."],["He carries the old stick","That is Chanan, in our story."]],"Rashi explains the pesukim."),
+ Q("p6","What is an idol?","A thing people bow to like a god",[["A thing Hashem tells us to do","That is a mitzvah."],["A man who works for no pay","That is a slave."]],"The Mitzrim bowed to animals as idols."),
+]},
+
+{id:"s1",ico:"🏺",name:"Silver and gold",sub:"Notch 1: why ask the Mitzrim for gifts?",notch:"They trust us. So why do we feel bad?",steps:[
+ C("st","🧱 🤫","\"Get ready!\"","Chanan is 9. His hands are still rough from years of making bricks. One night his father whispers: \"Get ready, Chanan. We are leaving soon!\"","Leaving? How? Pharaoh always says no!","Our story"),
+ C("k1","👉 🚪","One more makkah","Hashem told Moshe: one more makkah is coming. After it, Pharaoh will not just let you go. He will CHASE you out!","So everyone has to get ready to leave.","Pasuk 11:1","עוֹד נֶגַע אֶחָד"),
+ C("k2",{d:"vessels"},"Silver AND gold","Hashem said to Moshe: PLEASE tell the people to ask the Mitzrim for VESSELS (cups, bowls and jars) of silver and vessels of gold.","Not only silver: both! Kesef is silver. Zahav is gold.","Pasuk 11:2","כְּלֵי כֶסֶף וּכְלֵי זָהָב"),
+ C("k5","🌑 💎 🙅","Honest in the dark","In Choshech the Mitzrim could not see. The Bnei Yisrael had light. They saw all their treasures, and took NOTHING.","You are in a candy store and the lights go off. Later the owner sees that nothing is missing. Now he knows you are HONEST: you don't steal or lie.","Rashi 10:22 (they saw the treasures) and Rabbi Morris's key (they took nothing)"),
+ C("k3","🤝 😟","Why it felt bad","The Mitzrim trusted them. But the Bnei Yisrael were going to KEEP the vessels. So they were not happy to ask.","A friend gives you his bike because he trusts you. But you know you will not bring it back. How do you feel?","Rabbi Morris's key"),
+ Q("k2","What should the people ask for?","Vessels of silver and of gold",[["Vessels of silver and nothing else","The pasuk says silver AND gold."],["Vessels of gold and warm clothing","This pasuk says silver and gold. Clothing comes in a later pasuk (12:35)."]],"כְּלֵי כֶסֶף וּכְלֵי זָהָב: silver and gold."),
+ C("k4","🧱 ➡️ 💰","Paid back at last","Hashem promised AVRAHAM that his children would be slaves, and then leave rich. The vessels were Hashem PAYING THEM BACK for all the slave work.","Avraham was the first father of our people. A man works for years and never gets paid. One day the pay comes. Is that a gift? No, he earned it! (The test puts \"borrow\" in quotation marks. It was not real borrowing.)","Rashi 11:2 and Rabbi Morris's key"),
+ Q("k5","When did the Mitzrim see that we are honest?","In Choshech, the darkness",[["When we asked for the gold","They trusted us BEFORE we asked."],["When Pharaoh chased us out","That comes later, after the last makkah."]],"In the dark they could have taken anything, and they took nothing."),
+ Q("k1","What will Pharaoh do after the last makkah?","Chase them out of Mitzrayim",[["Make them work even harder now","The opposite: he will push them out."],["Ask them to stay a bit longer","He will want them to go right away."]],"Not just let them go: he will chase them out."),
+ O("o1",["k5","k4"],"What made the next thing happen? Tap them in order.",[["🙏","Hashem promises Avraham"],["🧱","They work for no pay"],["🌑","In the dark they take nothing"],["🤝","The Mitzrim trust them"],["🏺","They ask for silver and gold"]],"Each step made the next one possible!"),
+ Q("k3","Why were the Bnei Yisrael not happy to ask?","They were trusted, but would keep the vessels",[["They were scared that the vessels would break","Nobody was worried about that."],["They were called thieves by all of the Mitzrim","The opposite: the Mitzrim trusted them."]],"It feels bad to ask someone who trusts you when you will not give it back.",{t:"why"}),
+ Q("k4","Why did Hashem want them to have the vessels?","It was pay for years of slave work",[["It was a prize for leaving quickly","They had not left yet. They were owed pay for work."],["It was a loan to give back later","They were going to keep the vessels."]],"Hashem paid them back for their slavery.",{t:"why"}),
+ Q("k5","New case: a Mitzri says, \"Give them gold, they are honest!\" What does he remember?","The dark days, when they took nothing",[["The hard days, when they got no pay","That is why he OWES them. It does not show they are honest."],["The old days, when Avraham got a promise","That does not show him that they are honest."]],"Choshech proved it.",{t:"case"}),
+]},
+
+{id:"s2",ico:"⚠️",name:"The warning",sub:"Notch 2: who, and why?",notch:"Pharaoh was cruel. But why a captive? Why a cow?",steps:[
+ C("st","😢 😆","The boy next door","Chanan remembers a hard day. He fell with a heavy brick. A Mitzri boy, the son of a maidservant, pointed at him and laughed. \"Did Hashem see that?\" Chanan asks.","\"Hashem sees everything,\" says his father.","Our story"),
+ C("k7","👑 ➡️ 🧹 ➡️ 🐄","The last makkah","The last makkah is Makkas Bechoros. A BECHOR is a firstborn, the oldest. Every firstborn of Mitzrayim will die: from Pharaoh's son, to the maidservant's son, to the animals.","From the king's palace to the barn! A maidservant (shifchah) is a woman who does the lowest work in the house.","Pasuk 11:5","בְּכוֹר פַּרְעֹה · בְּכוֹר הַשִּׁפְחָה"),
+ C("k8","🧹 😠 😆","The maidservants' sons","Why them? Rashi gives TWO reasons. They ALSO had Jewish slaves, and they were HAPPY when the Bnei Yisrael suffered (were in pain).","Two reasons: bossing us, and laughing at our pain.","Rashi 11:5"),
+ C("k9","⛓️ 🗣️","The captives' sons","A CAPTIVE is a prisoner from another land. Why did their firstborn die too? So that they would not say: \"OUR god took revenge on Mitzrayim for us!\"","REVENGE is hurting someone back. Like a boy who did not play, but shouts: \"We won because of ME!\"","Rashi 11:5"),
+ C("k10","🐄 🙇","The animals","Even firstborn ANIMALS died. Why? The Mitzrim worshiped them as idols.","People prayed to a cow. Now everyone sees that the cow can't even save itself.","Rashi 11:5","בְּכוֹר בְּהֵמָה"),
+ Q("k7","Which firstborns died?","All of them, from palace to barn",[["The sons in Pharaoh's palace, no others","The pasuk goes on: the maidservant's son, and the animals."],["All of the people, but no animals","The pasuk says firstborn animals too."]],"From Pharaoh's son, to the maidservant's son, to the animals."),
+ Q("k8","Rashi gives two reasons for the maidservants' sons. Choose both!",["They had Jewish slaves too","They were happy at our pain"],[["They were idols of Mitzrayim","No one prayed to them. That is a different group."],["They said their god won","That is a different group."]],"Two reasons: they had slaves, and they were happy at our suffering.",{t:"why"}),
+ S("m1","Who does this fit? (Go by Rashi on pasuk 11:5.)",[["m","🧹","The maidservant's son"],["c","⛓️","The captive's son"],["a","🐄","The animal"]],[
+  ["🧽","\"Scrub my floor, slave!\"","m","k8","The maidservants' sons had Jewish slaves too."],
+  ["🏆","\"MY god beat Mitzrayim!\"","c","k9","The captives must not be able to say that their god did it."],
+  ["🙇","\"People pray to me.\"","a","k10","The animals were idols."],
+  ["😆","\"Ha! Look, they are in pain!\"","m","k8","On 11:5 Rashi says this about the maidservants' sons. (Later, on 12:29, he says that the captives were happy too.)"]]),
+ Q("k9","Why did the captives' firstborn die?","So they can't say, \"Our god took revenge\"",[["So they can't have Jewish slaves any more","Rashi says that about a different group."],["So nobody can pray to them as idols now","Nobody prayed to the captives."]],"Nobody may think that a captive's god did this. Only Hashem did.",{t:"why"}),
+ Q("k10","New case: a Mitzri man bows to his firstborn sheep. What happens to it that night?","It dies, like the other animal idols",[["It lives, because it is only an animal","The pasuk says firstborn animals too."],["It lives, because it did not hurt us","That is not what matters. People prayed to it."]],"Hashem also punishes the idols of Mitzrayim.",{t:"case"}),
+]},
+
+{id:"s3",ico:"🌙",name:"Midnight, a king and a dog",sub:"Notch 3: why won't Moshe say the exact time?",notch:"All of Mitzrayim is crying. Why is the dog quiet?",steps:[
+ C("st","🧔 👦 🕛","\"About\"?","Father comes home. \"Moshe told Pharaoh WHEN the last makkah will come: at ABOUT midnight.\" Chanan laughs. \"About? Doesn't Moshe know?\"","Moshe knew. So why did he say it like that?","Our story"),
+ C("k6","🕛 🗣️","ABOUT midnight","Moshe SAID to Pharaoh: it will happen at ABOUT midnight. Midnight is the middle of the night.","Not \"exactly at midnight\". Why not? The next card tells you!","Pasuk 11:4, as our Rabbis explain it (in Rashi)","כַּחֲצֹת הַלַּיְלָה"),
+ C("k6","🔭 ⏰","The stargazers' mistake","Pharaoh had STARGAZERS, men who told time by the stars. If they made a mistake, they would say: \"Moshe is a LIAR!\" (A liar does not tell the truth.)","Your clock is 5 minutes fast. A friend comes exactly on time, and you say: \"You're late!\" But the mistake is in YOUR clock.","Rashi 11:4"),
+ C("k13","👑 🙇 🧔","\"Your servants\"","Moshe told Pharaoh: \"All your SERVANTS will come down, bow to me, and tell us to leave.\" But he really meant PHARAOH HIMSELF. And later, on that night, Pharaoh came!","Servants are the king's workers. Moshe didn't say \"YOU will bow to me\". He spoke with RESPECT, because Pharaoh was a king. That is called KAVOD MALCHUS.","Rashi 11:8"),
+ C("k13b","😠 🚪","Angry, but polite","Moshe went out angry. Pharaoh had told him: \"Do not see my face again!\"","Moshe was angry, and he STILL spoke to the king with respect.","Rashi 11:8"),
+ S("m2","The makkah comes at midnight. A stargazer looks at his clock. Will he shout, \"Moshe is a liar!\"?",[["y","😡","Yes, he will"],["n","🤐","No, he won't"]],[
+  ["⏩","Moshe said EXACTLY. The clock is too fast.","y","k6","The clock shows a different time, so he shouts \"liar!\", even though the clock is wrong."],
+  ["⏪","Moshe said ABOUT. The clock is too slow.","n","k6","\"About\" can be a little before or after. No one can call it a lie."],
+  ["🎯","Moshe said EXACTLY. The clock is right.","n","k6","The clock and Moshe say the same time."],
+  ["⏪","Moshe said EXACTLY. The clock is too slow.","y","k6","The clock shows a different time, so he shouts \"liar!\" again."]],"In real life Moshe said \"about\", so nobody could call him a liar."),
+ C("k11","😱 🏘️ 🐕 🤫","The quiet dog","At last that night came. The firstborns died, and there was a great cry in all of Mitzrayim. But where the Bnei Yisrael were, not even a DOG (kelev) barked!","CUSTOM: some people say this pasuk when a dog barks at them or scares them.","Pasuk 11:6 and 11:7. The custom: Rabbi Morris's key","לֹא יֶחֱרַץ כֶּלֶב לְשֹׁנוֹ"),
+ Q("k13","Who really came down to Moshe that night?","Pharaoh, the king himself",[["Pharaoh's stargazers","They looked at the stars. Moshe meant someone else."],["Pharaoh's firstborn","Moshe did not mean the king's son."]],"Moshe said \"your servants\", but he meant Pharaoh himself."),
+ C("k12","🐕 🍖","The dogs' reward","Hashem does not forget a good deed. The dogs were quiet, so they got a REWARD: the meat of a TREIFA animal, which Jews may not eat.","Treifa: an animal that was badly hurt, so its meat is not kosher. The Torah says: throw it to the dog.","Rashi 22:30 (Mishpatim)"),
+ Q("k6","Why did Moshe say ABOUT midnight?","So nobody would call him a liar",[["So Pharaoh would sleep that night","Moshe was not thinking about Pharaoh's sleep."],["Because he did not know the time","He knew. He was careful about THEIR mistake."]],"The stargazers might get the time wrong and blame Moshe.",{t:"why"}),
+ Q("k11","A dog barks at you in the street. Which pasuk do some people say?","The one about the kelev (dog)",[["The one about silver and gold","That one is about the vessels."],["The one about the last makkah","That one is about Makkas Bechoros."]],"לֹא יֶחֱרַץ כֶּלֶב לְשֹׁנוֹ: not even a dog barked."),
+ Q("k6","New case: the school bus comes near 8:00, but your clock may be wrong. What is always safe to tell a friend?","\"It comes at about 8:00.\"",[["\"It comes at exactly 8:00.\"","If your clock is wrong, that is not true."],["\"It comes at 8:05, not at 8:00.\"","You can't be sure of that either."]],"\"About\" is true, even if a clock is a little wrong. That's what Moshe did.",{t:"case"}),
+ Q("k13","Why did Moshe say \"your servants\" and not \"you\"?","To show respect for the king",[["Because he was so angry then","He was angry, but that is not why. Even angry, he was polite."],["Because the king would not come","The king DID come, that same night."]],"He gave respect to a king.",{t:"why"}),
+ Q("k13b","Why was Moshe angry when he went out?","Pharaoh said, \"Do not see my face again!\"",[["Pharaoh's stargazers said that he was a liar","He said \"about\", so they could not say it."],["Pharaoh's dogs would not stop barking at him","The dogs were quiet that night."]],"And even so, he spoke with respect."),
+ Q("k12","What did the dogs get for being quiet?","Meat from a treifa animal",[["Bones from Pharaoh's house","The Torah gives them something else."],["Bread from Klal Yisrael","The Torah gives them meat that we may not eat."]],"\"Throw it to the dog\": treifa meat."),
+]},
+
+{id:"s4",ico:"🌒",name:"The thin moon",sub:"Notch 4: the first mitzvah for everyone",notch:"What is Moshe looking at in the sky?",steps:[
+ C("st","👦 🧔 🌌","Two weeks before","Now Chanan's stick takes us back a little: two weeks BEFORE that night. Father takes Chanan outside. \"Look up! Do you see it? It's so thin!\"","What is in the sky? And why is Father so happy?","Our story"),
+ C("k14","🌒 👨‍👩‍👧‍👦","A mitzvah for all of us","Still in Mitzrayim, Hashem gave the first mitzvah to ALL of Klal Yisrael: ROSH CHODESH, starting a new month when the new moon is seen.","A rule for one child is one thing. This was the first rule for the whole class!","Pasuk 12:2 and Rabbi Morris's key","רֹאשׁ חֹדֶשׁ"),
+ C("k17",{d:"moon"},"THIS one!","The new moon is very thin. Moshe wasn't sure what it should look like. So Hashem POINTED to it and showed him: like THIS!","How do we know? The word הַזֶּה means \"this\". You say \"this one!\" when you point, like at the bakery.","Rashi 12:2","הַזֶּה"),
+ C("k17","🌇 🌒","Near sunset","Hashem showed Moshe the moon near SUNSET, the end of the day.","Hashem spoke to Moshe in the daytime, but the moon is seen at night. Near sunset fits both!","Rashi 12:2"),
+ C("k19",{d:"months"},"Nisan is number 1","Hashem said: this month, NISAN, is the first month. Count on your fingers: Nisan, Iyar, Sivan, Tammuz, Av, Elul, TISHREI. Tishrei is number 7!","Rosh Hashanah (the new year) is in Tishrei, but when we count MONTHS, we start from Nisan. Adar is the last one, number 12.","Pasuk 12:2 and Rashi","נִיסָן 1 · תִּשְׁרֵי 7"),
+ C("k18","🏙️ 🐏 ➡️ 🌄 🧔","Outside the city","Hashem gave this mitzvah to Moshe OUTSIDE the city. Why? The city was full of idols.","You wouldn't learn Torah in a dirty, smelly room.","Rashi 12:1"),
+ C("k18","🙏 ⬆️","Kal v'chomer","How do we know? Moshe left the city just to DAVEN (pray). So to hear Hashem's own words, he SURELY left the city! This is called a KAL V'CHOMER.","Kal v'chomer: if it is true for a small thing, it is surely true for a big thing. You wash your hands before a snack? Then surely before a big meal!","Rashi 12:1"),
+ Q("k17","Who showed Moshe the new moon?","Hashem showed it to him",[["Aharon showed it to him","Moshe needed Hashem to show him how it looks."],["Pharaoh showed it to him","The stargazers were Pharaoh's. Moshe learned from Hashem."]],"Hashem pointed: like THIS!"),
+ O("o2","k19","Count the months from number 1. Tap them in order!",[["1️⃣","Nisan"],["🌱","Iyar"],["🏔️","Sivan"],["☀️","Tammuz"],["🔥","Av"],["📯","Elul"],["🍎","Tishrei"]],"Nisan is 1, and Tishrei is 7."),
+ C(["k15","k16"],{d:"three"},"First in the Torah","The first mitzvah WRITTEN in the Torah is having children (pru urvu). It was given to Adam and Chava, the first people. The second is BRIS MILAH, given to Avraham.","BRIS MILAH: a small cut on a baby boy's body when he is 8 days old. It is a sign that he belongs to Hashem's people. The first mitzvah for ALL Klal Yisrael is Rosh Chodesh.","Bereishis 1:28 and 17:10"),
+ Q("k17","How do we know that Hashem pointed at the moon?","The pasuk says הַזֶּה, \"this\"",[["The pasuk says לָכֶם, \"for you\"","That tells us who the mitzvah is for."],["The pasuk says הַחֹדֶשׁ, \"the month\"","That tells us what it is about, not that He pointed."]],"You say \"this\" when you point.",{t:"why"}),
+ Q("k18","Where was Moshe when he got the mitzvah of Rosh Chodesh?","Outside the city, away from the idols",[["In the city, next to Pharaoh's palace","The city was full of idols."],["In the city, at the home of Aharon","Rashi says it was not in the city at all."]],"The city was full of idols, so Hashem spoke to him outside."),
+ O("o3",["k15","k16","k14"],"Which mitzvah comes first in the Torah? Tap them in Torah order.",[["👶","Having children: Adam and Chava"],["✂️","Bris milah: Avraham"],["🌒","Rosh Chodesh: all Klal Yisrael"]],"First in the Torah, second in the Torah, and first for EVERYONE."),
+ Q(["k14","k15"],"New case: Dovid says, \"Having children was the first mitzvah for all Klal Yisrael.\" Is he right?","No, that one was given to Adam and Chava",[["Yes, because it comes first in the Torah","First in the Torah is not the same as first for the whole nation."],["No, because bris milah was given before it","Bris milah is second in the Torah."]],"The first for ALL of us is Rosh Chodesh.",{t:"case"}),
+ Q("k19","If Nisan is month 1, which month is number 7?","Tishrei",[["Elul","Elul is number 6."],["Iyar","Iyar is number 2."]],"Nisan, Iyar, Sivan, Tammuz, Av, Elul, Tishrei."),
+]},
+
+{id:"s5",ico:"🐑",name:"Choosing the lamb",sub:"Notch 5: a sheep at home for days",notch:"The Mitzrim worship sheep. You tie one up at home. What will they do?",steps:[
+ C("st","🐑 🛏️ 😠","A lamb in the house","Father brings home a lamb. Chanan ties it to the leg of his bed! The Mitzrim look in and are very angry: people in Mitzrayim bow to sheep.","\"Don't be afraid,\" says Father. \"This is a mitzvah.\"","Our story"),
+ C("k20",{d:"cal"},"The 10th of Nisan","That year they TOOK the lamb for the KORBAN PESACH on the 10th of Nisan, and SLAUGHTERED it (killed it for meat, the kosher way) on the 14th.","A KORBAN is an animal brought to Hashem. They ate the Korban Pesach on the night of the last makkah.","Pasuk 12:3 and 12:6","קָרְבַּן פֶּסַח"),
+ C("k21","🕯️ 🕯️ 🐑","It was Shabbos","That 10th of Nisan was a SHABBOS. That's why the Shabbos before Pesach is called Shabbos HaGadol, the Great Shabbos.","A miracle happened that day: the Mitzrim heard what the lambs were for, and could not do a thing! Shabbos is the holy day of the week, when we rest from work.","Mishnah Berurah 430:1"),
+ C("k26","🐑 ✨","No mum","The lamb must have no MUM. A mum is something wrong with its body, like a broken leg or a blind eye.","You don't give someone important a broken gift.","Pasuk 12:5 and Rashi","שֶׂה תָמִים"),
+ C("k26","♂️ 🎂 🐑 🐐","Male, in its first year","It must be a MALE, less than one year old. It can be a sheep OR a goat. Both are fine!","The pasuk says: \"from the sheep or from the goats\".","Pasuk 12:5"),
+ Q("k20","What did they do on the 10th of Nisan?","They took a lamb home",[["They slaughtered the lamb","That was on the 14th."],["They ate the lamb at night","They ate it after it was slaughtered, days later."]],"10: take it. 14: slaughter it."),
+ C("k27","🐑 📏","How big is it?","A 6-month-old sheep is ALMOST FULLY GROWN. It is not a tiny baby.","So there is a lot of meat on it!","Rabbi Morris's key"),
+ S("m3","You are at the market. Can this be the Korban Pesach?",[["y","✅","Yes, take it"],["n","🚫","No, it can't"]],[
+  ["🐐","A male goat, 8 months old, no mum","y","k26","A goat is fine, and all the rules fit."],
+  ["🐑","A female lamb, 6 months old, no mum","n","k26","It must be a male."],
+  ["🐏","A male sheep, 2 years old, no mum","n","k26","It must be less than one year old."],
+  ["🐑","A male lamb, 7 months old, with a broken leg","n","k26","A broken leg is a mum."],
+  ["🐑","A male lamb, 6 months old, no mum","y","k26","Male, first year, no mum. Perfect!"]]),
+ C("k24","👨‍👩‍👧‍👦 👨‍👩‍👧‍👦 🐑 🐑","A very big family","What if one lamb is NOT ENOUGH for one family? They take a SECOND lamb. We learn it from the words שֶׂה לַבָּיִת: a lamb for each house.","One pizza for 30 cousins? You order another one.","Rashi 12:3","שֶׂה לַבָּיִת"),
+ C("k25","👫 🏠 🏠 👨‍👩‍👧","A very small family","What if one lamb is TOO MUCH for one family? They invite the NEIGHBORS (the people who live next door), and share it.","A whole pizza for two people? Call next door!","Pasuk 12:4","הוּא וּשְׁכֵנוֹ"),
+ Q("k26","How do we know that a goat is good for the Korban Pesach?","The pasuk says: from the sheep or the goats",[["The pasuk says: a lamb for each house","That tells us how many, not which kind."],["The pasuk says: a male in its first year","That tells us its age. It could be a sheep only."]],"\"From the sheep or from the goats you shall take it.\"",{t:"why"}),
+ Q("k24","Where do we learn that a big family takes a second lamb?","שֶׂה לַבָּיִת, a lamb for each house",[["בֶּעָשֹׂר לַחֹדֶשׁ, on the tenth of the month","That tells us which day to take it."],["שֶׂה תָמִים, a perfect lamb","That tells us it can't have a mum."]],"Each house needs enough lamb.",{t:"why"}),
+ Q(["k24","k25"],"New case: 2 grandparents live next door to a family of 4. One lamb is enough for 10. What do they do?","Share one lamb with the family",[["Take two lambs each","That is even more meat, and one is already too much."],["Take no lamb at all","They must have one. They can share."]],"Too much meat for one house? Share with the neighbors.",{t:"case"}),
+ Q("k21","Which day of the week was that 10th of Nisan?","Shabbos",[["Sunday","The special name we use tells you: Shabbos HaGadol."],["Friday","The special name we use tells you: Shabbos HaGadol."]],"That is why we have Shabbos HaGadol."),
+ Q("k27","How big is a sheep that is 6 months old?","Almost fully grown",[["As small as a newborn","At 6 months it is already big."],["Only about half grown","It is bigger than that."]],"Almost fully grown."),
+]},
+
+{id:"s6",ico:"🚪",name:"Blood on the door",sub:"Notch 6: two mitzvos and a sign",notch:"Does Hashem need a sign to find your house?",steps:[
+ C("st","🥣 🌿 🌇","Hold the bowl","It is the 14th of Nisan. \"Chanan, hold the bowl,\" says Father. \"We have work to do before it gets dark.\"","What are they getting ready for?","Our story"),
+ C("k28","🧺 ➡️ ⭐","They needed zchus","That year they took the lamb 4 days before the 14th. Why so EARLY? The Bnei Yisrael needed more ZCHUS to leave Mitzrayim.","ZCHUS means the good that you earn from doing mitzvos. You want to go on the trip, but your mitzvah chart is empty. So you get mitzvos to do that very week!","Rashi 12:6"),
+ C("k29","🐑 ✂️","Two mitzvos with blood","Hashem gave them TWO mitzvos with blood: the Korban Pesach, and BRIS MILAH.","Both in the same week, to earn zchus. Many men in Mitzrayim did not have a bris milah yet.","Rashi 12:6"),
+ C("k30","🍖 💨 😋","The wonderful smell","Some men found it hard to do bris milah. So Hashem made the AROMA (smell) of the Korban Pesach extra delicious, and spread it all around!","They wanted to eat it. But you can't eat it without a bris milah. So they did the mitzvah!","Midrash, Shemos Rabbah 19:5"),
+ C("k31",{d:"door",a:["top","sides"]},"Three places on the door","They put the lamb's blood on the MASHKOF, the LINTEL (the beam on top of the door), and on the two MEZUZOS, the DOORPOSTS (the two sides).","It was a SIGN that they did Hashem's mitzvah. In this pasuk, mezuzos means the doorposts. Is there a mezuzah on your doorpost?","Pasuk 12:7","עַל שְׁתֵּי הַמְּזוּזֹת וְעַל הַמַּשְׁקוֹף"),
+ Q("k28","Why did they take the lamb early that year?","They needed zchus to leave Mitzrayim",[["They needed time to find enough sheep","That is not the reason Rashi gives."],["They were scared of losing the lamb","Taking it early was for the mitzvah."]],"More mitzvos, more zchus.",{t:"why"}),
+ C("k33",{d:"hyssop"},"A bundle of hyssop","What did they use? A BUNDLE of HYSSOP (eizov), a small plant. Rashi: a bundle is THREE stalks, tied together. They dipped it in the blood.","Take 3 thin branches, tie them together, and dip.","Pasuk 12:22 and Rashi","אֲגֻדַּת אֵזוֹב"),
+ C("k34","🌑 🚷 🏠","Stay inside!","Hashem said: nobody may go out until morning. A DESTROYER (a destructive angel) was outside. It does not check who is good and who is bad.","Once it is let out, it destroys. A big flood does not ask who is a nice person. So you stay in.","Pasuk 12:22 and Rashi"),
+ C("k42","🏠 ⤴️ ❤️","One word, two meanings","Hashem says: וּפָסַחְתִּי. Rashi teaches two meanings: \"I will PASS OVER\" and \"I will HAVE PITY\" (care about you and save you).","That's why it's called PESACH! The Torah also says \"pass THROUGH\" and \"STRIKE\" (hit). Those words are about the Mitzrim, not about us.","Rashi 12:13 and 12:23","וּפָסַחְתִּי"),
+ Q("k29","Which TWO mitzvos with blood did they do? Choose both!",["The Korban Pesach","Bris milah"],[["Rosh Chodesh","That is about the new moon. There is no blood."],["Having children","That is not one of the two blood mitzvos."]],"Korban Pesach and bris milah gave them zchus."),
+ Q("k30","What helped the men who found bris milah hard?","A wonderful smell from the korban",[["A big prize of silver and gold","The vessels were pay for slave work."],["A long speech from the stargazers","They were Pharaoh's men."]],"Hashem spread the aroma all around."),
+ {y:"door",id:"door",k:["k33","k31","k34"]},
+ C("k32",{d:"inside"},"Surprise: inside!","Rashi says that the blood was on the INSIDE of the house. Why? The pasuk says: \"a sign FOR YOU\", and not for other people.","Remember for the test: the LINTEL and the DOORPOSTS. The test also has the choice \"on the inside\". ASK YOUR TEACHER if you should mark that too.","Rashi 12:13","לָכֶם לְאֹת"),
+ Q("k34","New case: a very good man wants to walk outside at midnight, just for a minute. May he?","No, nobody at all may go out until morning",[["No, only Moshe himself may go out that night","The pasuk says that nobody may go out."],["Yes, if he is back home in one minute","The pasuk says: not until morning."]],"The destroyer does not check who is good.",{t:"case"}),
+ Q("k42","What are the two meanings of וּפָסַחְתִּי? Choose both!",["I will pass over","I will have pity"],[["I will pass through","That is a different word, about Mitzrayim."],["I will strike","That is what happened to the Mitzrim."]],"Pass over, and have pity."),
+]},
+
+{id:"s7",ico:"🔥",name:"The fast meal",sub:"Notch 7: eating with shoes on",notch:"Why eat like a rich man, but dress like a runner?",steps:[
+ C("st","🌙 👞 👞 👞","Shoes at the table?","It is THAT night, the night of the last makkah. Inside, it smells wonderful. Chanan looks under the table. Everybody is wearing SHOES! \"Why?\" he asks. \"Eat!\" laughs Mother.","What a strange meal!","Our story"),
+ C("k35","🔥 🍖","Roasted!","That night they ate the Korban Pesach ROASTED: cooked right over the fire. NOT raw (not cooked), NOT half raw, and NOT boiled in water.","Like a barbecue, and not like soup.","Pasuk 12:8 and 12:9, and Rashi","צְלִי אֵשׁ"),
+ C("k35",{d:"plate"},"With matzos and maror","They ate it WITH matzos (flat bread that did not rise) and with MAROR (bitter herbs).","At our Seder, the special meal of Pesach night, we still eat matzah and maror.","Pasuk 12:8","וּמַצּוֹת עַל מְרֹרִים"),
+ C("k36","🥩 ➡️ 🤏 😋","The rich man's way","Roasting tastes GOOD, but the meat SHRINKS (gets smaller). A rich man doesn't mind, so he roasts it. A poor man boils it, to have more.","Tonight, slaves eat like rich people!","Rabbi Morris's key"),
+ C("k37","🏃 🍽️","Eat it fast","They had to eat it FAST: בְּחִפָּזוֹן, in a hurry. Not slowly.","The bus is outside and it's honking. Eat up!","Pasuk 12:11","בְּחִפָּזוֹן"),
+ Q("k35","How do you cook the Korban Pesach?","Roast it over a fire",[["Boil it in a pot of water","The pasuk says: not boiled in water."],["Leave it a little bit raw","The pasuk says: not raw."]],"צְלִי אֵשׁ: roasted over fire."),
+ C("k40","🥋 👞 🦯","Dressed to go","How were they dressed? Belt tied (\"loins girded\"), SHOES on their feet, and a STAFF (walking stick) in their hand.","Loins girded = your belt is tied and you are ready to walk. That's Chanan's stick!","Pasuk 12:11","מׇתְנֵיכֶם חֲגֻרִים"),
+ C("k41","🫓 🎒","A Sefardi custom","CUSTOM: on Pesach night, because of this pasuk (belt, shoes, staff), some Sefardim walk around the house with matzah on their backs.","They act it out: \"We are leaving Mitzrayim right now!\" (Sefardim: Jews whose families come from Spain and other lands.)","Rabbi Morris's key"),
+ Q("k36","Why do poor people boil meat and not roast it?","Because roasting makes it shrink",[["Because roasting makes it bitter","Maror is bitter. Roasted meat is tasty."],["Because roasting takes no fire","Roasting is right over the fire."]],"A poor man wants more meat. A rich man wants the best taste.",{t:"why"}),
+ S("m4","Chanan's family is eating. Which box fits?",[["r","🤴","Like a rich man"],["g","🏃","Ready to run"],["x","🚫","Not allowed"]],[
+  ["🔥","Roast the meat","r","k36","Rich people roast, even though the meat shrinks. (Roasting is quick too, but shoes and a staff are for the road.)"],
+  ["👞","Wear your shoes at the table","g","k40","Shoes on: ready to leave."],
+  ["🍲","Boil the meat in a pot","x","k35","Not boiled in water."],
+  ["🦯","Hold a staff in your hand","g","k40","A walking stick for the road."],
+  ["🐌","Eat it slowly, over two hours","x","k37","It must be eaten fast."],
+  ["🥩","Eat it half raw","x","k35","Not raw at all."]]),
+ C("k38","🍖 🌅","Nosar","Finish the meat that night! Meat left over until morning is called NOSAR, which means \"left over\". Leaving it over is an aveira.","Careful: \"nosar\", not \"mosar\". Say it: no-SAR.","Pasuk 12:10 and Rashi","וְהַנֹּתָר"),
+ C("k39","🔥 📅","What do you do with nosar?","Nosar is BURNED. Rashi adds: not on Yom Tov itself (a holy day, the 15th), but on the next day.","So on the test: it is burned.","Pasuk 12:10 and Rashi"),
+ Q("k37","Why did they eat with shoes on and a staff in hand?","To be ready to leave at any time",[["To look like very rich people","Roasting is the rich man's way. Shoes are for the road."],["To keep the meat from being left","Finishing the meat does that, not shoes."]],"Everything says: we are leaving!",{t:"why"}),
+ Q("k41","What does carrying matzah on your back show?","We are leaving Mitzrayim",[["We are eating like kings","Roasted meat shows that."],["We are cleaning the house","It is a custom about a trip."]],"It acts out leaving Mitzrayim."),
+ Q("k39","Rashi: the 15th of Nisan is Yom Tov. So when do they burn the nosar?","On the next day, the 16th",[["On the 15th, in the morning","The 15th is Yom Tov. They wait."],["On the 15th, before it is dark","The 15th is Yom Tov. They wait."]],"Not on Yom Tov itself, but on the next day."),
+ C("out","🌅 👨‍👩‍👧‍👦 🐑 🏺","They walk out!","The Mitzrim hurried them: \"GO!\" And on that very day, all the Bnei Yisrael walked out of Mitzrayim. No more slaves!","Chanan holds his father's hand, and his stick. He is free.","Pasuk 12:33 and 12:51"),
+ Q(["k38","k39"],"New case: it is morning. Three bites of the korban are left on the plate. What now?","It is nosar, so it will be burned",[["Eat it very fast, with your shoes on","Fast was for the night. In the morning it is too late."],["Give it to the neighbors next door","Sharing is before the meal. Now nobody may eat it."]],"Left over until morning means nosar.",{t:"case"}),
+]},
+
+{id:"s8",ico:"🕯️",name:"Your child will ask",sub:"Notch 8: Yom Tov, a question, and the river",notch:"One day a child will ask YOU about this night.",steps:[
+ C("st","👨 👧 ❓","Abba, why?","Chanan grew up. Soon they will come to Eretz Yisrael and bring the Korban Pesach. His little girl asks: \"Abba, why will we do all this?\"","Good question! First, what kind of day is it?","Our story"),
+ C("k43","🎉 🚫🔨","Yom Tov: no work","The Torah says: the first day and the seventh day of Pesach are YOM TOV, holy days. No work: no building, no writing.","So far it sounds just like Shabbos. (Outside Eretz Yisrael we keep an extra day each time.)","Pasuk 12:16","כׇּל מְלָאכָה לֹא יֵעָשֶׂה"),
+ C("k43","🍲 ✅","But you may cook!","One thing is different. On Yom Tov you MAY cook food to eat that day. On Shabbos you may not cook.","Singing to Hashem and PRAISING Him is good on BOTH days. For other Yom Tov rules, ask your rebbe (teacher).","Pasuk 12:16","אֲשֶׁר יֵאָכֵל לְכׇל נֶפֶשׁ"),
+ C("k44","👦 👦 👦 👦","The four sons","The Haggadah tells of FOUR sons who ask about Pesach: the CHACHAM (wise), the RASHA (wicked), the TAM (simple), and the one who doesn't know how to ask.","The Haggadah is the book we read at the Seder. Each son asks in his own way.","The Haggadah","חָכָם · רָשָׁע · תָּם"),
+ C("k44","👉 🙅","\"To YOU\"","One son says: \"What is this AVODAH (work for Hashem) TO YOU?\" That is the RASHA. He says \"to you\" and not \"to us\". He LEAVES HIMSELF OUT.","A boy on your own team says: \"Good luck with YOUR game.\" It's his game too!","Pasuk 12:26 and the Haggadah","רָשָׁע: מָה הָעֲבֹדָה הַזֹּאת לָכֶם"),
+ S("m5","When may you do this?",[["b","🗓️","Shabbos AND Yom Tov"],["y","🎉","Only on Yom Tov"],["n","🚫","Not on either one"]],[
+  ["🍲","Cook soup for today's lunch","y","k43","Cooking food for that day is allowed on Yom Tov."],
+  ["🎶","Sing and praise Hashem","b","k43","Praising Hashem is always good."],
+  ["🔨","Build a table","n","k43","Building is work, and it is not cooking food."],
+  ["✍️","Write a story","n","k43","Writing is work, and it is not cooking food."]]),
+ C("k22","📜 2️⃣4️⃣4️⃣8️⃣","The year 2448","The Bnei Yisrael left Mitzrayim in the Jewish year 2448. We count the years from when Hashem made the world.","A trick: say it slowly. 2, 4, 4, 8. The 4 comes twice!","Rabbi Morris's key"),
+ Q("k44","A boy at the Seder says, \"What is all this to YOU?\" What is wrong?","He leaves himself out of it",[["He asks a question at the Seder","Asking questions at the Seder is good!"],["He doesn't know how to ask it","That is a different son. This one did ask."]],"He should say: \"to US\".",{t:"why"}),
+ C("k23",{d:"river"},"Back at the river","40 years later Yehoshua was the leader, after Moshe. The water stopped, and Bnei Yisrael crossed the river YARDEN into ERETZ YISRAEL (the Land of Israel).","Chanan is there. He holds up his stick and whispers: \"TODAY is the same date as the day we took our lamb home!\"","Yehoshua 3 and 4"),
+ {y:"notch",id:"notch",k:["k20"]},
+ Q("k20","So what is today's date, by the river?","The 10th of Nisan",[["The 14th of Nisan","On the 14th they slaughtered the lamb. Chanan said: the day we TOOK it."],["The 15th of Nisan","The 15th is Yom Tov. Chanan said: the day we TOOK the lamb."]],"The day they took the lamb: the 10th of Nisan!"),
+ C("k23",{d:"staff",a:8,h:5},"The 10th of Nisan!","They crossed the Yarden on the 10th of NISAN: exactly 40 years after they took the lamb. The same date!","A slave boy tied up a lamb on the 10th of Nisan. On the same date he walked into Eretz Yisrael, free.","Yehoshua 4:19"),
+ O("o4",["k20","k31","k34","k42"],"A child asks: \"Why was OUR house safe that night?\" Build the answer!",[["🐑","We took a lamb on the 10th"],["🌇","We slaughtered it on the 14th"],["🩸","We put its blood on the door"],["🏠","We stayed inside all night"],["❤️","Hashem had pity and passed over"]],"And you said WE and OUR. You didn't leave yourself out!"),
+ Q("k43","New case: Yom Tov is on Tuesday. Who is doing something allowed?","Mom, who cooks today's lunch",[["Dad, who builds a bookshelf","Building is not food for today."],["Sara, who writes a letter","Writing is not food for today."]],"Food for that day may be cooked.",{t:"case"}),
+ Q("k22","In which Jewish year did we leave Mitzrayim?","2448",[["2408","That is 40 years too early."],["2488","That is when they crossed the Yarden, 40 years later."]],"2448: 2, 4, 4, 8."),
+ Q("k23","What happened exactly 40 years after the lamb was taken?","They crossed the Yarden",[["They left Mitzrayim","That was the same week as the lamb, not 40 years later."],["They got Rosh Chodesh","That was in Mitzrayim, before the lamb."]],"On the 10th of Nisan they crossed into Eretz Yisrael."),
+]},
+];
+
+/* The real test. Question and option text: Rabbi Morris's own words. Answers: his short key.
+   Q17 is left out on purpose (Rashi 12:13: the blood was inside, so "on the inside" is also true); it is taught on a card with "ask your teacher". */
+const T=(n,k,q,c,w,why,gl)=>Q(k,q,c,w,why,{n,gl});
+const B=(n,k,q,c,w,why)=>Q(k,q,c,w,why,{n,b:1});
+const F=(k,q,c,w,why)=>Q(k,q,c,w,why,{t:"case"});
+const TEST=[
+ T(1,"k2","What did Hashem tell Moshe to please ask the Bnai Yisrael to \"borrow\" from Mitzrayim?","כְּלֵי כֶסֶף וּכְלֵי זָהָב",[["silver vessels","True, but it is only half. The pasuk says gold too."],["only כְּלֵי כֶסֶף","Not only silver. The pasuk says gold too."],["clothing","They did ask for clothing later (12:35). This pasuk says silver and gold."]],"Vessels of silver AND vessels of gold."),
+ B(1,"k3","Why were the Bnei Yisrael not happy about this?","The Egyptians thought they were honest, and they were going to keep these vessels",[["The Egyptians thought they were thieves, and they were going to be put in jail","The Egyptians trusted them."],["The Egyptians wanted the vessels back, and they had already lost most of them","Nothing was lost. They were going to keep them."]],"They were trusted, but they would not give the vessels back."),
+ T(2,"k4","Why did Bnai Yisrael \"borrow\" things from the Egyptians?","Hashem was paying them back for their slavery",[["Hashem wanted them to have a celebration","It was not for a party. It was pay for their work."],["The Egyptians had \"borrowed them\" from the Yidden","The vessels belonged to the Egyptians."],["They were planning on giving it back","They were going to keep the vessels."]],"It was pay for all the years of slave work."),
+ B(2,"k5","During which makkah did we prove to the Mitzrim how honest we are?","Choshech: we saw their treasures and took nothing",[["Makkas Bechoros: we stayed at home all that night","They stayed in because of the destroyer."],["The first makkah: we gave the Mitzrim our cups","That is not how they showed they were honest."]],"In the dark we could have taken anything."),
+ T(3,"k6","Moshe told Pharaoh that Makkas Bechoros would happen","at about midnight",[["exactly at midnight","That is when it HAPPENED. But Moshe SAID \"about\"."],["a half hour before midnight","Moshe did not give a time like that."],["15 minutes after midnight","Moshe did not give a time like that."]],"כַּחֲצֹת: at ABOUT midnight."),
+ B(3,"k6","Why did Moshe say it this way? Because maybe Pharaoh's stargazers would make a mistake and say","\"Moshe is a liar!\"",[["\"Moshe is a king!\"","They would not call him that because of a mistake."],["\"Moshe is asleep!\"","The mistake would be about the TIME he said."]],"They would blame Moshe for their own mistake."),
+ T(4,"k8","Why did the firstborn of the maid servants (בְּכוֹר הַשִּׁפְחָה) die?",["they had Jewish slaves","they were happy at the suffering of the בְּנֵי יִשְׂרָאֵל"],[["they spoke lashon hara","Rashi does not say that."],["they worshiped idols","Rashi does not say that about them."]],"Rashi gives both reasons.","Lashon hara = saying bad things about people."),
+ T(5,"k9","Why did the firstborn of the captives die?","they would say, \"Our god is taking revenge for us\"",[["they made fun of us","Rashi does not say that."],["they enslaved us","Rashi says that about a different group."],["they were happy at our suffering","Rashi says this later, on pasuk 12:29. Here, on 11:5, he gives a different reason: what they would SAY."]],"So that nobody would think a captive's god did it."),
+ T(6,"k10","Why did the firstborn animals (בְּכוֹר בְּהֵמָה) die?","They were worshiped as idols",[["They bit and gored the בְּנֵי יִשְׂרָאֵל","Rashi does not say that they hurt us."],["They were happy at the suffering of the Jews","An animal doesn't laugh at anyone."],["They were stolen from בְּנֵי יִשְׂרָאֵל","Rashi does not say that."]],"The Mitzrim prayed to animals.","Gored = pushed with its horns."),
+ B(6,"k11","Fill in the blank: וּלְכֹל בְּנֵי יִשְׂרָאֵל לֹא יֶחֱרַץ ____ לְשֹׁנוֹ","כֶּלֶב",[["בְּכוֹר","That means firstborn."],["כֶּסֶף","That means silver."]],"That is the missing word in pasuk 11:7."),
+ B(6,"k11","When should you say this pasuk?","When a dog barks at you or threatens you",[["When you see the new moon in the sky","The new moon is about Rosh Chodesh."],["When you sit down to eat the matzah","It is about a dog, not about the meal."]],"It is the pasuk about the quiet dogs."),
+ B(6,"k12","What was this animal (the dog) given as a reward?","The meat of a treifa animal",[["The meat of the Korban Pesach","Bnei Yisrael ate the Korban Pesach."],["The matzah that was left over","The Torah says meat."]],"\"To the dog you shall throw it.\""),
+ T(7,"k13","Moshe told Pharaoh, \"all your servants\" will bow down to me and tell us to leave. Who were these servants really?","Pharaoh himself",[["Bilaam and Yisro","They are not in this pasuk."],["The head wine server and head baker","They are from the story of Yosef."],["Pharaoh's stargazers","They are in the story of \"about midnight\"."]],"Pharaoh himself came down at night.","Bilaam and Yisro = two men. The Midrash says they once gave Pharaoh advice."),
+ B(7,"k13","Why did Moshe say it this way?","Out of respect for the king",[["Out of fear of the king","Moshe was not afraid. He was polite."],["To hide it from the king","He said it to the king himself."]],"Kavod malchus: respect for a king."),
+ T(8,"k14","What commandment was the first given to all of Klal Yisrael?","רֹאשׁ חֹדֶשׁ",[["Believing in Hashem","That is not the one given in our perek."],["בְּרִית מִילָה","That was not given to the whole nation at first."],["Having children","That was not given to the whole nation at first."]],"Rosh Chodesh: the first mitzvah for ALL of us.","Commandment = mitzvah."),
+ B(8,"k15","Which one of these mitzvos comes first in the Torah?","Having children",[["Bris milah","Another one comes before it."],["Rosh Chodesh","That is the first for all Klal Yisrael, but not first in the Torah."]],"Pru urvu: having children."),
+ B(8,"k15","Who was the mitzvah of having children given to originally (first)?","Adam and Chava",[["Avraham and Sarah","They lived much later."],["Moshe and Aharon","They got the mitzvah of Rosh Chodesh."]],"Adam and Chava, the first people."),
+ B(8,"k16","Which one of these mitzvos comes second in the Torah?","Bris milah",[["Having children","That is first in the Torah."],["Rosh Chodesh","That comes later, in Mitzrayim."]],"Bris milah was given to Avraham."),
+ T(9,"k17","The word הַזֶּה in a pasuk means \"pointing.\" In the pasuk הַחֹדֶשׁ הַזֶּה לָכֶם רֹאשׁ חֳדָשִׁים who is pointing at the moon?","Hashem",[["Moshe","Moshe was the one who LOOKED."],["Aharon","He was not the one who showed the moon."],["Pinchas","He is not in this story."]],"Hashem was the One pointing.","רֹאשׁ חֳדָשִׁים = the first of the months. Pinchas = Aharon's grandson."),
+ B(9,"k17","Why was He pointing?","To show Moshe what the new moon looks like",[["To show Moshe which way to leave Mitzrayim","It was about the moon, not about the road."],["To show Moshe how many stars there are","It was about the new moon, not the stars."]],"The new moon is thin and hard to know."),
+ B(9,"k17","What time of day was it?","Near sunset",[["Near sunrise","Not the morning. The day was ending."],["At midnight","Hashem spoke to Moshe in the daytime."]],"Still day, but almost time for the moon."),
+ T(10,"k18","Where was the first commandment given to Moshe Rabeinu?","outside the city",[["inside the city","The city was full of idols."],["in Goshen","Rashi says: outside the city."],["In Yerushalayim","They were still in Mitzrayim."]],"The city was full of idols.","Goshen = the part of Mitzrayim where the Yidden lived."),
+ B(10,"k18","How do you know this? It's a kal v'chomer from when Moshe ____ outside the city.","davened (prayed)",[["slept (at night)","The kal v'chomer is from something he said to Hashem."],["walked (to Pharaoh)","The kal v'chomer is from something he said to Hashem."]],"If he left the city to daven, surely Hashem spoke to him outside."),
+ T(11,"k19","Which month is considered THE FIRST month?","נִיסָן",[["אֱלוּל","Elul is number 6."],["תִּשְׁרֵי","Rosh Hashanah is in Tishrei, but here we count months from another one."],["אֲדָר","Adar is the last one before Nisan."]],"Nisan is number 1.","נִיסָן = Nisan, אֱלוּל = Elul, תִּשְׁרֵי = Tishrei, אֲדָר = Adar."),
+ B(11,"k19","Which month would be the 7th month?","Tishrei",[["Tammuz","Tammuz is number 4."],["Nisan","Nisan is number 1."]],"Count from Nisan: Tishrei is 7."),
+ T(12,"k20","The year of יְצִיאַת מִצְרַיִם, on which day was the Korban Pesach taken?","10 נִיסָן",[["14 נִיסָן","On that day something else was done with the lamb."],["14 תִּשְׁרֵי","It was in Nisan, not in Tishrei."],["11 נִיסָן","One day too late."]],"Take on the 10th of Nisan.","יְצִיאַת מִצְרַיִם = leaving Mitzrayim."),
+ B(12,"k21","What day of the week was this (the day they took the lamb)?","Shabbos",[["Friday","Think of the name Shabbos HaGadol."],["Sunday","Think of the name Shabbos HaGadol."]],"That is why we have Shabbos HaGadol."),
+ B(12,"k22","What Jewish year did we leave Mitzrayim?","2448",[["2484","The numbers are mixed up: 2, 4, 4, 8."],["2844","The numbers are mixed up: 2, 4, 4, 8."]],"2, 4, 4, 8: the 4 comes twice."),
+ B(12,"k23","What happened exactly 40 years after this date?","Bnei Yisrael crossed the Yarden",[["Bnei Yisrael took the first lamb","That was at the START of the 40 years."],["Moshe went to see Pharaoh again","That was before they left Mitzrayim."]],"They crossed the Yarden into Eretz Yisrael."),
+ T(13,"k24","If one lamb is not enough for one family, what should they do?","they take a second sheep",[["only the men get","The lamb is for the whole house."],["each person gets less","The pasuk says: a lamb for each house. Take another."],["only the children get","The lamb is for the whole house."]],"A lamb for each house: take another one."),
+ B(13,"k24","We learn this from the pasuk שֶׂה לְבֵית אָבֹת ____ . Which words are missing?","שֶׂה לַבָּיִת",[["שֶׂה תָמִים","That means a perfect lamb, with no mum."],["צְלִי אֵשׁ","That means roasted over fire."]],"A lamb for each house."),
+ T(14,"k25","What if one lamb would be too much meat for one family?","they would invite another family",[["they would burn the extra","There is a better plan BEFORE there is extra."],["they would bury the extra","The pasuk says to share it."],["they would give the extra to the poor","That is kind, but the pasuk says to share with the neighbors."]],"He and his neighbor share."),
+ T(15,"k26","Which of these is NOT a law for a korban Pesach?","sheep but not a goat",[["no mum","This IS a law. The question asks what is NOT."],["less than a year old","This IS a law. The question asks what is NOT."],["male","This IS a law. The question asks what is NOT."]],"A goat is fine too!"),
+ B(15,"k27","How big is a 6 month old sheep?","Almost fully grown",[["Very small","At 6 months it is already big."],["Half grown","It is bigger than that."]],"Almost fully grown."),
+ T(16,"k28","Why did Hashem have them select the Korban Pesach earlier than usual that year?","they needed the extra zchus that week to leave Egypt",[["they needed to take extra time","It was not about being slow."],["it was the first time","True, but that is not the reason."],["they had so much love for the mitzvah","That is nice, but Rashi says that they needed mitzvos."]],"They needed more zchus.","Select = choose."),
+ B(16,"k29","What other mitzvah involving blood did they do that week?","Bris milah",[["Rosh Chodesh","There is no blood in that mitzvah."],["Eating maror","There is no blood in that mitzvah."]],"Korban Pesach and bris milah."),
+ B(16,"k30","Some men found it difficult to do this second mitzvah. What did Hashem do?","He made the aroma of the Korban Pesach extra delicious",[["He made the night of Makkas Bechoros longer for them","He did not change the night. He sent a wonderful smell."],["He let those men eat the korban with no bris milah","No: without a bris milah you can't eat it."]],"The smell spread all around, and they wanted to eat it."),
+ B(17,"k31","Fill in the blank: עַל הַמַּשְׁקוֹף וְעַל שְׁתֵּי הַ____","מְזוּזֹת",[["מַצּוֹת","Those are matzos, to eat."],["מִצְווֹת","Those are mitzvos."]],"The two mezuzos: the doorposts."),
+ T(18,"k35","How was the Korban Pesach cooked and eaten?","roasted",[["fried","The pasuk says roasted over fire."],["boiled","The pasuk tells us a different way."],["half raw","The pasuk tells us a different way."]],"צְלִי אֵשׁ: roasted over fire.","Fried = cooked in hot oil."),
+ B(18,"k36","Why is this (roasting) the way a rich man would eat meat?","It tastes good, but it shrinks the meat",[["It takes no time, and it needs no fire","Roasting is right over the fire."],["It makes more meat, and it is very soft","Roasting makes the meat smaller."]],"A rich man doesn't mind having less meat."),
+ B(18,"k37","How quickly should the Korban Pesach be eaten?","fast",[["slow","The pasuk says in a hurry."],["medium","The pasuk says in a hurry."],["however you want","The pasuk tells us how: in a hurry."]],"בְּחִפָּזוֹן: in a hurry."),
+ T(19,["k35","k37"],"How should the Korban Pesach NOT be eaten?",["slowly","raw","boiled"],[["with matzos and maror","That IS how to eat it. The question asks how NOT."]],"Three ways that are not allowed."),
+ T(20,"k38","What is the name of the aveira of leaving over some of the Korban Pesach?","Nosar",[["No sir","It only sounds like it."],["Noisier","It only sounds like it."],["Mosar","Almost! It starts with N."]],"Nosar means left over."),
+ B(20,"k39","What should be done to korban Pesach left over to the next morning?","It is burned",[["It is buried","The pasuk says: burn it in fire."],["It is eaten fast","It may not be eaten any more."]],"Burned. (Rashi: not on Yom Tov itself, but on the next day.)"),
+ B(20,"k40","How should you be dressed while eating the קָרְבַּן פֶּסַח?","Loins girded, shoes on your feet, and a staff in your hand",[["Shabbos clothes, bare feet, and a cup in your hand","They were dressed for a trip."],["Coat off, shoes by the door, and a staff on the wall","The shoes and staff must be ON you."]],"Ready to go!"),
+ B(20,"k41","What do some Sefardim do on Pesach night because of this pasuk?","Walk around the house with their matzah on their backs",[["Stand around the table with their shoes in their hands","The custom is about matzah."],["Sleep outside the house with their matzah in a bag","They stay in the house."]],"They act out leaving Mitzrayim, with a belt, shoes and a staff."),
+ T(21,"k42","What does וּפָסַחְתִּי mean?",["and I will have pity","and I will pass over"],[["and I will strike","That is what happened to the Mitzrim."],["and I will pass through","That is a different word, in the pasuk before (12:12), about Mitzrayim."]],"Rashi gives both meanings: pass over, and have pity."),
+ T(22,"k43","What can you do on Yom Tov that you can't do on Shabbos?","cook a cholent",[["build a table","Not allowed on Shabbos, and not on Yom Tov."],["write a sefer","Not allowed on Shabbos, and not on Yom Tov."],["praise Hashem","You can do that on BOTH days."]],"Cooking food for that day is allowed on Yom Tov.","Cholent = a hot stew. Sefer = a holy book."),
+ T(23,"k44","Which son from the Hagadah is in the pasuk \"What does this avoda mean TO YOU?\" מָה הָעֲבֹדָה הַזֹּאת לָכֶם","רָשָׁע",[["doesn't know how to ask","This son DID ask."],["חָכָם","The wise son asks about all the laws."],["תָּם","The simple son just asks: \"What is this?\""]],"That is the rasha, the wicked son.","Hagadah = the Haggadah, the book of the Seder."),
+ B(23,"k44","How do you know this pasuk means this son?","He says \"to you\" and not \"to us\", leaving himself out",[["He says \"what is this\" and nothing more than that","That is how the tam asks."],["He says it out loud and wakes up the other sons","The pasuk tells us his words, not how loud."]],"He leaves himself out."),
+ T(24,"k33","What was to be used to paint the blood on the houses?","a bundle of hyssop",[["a paint brush","The pasuk says hyssop."],["willow branches","We use willow on Sukkos, not here."],["הֲדַסִּים","We use them on Sukkos, not here."]],"אֲגֻדַּת אֵזוֹב: a bundle of hyssop.","הֲדַסִּים = myrtle branches, for Sukkos."),
+ B(24,"k33","How many (stalks of hyssop) were there?","3",[["1","One is not a bundle."],["7","Rashi says fewer."]],"A bundle is 3."),
+ T(25,"k34","Why were the Bnei Yisrael not allowed to go out the night of Yetzias Mitzrayim?","there was a destructive angel outside",[["really they were allowed, except for the wicked ones","Nobody was allowed. The destroyer does not check who is good."],["they had to get a good night's sleep for leaving Egypt the next day","They stayed in because of the danger."],["they should stay in to look at the blood on the doorposts and lintel","The blood was a sign. The danger was outside."]],"The destroyer was outside.","Yetzias Mitzrayim = leaving Mitzrayim."),
+];
+/* new cases that appear only in the test: up to 7 of 10 each time */
+const FX=[
+ F("k6","A stargazer's clock is wrong. If Moshe had said \"EXACTLY at midnight\", what might he shout?","\"Moshe is a liar!\"",[["\"My clock is wrong!\"","He does not know that his clock is wrong."],["\"Our god took revenge!\"","That is what the captives might say."]],"That's why Moshe said ABOUT."),
+ F("k26","Which animal can be the Korban Pesach?","A healthy male goat, 8 months old",[["A healthy female lamb, 8 months old","It must be a male."],["A healthy male sheep, 2 years old","It must be in its first year."]],"Male, first year, no mum. A goat is fine."),
+ F("k31","A man put blood only on the beam on top of his door. What is missing?","The two doorposts",[["The four walls","The pasuk does not say walls."],["The front step","The pasuk does not say that."]],"The lintel and the two doorposts."),
+ F(["k35","k37"],"Someone puts the lamb into a pot of hot water. \"We'll eat it fast!\" he says. Is it OK?","No, it has to be roasted",[["Yes, because it is eaten fast","How you cook it matters too."],["No, it has to be half raw","The pasuk tells us a different way."]],"Not boiled in water, only roasted over fire."),
+ F("k40","Who is dressed right for the Pesach meal in Mitzrayim?","Belt on, shoes on, staff in hand",[["Belt on, shoes off, staff in hand","The shoes must be on."],["Belt off, shoes on, staff in hand","The belt must be tied."]],"Belt, shoes, staff."),
+ F("k19","A friend says, \"Our pasuk makes Tishrei month number 1.\" Is he right?","No, Nisan is number 1",[["Yes, and Nisan is number 7","It is the other way around."],["No, Elul is number 1","Elul is a later month, just before Tishrei."]],"Nisan 1, Tishrei 7."),
+ F("k44","Who leaves himself out, like the rasha?","\"Why do you do all this?\"",[["\"Why do we do all this?\"","He says WE, so he is part of it."],["\"May I ask a question too?\"","He wants to join in."]],"\"You\", and not \"we\"."),
+ F("k13","You want to say something hard to your principal. How do you do it like Moshe did?","Say it with respect, even if you are angry",[["Say nothing at all, because he is a principal","Moshe did speak to Pharaoh."],["Shout it, because now you are very angry","Moshe was angry, and he was still polite."]],"Moshe gave respect to a king."),
+ F("k25","A husband and wife live alone. One lamb is enough for 10 people. What is the plan?","Invite the family next door",[["Bring a second lamb home","One is already too much."],["Burn half of it that night","Good food does not need to be burned."]],"Too much meat: share with the neighbors."),
+ F("k20","Today is the 12th of Nisan, that year in Mitzrayim. Where is the lamb?","At home, waiting for the 14th",[["At the market, not taken yet","By the 12th they had it already."],["On the table, already roasted","It was not slaughtered yet."]],"Taken already, but not slaughtered yet."),
+];
+
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg></figure>`);
+const T_=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${o.s||18}" font-weight="${o.w||800}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const R_=(x,y,w,h,f,st,rx=10)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const SHEEP=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" stroke="var(--ink)" stroke-width="2.5"><path d="M-14,16v20M-4,18v18M10,18v18M20,16v20" fill="none"/><path d="M-26,4q-8,-14 6,-18q4,-14 20,-9q14,-9 22,3q16,2 11,17q3,14 -13,15q-10,8 -21,2q-19,6 -25,-10z" fill="#fff"/><ellipse cx="40" cy="-6" rx="12" ry="9" fill="#26364f"/><circle cx="43" cy="-8" r="1.6" fill="#fff" stroke="none"/></g>`;
+const HOUSE=(x,y,l)=>`<path d="M${x-8},${y} L${x+40},${y-34} L${x+88},${y} Z" fill="#b9503f" stroke="#1f3558" stroke-width="2.5"/>`+R_(x,y,80,60,"#fdf6e6","#1f3558",0)+R_(x+28,y+22,24,38,"#8a5a12","#1f3558",0)+(l?T_(x+40,y+82,l,{s:16}):"");
+/* the doorway: blood on the parts in p; inside = seen from inside the room; fam = people inside */
+const DOOR=(p=[],o={})=>{const red="#c5352b",w="#b98a52";const has=k=>p.includes(k);
+  return svg("0 0 360 300",R_(0,0,360,300,o.inside?"#f7e3bd":"#1d2b40","none",14)+
+   (o.inside?T_(180,26,"INSIDE the house",{c:"#2b2140",s:18}):T_(180,26,"🌙 the doorway",{c:"#fff",s:18}))+
+   R_(118,82,124,190,o.inside?"#1d2b40":"#7a4d18","#1f3558",2)+(o.inside?T_(180,150,"✨",{s:34}):`<circle cx="222" cy="180" r="5" fill="#f0c04a"/>`)+
+   R_(96,48,168,30,has("top")?red:w,"#1f3558",3)+R_(92,82,24,190,has("sides")?red:w,"#1f3558",3)+R_(244,82,24,190,has("sides")?red:w,"#1f3558",3)+
+   (o.nolabel?"":T_(180,69,"LINTEL: mashkof",{c:"#fff",s:17})+T_(46,150,"door-",{c:o.inside?"#2b2140":"#fff",s:17})+T_(46,170,"post",{c:o.inside?"#2b2140":"#fff",s:17})+T_(315,150,"door-",{c:o.inside?"#2b2140":"#fff",s:17})+T_(315,170,"post",{c:o.inside?"#2b2140":"#fff",s:17}))+
+   (o.fam?T_(46,255,"👨‍👩‍👦",{s:44}):"")+T_(180,293,"",{}),
+   "A doorway with a lintel on top and two doorposts"+(p.length?", with blood on them":""))};
+const DIA={
+ staff:(n=0,hot)=>{let b=`<path d="M22,96 Q40,58 70,74 L340,74" stroke="#a56c2c" stroke-width="20" fill="none" stroke-linecap="round"/>`;
+  for(let i=0;i<8;i++){const x=92+i*32,on=i<n;b+=`<path d="M${x-7},62 L${x},80 L${x+7},62 Z" fill="${on?"#ffc94d":"#2b1a06"}" ${hot===i+1?'stroke="#c5352b" stroke-width="4"':on?'stroke="#2b1a06" stroke-width="1.5"':""}/>`+T_(x,112,String(i+1),{s:hot===i+1?25:17,c:hot===i+1?"var(--bad)":on?"var(--ink)":"var(--muted)"})}
+  return svg("0 40 360 82",b,`A walking stick with 8 notches, ${n} collected`)},
+ vessels:()=>svg("22 0 360 170",`<path d="M70,30h36q-6,18 8,38q12,44 -8,64h-36q-20,-20 -8,-64q14,-20 8,-38z" fill="#c9d1dc" stroke="#1f3558" stroke-width="3"/><path d="M130,70h62q0,38 -24,40v22h-14v-22q-24,-2 -24,-40z" fill="#c9d1dc" stroke="#1f3558" stroke-width="3"/><path d="M222,30h36q-6,18 8,38q12,44 -8,64h-36q-20,-20 -8,-64q14,-20 8,-38z" fill="#e8b83c" stroke="#1f3558" stroke-width="3"/><path d="M282,70h62q0,38 -24,40v22h-14v-22q-24,-2 -24,-40z" fill="#e8b83c" stroke="#1f3558" stroke-width="3"/>`+T_(120,158,"silver: kesef")+T_(278,158,"gold: zahav"),"Silver vessels and gold vessels"),
+ moon:()=>svg("0 0 360 210",R_(0,0,360,210,"#2b3a63","none",14)+`<rect x="0" y="120" width="360" height="50" fill="#e08a4b" opacity=".75"/><rect x="0" y="160" width="360" height="50" fill="#6e5a37"/><path transform="translate(234,58) rotate(35)" d="M0,-32A32,32 0 0 1 0,32A34,34 0 0 0 0,-32Z" fill="#ffe9a8"/>`+T_(90,176,"🧔",{s:54})+`<path d="M168,36 L222,48" stroke="#ffe9a8" stroke-width="4" stroke-dasharray="8 7"/><path d="M230,50l-15,-11l-3,15z" fill="#ffe9a8"/>`+T_(100,40,"\"Like THIS!\"",{c:"#fff",s:21})+T_(270,195,"Moshe looks",{c:"#fff",s:17}),"A thin new moon near sunset, and Moshe looking at it"),
+ months:()=>{const m=["Nisan","Iyar","Sivan","Tammuz","Av","Elul","Tishrei"];let b="";m.forEach((x,i)=>{const c=i%4,r=i/4|0,X=6+c*88+(r?44:0),Y=8+r*86;b+=R_(X,Y,82,76,i===0?"var(--good-soft)":i===6?"var(--accent-soft)":"var(--card)",i===0?"var(--good)":i===6?"var(--accent)":"var(--line)")+T_(X+41,Y+33,String(i+1),{s:26})+T_(X+41,Y+62,x,{s:17})});return svg("0 0 360 176",b,"Months from Nisan, number 1, to Tishrei, number 7")},
+ three:()=>svg("0 0 360 208",[["1","👶","Having","children","Adam and","Chava"],["2","✂️","Bris","milah","Avraham",""],["🌒","👨‍👩‍👧‍👦","Rosh","Chodesh","ALL","of us"]].map((a,i)=>R_(4+i*120,6,112,196,i===2?"var(--good-soft)":"var(--card)",i===2?"var(--good)":"var(--line)")+T_(60+i*120,40,a[0],{s:26})+T_(60+i*120,84,a[1],{s:32})+T_(60+i*120,116,a[2])+T_(60+i*120,138,a[3])+T_(60+i*120,168,a[4],{c:"var(--accent)"})+T_(60+i*120,188,a[5],{c:"var(--accent)"})).join(""),"First in the Torah: having children, to Adam and Chava. Second: bris milah, to Avraham. First for all of Klal Yisrael: Rosh Chodesh"),
+ cal:()=>{let b=T_(180,24,"Nisan נִיסָן",{s:20});for(let d=10;d<=14;d++){const X=6+(d-10)*70,h=d===10||d===14;b+=R_(X,38,66,64,h?(d===10?"var(--good-soft)":"var(--bad-soft)"):"var(--card)",h?(d===10?"var(--good)":"var(--bad)"):"var(--line)")+T_(X+33,80,String(d),{s:28})}b+=T_(39,130,"TAKE")+SHEEP(36,162,.8)+T_(354,130,"SLAUGHTER",{s:17,a:"end"})+T_(200,170,"keep it at home →",{s:17,c:"var(--muted)"});return svg("0 0 360 198",b,"Calendar: 10 Nisan take the lamb, 14 Nisan slaughter it")},
+ door:(p)=>DOOR(p||[]),
+ inside:()=>DOOR(["top","sides"],{inside:1,fam:1}),
+ hyssop:()=>svg("0 0 360 190",[-26,0,26].map((d,i)=>`<path d="M${120+d*.2},176 L${120+d*1.6},34" stroke="#3e7d45" stroke-width="6" stroke-linecap="round"/>`+[0,1,2,3].map(k=>`<ellipse cx="${120+d*(.75+k*.24)-8}" cy="${112-k*22}" rx="10" ry="5" fill="#4f9a58" transform="rotate(30 ${120+d*(.75+k*.24)-8} ${112-k*22})"/><ellipse cx="${120+d*(.75+k*.24)+8}" cy="${106-k*22}" rx="10" ry="5" fill="#4f9a58" transform="rotate(-30 ${120+d*(.75+k*.24)+8} ${106-k*22})"/>`).join("")+T_(120+d*1.9,24,String(i+1),{s:19})).join("")+R_(108,134,26,14,"#d8b26a","#7a4d18",4)+T_(270,60,"3 stalks,",{s:20})+T_(270,84,"tied together",{s:20})+`<ellipse cx="270" cy="142" rx="58" ry="20" fill="#8a5a12"/><ellipse cx="270" cy="138" rx="46" ry="13" fill="#c5352b"/>`+T_(270,184,"dip!",{s:18}),"Three stalks of hyssop tied together, next to a bowl"),
+ plate:()=>svg("0 0 360 160",`<ellipse cx="180" cy="90" rx="172" ry="62" fill="var(--card)" stroke="var(--line)" stroke-width="4"/>`+T_(84,88,"🍖",{s:46})+`<rect x="146" y="58" width="68" height="52" rx="7" fill="#e6c88c" stroke="#8a6a2e" stroke-width="3"/>`+[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${157+c*15}" cy="${70+r*14}" r="2" fill="#8a6a2e"/>`).join("")).join("")+T_(278,88,"🥬",{s:46})+T_(84,122,"roasted")+T_(180,134,"matzah")+T_(278,122,"maror"),"A plate with roasted meat, matzah and maror"),
+ river:()=>svg("0 0 360 190",R_(0,0,360,190,"#bfe3f7","none",14)+`<path d="M0,84 Q60,50 120,78 T240,70 T360,80 V190 H0Z" fill="#7fb56b"/><path d="M130,190 L160,96 L206,96 L240,190Z" fill="#e6cf97"/><path d="M0,190 V120 Q70,96 160,98 L130,190Z" fill="#2b6da8"/><path d="M360,190 V120 Q300,98 206,98 L240,190Z" fill="#2b6da8"/>`+T_(184,164,"🚶🚶‍♀️🚶",{s:19})+T_(70,150,"Yarden",{c:"#fff",s:19})+T_(298,150,"Yarden",{c:"#fff",s:19})+T_(180,40,"Eretz Yisrael",{c:"#1f3558",s:21}),"The people cross the Yarden on dry ground"),
+};
+const pic=p=>typeof p==="string"?`<div class="emo" aria-hidden="true">${p}</div>`:DIA[p.d](p.a,p.h);
+
+/* ===== engine (Bo Test Quest, 2026-12-27) =====
+   One try per question. A miss explains THAT wrong answer, and the question comes back at the end of the station in a new order.
+   Stars count first tries only. Everything is saved, so a station or a test part can be continued later. */
+const app=document.getElementById("app"),$=id=>document.getElementById(id);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/____/g,"\u0001").replace(/[\u0590-\u05FF](?:[\u0590-\u05FF\s\u0001]*[\u0590-\u05FF\u0001])?/g,m=>`<bdi class="hb" lang="he" dir="rtl">${m}</bdi>`).replace(/\u0001/g,'<span class="blank" role="img" aria-label="blank"></span>');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"],pr=()=>QUIET?"Right.":PRAISE[Math.random()*PRAISE.length|0];
+/* no cheering next to the deaths of Makkas Bechoros */
+let QUIET=false;const SAD=["k7","k8","k9","k10"];
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let stars=load("botest-stars",{}),st=load("botest-state",{});st.pos=st.pos||{};st.rev=st.rev||{};
+/* saved places belong to one version of the content */
+const VER=ST.map(s=>s.steps.length).join("-")+"/"+TEST.length+"/"+FX.length+"/2";if(st.v!==VER){st.pos={};delete st.test;delete st.fix;st.v=VER}st.lp=st.lp||{};
+const save=()=>{store("botest-stars",stars);store("botest-state",st)};
+const calm=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+/* a fast second tap must not land on the next screen */
+let GUARD=320,T0=-1e9;const drawn=()=>{T0=performance.now()};
+document.addEventListener("click",e=>{if(performance.now()-T0<GUARD&&e.target.closest("#app button")){e.stopPropagation();e.preventDefault()}},true);
+/* the phone's Back button goes to the map */
+let away=false;const leave=()=>{if(!away){away=true;try{history.pushState({q:1},"")}catch(e){}}};addEventListener("popstate",()=>{away=false;home()});
+const toTop=()=>{drawn();window.scrollTo({top:0,behavior:"auto"})};
+const focusHead=()=>{const h=app.querySelector("[data-h]");if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
+const LV={};ST.forEach(s=>LV[s.id]=s);
+const starsFor=(ok,n)=>{const p=n?ok/n:1;return p>=.9?3:p>=.7?2:1};
+/* read aloud (English; Hebrew words are skipped) */
+let VOICE=null;const pickV=()=>{const v=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(x=>/^en(-|_)US/i.test(x.lang));VOICE=v.find(x=>/natural|premium|enhanced|samantha|aria|jenny/i.test(x.name))||v[0]||null};
+if(window.speechSynthesis){pickV();speechSynthesis.onvoiceschanged=pickV}
+const speak=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/[\u0590-\u05FF]+/g," ").replace(/____/g," blank ").replace(/["()]/g,"").replace(/\s+/g," "));u.lang="en-US";u.rate=.88;if(VOICE)u.voice=VOICE;speechSynthesis.speak(u)};
+const hush=()=>{if(window.speechSynthesis)speechSynthesis.cancel()};
+const say=(t,l)=>`<button class="saybtn" data-say="${esc(t)}" aria-label="${l||"Read aloud"}">🔊</button>`;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-say]");if(b)speak(b.dataset.say)});
+
+/* review after 1, 3 and 7 days */
+const DAY=864e5,GAPS=[1,3,7],dayNo=()=>{const d=new Date(Date.now());return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/DAY)};
+const due=()=>ST.filter(s=>{const r=st.rev[s.id];return r&&r.s<3&&dayNo()-r.d>=GAPS[r.s]});
+
+const isDone=s=>!!stars[s.id];
+const nextSt=()=>ST.find(s=>!isDone(s));
+function home(){hush();QUIET=false;toTop();const got=ST.filter(s=>s.id!=="s0"&&isDone(s)).length,nx=nextSt(),dv=due(),t=st.test;
+  app.innerHTML=`<header class="hero"><h1 data-h>Bo Test Quest</h1><p>Shemos 11 to 12:28, for Rabbi Morris's test</p></header>
+  <div class="panel">${DIA.staff(got)}<p class="say">${got===8?"All 8 notches! You know Chanan's secret.":got?`You collected ${got} of 8 notches.`:"Chanan's stick has 8 notches. One of them hides today's date."}</p>
+  ${nx?`<button class="btn" id="cont">${st.pos[nx.id]?"Continue":"Go"}: ${esc(nx.name)} →</button>`:`<button class="btn" id="cont">Take the test 🏆</button>`}</div>
+  ${dv.length?`<button class="station due" id="rev"><div class="ico">🔁</div><div class="txt"><h2>Time to review!</h2><small>A few quick questions, so it stays in your head.</small></div></button>`:""}
+  <div class="stations">${ST.map((s,i)=>`<button class="station${s===nx?" now":""}" data-s="${s.id}"><div class="ico" aria-hidden="true">${s.ico}</div><div class="txt"><h2>${esc(s.name)}</h2><small>${esc(s.sub)}${st.pos[s.id]&&!isDone(s)?" · not finished yet":""}</small></div><span class="stars" aria-label="${stars[s.id]||0} of 3 stars">${starStr(stars[s.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico" aria-hidden="true">🏆</div><div class="txt"><h2>The test: cross the river</h2><small>${t?`Part ${t.p+1} of ${t.parts.length} is waiting for you`:"Rabbi Morris's questions and bonuses, plus new cases. In short parts!"}</small></div><span class="stars" aria-label="${stars.test||0} of 3 stars">${starStr(stars.test||0)}</span></button></div>`;
+  app.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>openSt(b.dataset.s));
+  $("cont").onclick=()=>nx?openSt(nx.id):testHome();$("final").onclick=testHome;if($("rev"))$("rev").onclick=review}
+
+/* ---- station ---- */
+const expand=s=>s.steps.map((_,i)=>String(i));
+function openSt(id){leave();const s=LV[id];if(!st.pos[id]){st.pos[id]={q:expand(s),i:0,ok:0,n:0};save()}run(s)}
+const isRetry=c=>c.endsWith("r");
+function run(s){const P=st.pos[s.id];if(P.i>=P.q.length)return finish(s);hush();toTop();
+  const code=P.q[P.i],rt=isRetry(code),[a,b]=code.replace("r","").split("."),x=s.steps[+a];
+  const go=()=>{P.i++;save();run(s)};
+  const again=c=>{c+="r";if(P.q.filter(z=>z===c).length>1)return;
+    if(P.i===P.q.length-1){const o=shuffle(s.steps.map((z,k)=>z.y==="q"&&k!==+a?k+"r":0).filter(z=>z&&!P.q.includes(z)))[0];if(o)P.q.push(o)}P.q.push(c)};
+  P.m=P.m||{};const mem={get:()=>P.m[code]||0,add:()=>{P.m[code]=(P.m[code]||0)+1;save()}};
+  const score=ok=>{if(!rt){P.n++;if(ok)P.ok++}if(!ok&&"qso".includes(x.y))again(code.replace("r",""));P.i++;save()};
+  const scoreAll=r=>{r.forEach((ok,j)=>{P.n++;if(ok)P.ok++;else again(a+"."+j)});P.i++;save()};
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${s.ico} ${P.i+1} / ${P.q.length}</span></div><div class="bar" aria-hidden="true"><i style="width:${P.i/P.q.length*100}%"></i></div><div class="panel" id="pn"></div>`;
+  $("back").onclick=home;const pn=$("pn");
+  if(x.y==="c")return card(pn,s,x,P,go);
+  const nxt=()=>{run(s)};
+  if(x.y==="q")ask(pn,x,rt?"🔁 Second chance!":x.t==="case"?"🧠 New case":x.t==="why"?"💭 Why?":"Quick question",ok=>score(ok),nxt,code.replace("r",""));
+  if(x.y==="s")b===undefined?board(pn,x,scoreAll,nxt):sortOne(pn,x,x.items[+b],rt,score,nxt);
+  if(x.y==="o")order(pn,x,score,nxt,mem);
+  if(x.y==="door")door(pn,score,nxt,mem);
+  if(x.y==="notch")notch(pn,score,nxt,mem);
+  focusHead()}
+
+function card(pn,s,c,P,go){
+  pn.innerHTML=`<div class="picbox">${pic(c.pic)}</div><div class="wr"><h2 data-h>${hw(c.w)}</h2>${say(c.w+". "+c.s+" "+(c.ex||""),"Read this card aloud")}</div>
+  ${c.he?`<p class="hbig" lang="he" dir="rtl">${c.he}</p>`:""}<p class="say">${hw(c.s)}</p>${c.ex?`<p class="ex">💡 ${hw(c.ex)}</p>`:""}<p class="src">From: ${esc(c.src)}</p>
+  <div class="row"><button class="btn soft" id="prev" ${P.i===0||P.q[P.i-1].includes(".")||s.steps[+P.q[P.i-1]].y!=="c"?'style="visibility:hidden"':""}>← Back</button><button class="btn" id="next">Next →</button></div>`;
+  $("prev").onclick=()=>{P.i--;save();run(s)};$("next").onclick=go;focusHead()}
+
+const hint=t=>{const f=$("fb");f.className="fb no";f.textContent=t;f.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"})};
+const mark=(b,s)=>b.insertAdjacentHTML("afterbegin",`<b class="l" aria-hidden="true">${s}</b>`);
+/* where the right answers were last time, so they move */
+function mix(n,right,key){let o,t=0;do{o=shuffle([...Array(n).keys()])}while(right===1&&st.lp[key]===o.indexOf(0)&&t++<30);st.lp[key]=o.indexOf(0);return o}
+const btnNext=l=>`<p class="fb" id="fb" role="status"></p><button class="btn" id="go" hidden>${l||"Next →"}</button>`;
+const fb=(ok,h)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=h;const g=$("go");g.hidden=false;g.focus({preventScroll:true});g.scrollIntoView({block:"nearest",behavior:calm()?"auto":"smooth"})};
+
+function ask(pn,q,tag,onDone,next,key){const opts=[...q.c,...q.w.map(w=>w[0])],m=q.c.length>1,o=mix(opts.length,q.c.length,key||q.q);
+  pn.innerHTML=`<div class="tags"><span class="tag">${tag}</span>${m||q.multi?`<span class="tag m">Choose ALL the right answers</span>`:""}</div><div class="wr"><p class="q" data-h>${hw(q.q)}</p>${say(q.q+" "+o.map(i=>opts[i]).join(". "),"Read the question aloud")}</div>
+  <div class="opts">${o.map((i,k)=>`<button class="opt" data-i="${i}" ${m?'aria-pressed="false"':""}><span class="l">${m?"☐":"abcd"[k]}</span><span>${hw(opts[i])}</span></button>`).join("")}</div>${q.gl?`<p class="src">📖 ${hw(q.gl)}</p>`:""}
+  ${m?`<button class="btn" id="chk" disabled>Check</button>`:""}${btnNext()}`;
+  const B=[...pn.querySelectorAll(".opt")],pick=new Set();let over=false;
+  const judge=()=>{over=true;const bad=[...pick].filter(i=>i>=q.c.length),ok=!bad.length&&pick.size===q.c.length;
+    B.forEach(b=>{const i=+b.dataset.i;b.disabled=true;if(i<q.c.length){b.classList.add("ok");b.querySelector(".l").textContent="✓"}else if(pick.has(i)){b.classList.add("no");b.querySelector(".l").textContent="✗"}});
+    if($("chk"))$("chk").hidden=true;$("go").onclick=next;onDone(ok);
+    QUIET=q.k.some(k=>SAD.includes(k));fb(ok,ok?`<b>${pr()}</b> ${hw(q.why)}`:`${bad.map(i=>`<span class="wn"><b>${hw(opts[i])}</b>: ${hw(q.w[i-q.c.length][1])}</span>`).join("")||`<span class="wn">Good start, but there are ${q.c.length} right answers here.</span>`}<span class="wn">✓ ${hw(q.why)}</span>`)};
+  B.forEach(b=>b.onclick=()=>{if(over)return;const i=+b.dataset.i;if(!m){pick.add(i);return judge()}
+    pick.has(i)?pick.delete(i):pick.add(i);const on=pick.has(i);b.classList.toggle("pick",on);b.setAttribute("aria-pressed",on);b.querySelector(".l").textContent=on?"☑":"☐";$("chk").disabled=!pick.size});
+  if(m)$("chk").onclick=judge;focusHead()}
+
+/* the sorting table: place every card, change your mind, then check them all together */
+function board(pn,x,done,next){const n=x.items.length,at=Array(n).fill(null),ord=shuffle(x.items.map((_,i)=>i));let sel=ord[0],over=false;
+  pn.innerHTML=`<div class="tags"><span class="tag">🗂️ Sort them all, then check</span></div><div class="wr"><p class="q" data-h>${hw(x.q)}</p>${say(x.q+" "+ord.map(i=>x.items[i][1]).join(". "),"Read aloud")}</div><p class="src" id="how">Tap a card, then tap its box. Tap a card in a box to take it out.</p><div class="tray" id="tray"></div><div class="boxes" id="boxes"></div><button class="btn" id="chk" disabled>Check</button>${btnNext()}`;
+  const chip=(i,z)=>{const it=x.items[i],r=over?(it[2]===at[i]?" ok":" no"):"";return `<button class="chip${i===sel&&!over?" pick":""}${r}" data-c="${i}" ${over?"disabled":""} aria-pressed="${i===sel}"><span aria-hidden="true">${over?(r===" ok"?"✓":"✗"):it[0]}</span><span>${hw(it[1])}</span></button>${over&&z?`<p class="cw">${hw(it[4])}</p>`:""}`};
+  const draw=f=>{$("tray").innerHTML=ord.filter(i=>at[i]===null).map(i=>chip(i)).join("");$("tray").hidden=!$("tray").innerHTML;
+    $("boxes").innerHTML=x.bins.map(b=>`<div class="box"><button class="boxh" data-b="${b[0]}" ${over||sel===null?"disabled":""}><span aria-hidden="true">${b[1]}</span> ${hw(b[2])}</button>${ord.filter(i=>at[i]===b[0]).map(i=>chip(i,1)).join("")}</div>`).join("");
+    $("chk").disabled=at.includes(null);
+    pn.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{if(over)return;const i=+c.dataset.c;at[i]=null;sel=i;draw(`[data-c="${i}"]`)});
+    pn.querySelectorAll(".boxh").forEach(h=>h.onclick=()=>{if(over||sel===null)return;at[sel]=h.dataset.b;const l=ord.find(i=>at[i]===null);sel=l===undefined?null:l;draw(sel===null?"#chk":`[data-b="${h.dataset.b}"]`)});
+    if(f){const e=pn.querySelector(f);if(e)e.focus({preventScroll:true})}};
+  $("chk").onclick=()=>{if(over||at.includes(null))return;over=true;draw();$("chk").hidden=true;$("how").hidden=true;const r=x.items.map((it,i)=>it[2]===at[i]),g=r.filter(Boolean).length;QUIET=x.items.some(i=>SAD.includes(i[3]));$("go").onclick=next;done(r);fb(g===n,g===n?`<b>${pr()}</b> All ${n} are in the right box.`:`${g} of ${n} are right. The others will come back later.`)};
+  draw();focusHead()}
+
+function sortOne(pn,x,it,rt,score,next){const [e,t,b,,why]=it;
+  pn.innerHTML=`<div class="tags"><span class="tag">${rt?"🔁 Second chance!":"🗂️ Sort it"}</span></div><div class="wr"><p class="q" data-h>${hw(x.q)}</p>${say(x.q+" "+t,"Read aloud")}</div><div class="big-item"><div class="emo" aria-hidden="true">${e}</div><b>${hw(t)}</b></div>
+  <div class="bins">${x.bins.map(z=>`<button class="bin" data-b="${z[0]}"><span aria-hidden="true">${z[1]}</span>${hw(z[2])}</button>`).join("")}</div>${btnNext()}`;
+  const B=[...pn.querySelectorAll(".bin")];B.forEach(z=>z.onclick=()=>{const ok=z.dataset.b===b;B.forEach(y=>{y.disabled=true;if(y.dataset.b===b)y.classList.add("ok")});if(!ok)z.classList.add("no");$("go").onclick=next;score(ok);QUIET=SAD.includes(it[3]);fb(ok,`<b>${ok?pr():"Not that one."}</b> ${hw(why)}`)})}
+
+function order(pn,x,score,next,mem){let n=0;const sh=shuffle(x.items.map((_,i)=>i));
+  pn.innerHTML=`<div class="tags"><span class="tag">🔗 Put it in order</span></div><div class="wr"><p class="q" data-h>${hw(x.q)}</p>${say(x.q,"Read aloud")}</div><ol class="seq" id="seq" aria-label="Your order"></ol><div class="opts">${sh.map(i=>`<button class="opt tile" data-i="${i}"><span class="l" aria-hidden="true">${x.items[i][0].replace("1️⃣","🌸")}</span><span>${hw(x.items[i][1])}</span></button>`).join("")}</div>${btnNext()}`;
+  const f=$("fb");pn.querySelectorAll(".tile").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===n){n++;b.hidden=true;$("seq").insertAdjacentHTML("beforeend",`<li>${hw(x.items[i][1])}</li>`);f.className="fb ok";f.textContent="Yes!";const nt=pn.querySelector(".tile:not([hidden])");if(nt)nt.focus({preventScroll:true});
+      if(n===x.items.length){$("go").onclick=next;score(mem.get()===0);fb(true,"🎉 "+hw(x.done))}}
+    else{mem.add();b.classList.add("no");setTimeout(()=>b.classList.remove("no"),500);hint(n?`Not yet. What comes right after "${x.items[n-1][1]}"?`:"Something else comes before that. Which is the very first?")}})}
+
+/* build the door: every choice changes the picture */
+function door(pn,score,next,mem){let k=0;const p=[];
+  const S_=[["What will you dip in the blood?",[["A bundle of hyssop",1],["A willow branch",0,"The pasuk says hyssop (eizov)."],["A paint brush",0,"The pasuk says hyssop (eizov)."]]],
+   ["How many stalks do you tie together?",[["1",0,"One stalk is not a bundle."],["3",1],["7",0,"Rashi says that fewer is enough for a bundle."]]],
+   ["First, reach UP. What do you touch?",[["The lintel, on top of the door",1],["The roof of the house",0,"Not the roof. The pasuk says the mashkof."],["The window",0,"Not the window. The pasuk says the mashkof."]],"top"],
+   ["Now the two sides. What do you touch?",[["The two walls",0,"Not the walls. The pasuk says the mezuzos."],["The two doorposts",1],["The two neighbors' doors",0,"Put it on the house where YOU eat the korban."]],"sides"],
+   ["It is night. Where does your family stay?",[["Outside, next to the door",0,"The destroyer is out there!"],["Inside, until morning",1],["In the street, with Moshe",0,"Nobody may go out until morning."]],"fam"]];
+  const draw=()=>{drawn();const [q,o,part]=S_[k];pn.innerHTML=`<div class="tags"><span class="tag">🚪 Get your house ready: ${k+1} / 5</span></div><div class="picbox">${DOOR(p,{nolabel:1})}</div><div class="wr"><p class="q" data-h>${q}</p>${say(q+" "+o.map(z=>z[0]).join(". "),"Read aloud")}</div><div class="opts">${shuffle(o).map(z=>`<button class="opt" data-t="${esc(z[0])}"><span>${z[0]}</span></button>`).join("")}</div>${btnNext("Now turn the door around →")}`;
+   pn.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const z=o.find(y=>y[0]===b.dataset.t);if(z[1]){if(part&&part!=="fam")p.push(part);k++;if(k<S_.length)return draw();
+       pn.querySelector(".picbox").innerHTML=DOOR(p,{nolabel:1});pn.querySelectorAll(".opt").forEach(y=>y.disabled=true);b.classList.add("ok");$("go").onclick=next;score(mem.get()===0);fb(true,"🎉 Your house is ready. But wait... on which SIDE of the door is the blood?")}
+     else{mem.add();b.classList.add("no");mark(b,"✗");b.disabled=true;hint(z[2]);pn.querySelector(".opt:not(:disabled)").focus({preventScroll:true})}});focusHead()};draw()}
+
+/* the riddle: which notch hides today's date? */
+function notch(pn,score,next,mem){const L=ST.slice(1);
+  pn.innerHTML=`<div class="tags"><span class="tag">🪵 The riddle</span></div><div class="picbox">${DIA.staff(8)}</div><div class="wr"><p class="q" data-h>Chanan says: "TODAY is the same date as the day we TOOK our lamb home." Which notch is it?</p>${say("Chanan says: today is the same date as the day we took our lamb home. Which notch is it?","Read aloud")}</div>
+  <div class="opts">${L.map((s,i)=>`<button class="opt" data-i="${i}"><span class="l">${i+1}</span><span>${s.ico} ${esc(s.name)}</span></button>`).join("")}</div>${btnNext("What day is it? →")}`;
+  pn.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(i===4){pn.querySelectorAll(".opt").forEach(y=>y.disabled=true);b.classList.add("ok");$("go").onclick=next;score(mem.get()===0);fb(true,"You found it! The day they took the lamb...")}
+   else{mem.add();b.disabled=true;b.classList.add("no");mark(b,"✗");hint(i===5||i===6?"That notch has a date too! But today is the date they TOOK the lamb home.":"Not that one. On which notch did they TAKE a lamb home?");pn.querySelector(".opt:not(:disabled)").focus({preventScroll:true})}})}
+
+function finish(s){const P=st.pos[s.id],sr=starsFor(P.ok,P.n),i=ST.indexOf(s);stars[s.id]=Math.max(stars[s.id]||0,sr);delete st.pos[s.id];if(!st.rev[s.id])st.rev[s.id]={d:dayNo(),s:0};save();toTop();const nx=ST[i+1];
+  app.innerHTML=`<div class="panel mid"><div class="bigstars" aria-label="${sr} of 3 stars">${starStr(sr)}</div><h2 data-h>${esc(s.name)}: done!</h2>${s.id==="s0"?"":`<p class="say">You collected notch ${i}!</p>`}<div class="picbox">${DIA.staff(i,s.id==="s0"?0:i)}</div>
+  <p class="src">Right on the first try: ${P.ok} of ${P.n}</p>${nx?`<p class="hook">${hw(nx.notch)}</p>`:`<p class="hook">You solved the riddle. Now cross the river: take the test!</p>`}
+  <button class="btn" id="on">${nx?"Next: "+esc(nx.name)+" →":"To the test 🏆"}</button><button class="btn soft" id="map">Back to the map</button></div>`;
+  $("on").onclick=()=>nx?openSt(nx.id):testHome();$("map").onclick=home;focusHead()}
+
+/* ---- review ---- */
+function review(){leave();const D=due(),per=Math.max(1,Math.ceil(8/D.length)),L=shuffle(D.flatMap(s=>shuffle(s.steps.filter(x=>x.y==="q")).slice(0,per).map(x=>({x,s:s.id}))));let i=0,ok=0;const R={};const q=[...L];
+  const step=()=>{if(i>=q.length){/* a station moves on only if most of its questions were right; the next gap counts from today */D.forEach(s=>{const r=R[s.id],v=st.rev[s.id];if(r&&r[0]*2>=r[1]){v.s++;v.d=dayNo()}else v.d=dayNo()-GAPS[v.s]+1});save();toTop();app.innerHTML=`<div class="panel mid"><div class="bigstars">🔁✅</div><h2 data-h>Review done!</h2><p class="say">You remembered ${ok} of ${L.length} on the first try.</p><button class="btn" id="map">Back to the map</button></div>`;$("map").onclick=home;return focusHead()}
+   toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🔁 ${i+1} / ${q.length}</span></div><div class="panel" id="pn"></div>`;$("back").onclick=home;
+   const x=q[i],a=R[x.s]=R[x.s]||[0,0];ask($("pn"),x.x,"🔁 Do you remember?",r=>{if(i<L.length){a[1]++;if(r)a[0]++}if(r){if(i<L.length)ok++}else if(q.filter(z=>z===x).length<3)q.push(x);i++},step)};step()}
+
+/* ---- the test: Rabbi Morris's question stays together with its bonuses; parts of at most 10 ---- */
+const ALLQ=[...TEST,...FX];
+/* order rules: question 19 comes after question 18's bonuses, and a new case comes only after every test question on the same idea */
+function newTest(){const bl=[];TEST.forEach((q,i)=>{const l=bl[bl.length-1];if(q.b&&l&&TEST[l[0]].n===q.n)l.push(i);else bl.push([i])});
+  const cap=[10,9,9,9,8,8],has=(b,n)=>TEST[b[0]].n===n;let best=null;
+  for(let t=0;t<4000&&!best;t++){const lim=t<3000?cap:[10,10,10,10,10,10],bins=lim.map(()=>[]),size=z=>z.reduce((a,b)=>a+b.length,0);
+    if(!shuffle(bl).sort((a,b)=>b.length-a.length).every(b=>{const c=shuffle(bins.map((z,k)=>k)).find(k=>size(bins[k])+b.length<=lim[k]);if(c===undefined)return false;bins[c].push(b);return true}))continue;
+    const p=n=>bins.findIndex(z=>z.some(b=>has(b,n)));if(p(19)<p(18))continue;
+    best=bins.map(z=>{z=shuffle(z);const a=z.findIndex(b=>has(b,19)),c=z.findIndex(b=>has(b,18));if(a>=0&&c>a)[z[a],z[c]]=[z[c],z[a]];return z.flat()})}
+  const at=k=>Math.max(...best.map((z,i)=>z.some(q=>TEST[q].k.includes(k))?i:-1)),lim=best.map(z=>z.length);
+  shuffle(FX.map((_,i)=>i)).map(i=>[i,Math.max(...FX[i].k.map(at))]).sort((a,b)=>b[1]-a[1]).forEach(([i,m])=>{const c=best.findIndex((z,k)=>k>=m&&z.length<10);if(c>=0)best[c].push(TEST.length+i)});
+  st.test={parts:best,p:0,i:0,ok:0,n:0,pok:0,miss:[]};delete st.fix;save()}
+function river(p,n){return `<div class="riv" role="img" aria-label="Part ${p} of ${n}">${[...Array(n)].map((_,i)=>`<span class="${i<p?"on":""}">${i===p-1?"🚶":i<p?"🪨":"🌊"}</span>`).join("")}<span>🏞️</span></div>`}
+function testHome(){leave();hush();toTop();const t=st.test,open=ST.filter(s=>!isDone(s)).length;
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button></div><div class="panel mid"><div class="bigstars" aria-hidden="true">🏆</div><h2 data-h>Cross the river!</h2>${river(t?t.p:0,6)}<p class="say">6 short parts, up to 10 questions each. You can stop after any part. Every part takes you one step across the Yarden.</p>
+  <p class="ex">Read EVERY choice. Some questions have more than one right answer. Watch for the word NOT!</p>${open?`<p class="src">You still have ${open} station${open>1?"s":""} to learn. It's better to finish them first.</p>`:""}
+  ${st.fix?`<button class="btn" id="fx">🔧 Continue fixing: ${st.fix.q.length-st.fix.i} left</button>`:""}<button class="btn${st.fix?" soft":""}" id="go2">${t?`Continue: part ${t.p+1}`:"Start part 1"} →</button>${t?`<button class="btn soft" id="new">Start a new test</button>`:""}</div>`;
+  $("back").onclick=home;$("go2").onclick=()=>{if(!st.test)newTest();testStep()};if($("fx"))$("fx").onclick=fixUp;if($("new"))$("new").onclick=()=>{const b=$("new");if(b.dataset.sure){newTest();testStep()}else{b.dataset.sure=1;b.textContent="Tap again: erase this test and start over"}};focusHead()}
+function testStep(){const t=st.test,part=t.parts[t.p];if(t.i>=part.length)return partEnd();hush();toTop();const q=ALLQ[part[t.i]];
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Part ${t.p+1}: ${t.i+1} / ${part.length}</span></div><div class="bar" aria-hidden="true"><i style="width:${t.i/part.length*100}%"></i></div><div class="panel" id="pn"></div>`;$("back").onclick=home;
+  ask($("pn"),q,q.b?`⭐ Bonus${q.n===17?"":" on question "+q.n}`:q.n?`Question ${q.n}`:"🧠 New case",ok=>{t.n++;if(ok){t.ok++;t.pok++}else t.miss.push(part[t.i]);t.i++;save()},testStep,"T"+part[t.i])}
+function partEnd(){QUIET=false;const t=st.test,n=t.parts[t.p].length,last=t.p===t.parts.length-1,M=[...t.miss];toTop();
+  const sc=starsFor(t.ok,t.n);if(last){stars.test=Math.max(stars.test||0,sc);save()}
+  app.innerHTML=`<div class="panel mid">${last?`<div class="bigstars" aria-label="${sc} of 3 stars">${starStr(sc)}</div><h2 data-h>You crossed the Yarden!</h2>`:`<h2 data-h>Part ${t.p+1} done!</h2>`}${river(t.p+1,t.parts.length)}<div class="huge">${last?`${t.ok} / ${t.n}`:`${t.pok} / ${n}`}</div>${last?`<p class="src">In this part: ${t.pok} of ${n}</p>`:""}
+  ${M.length?`<button class="btn" id="fix">Fix my ${M.length} mistake${M.length>1?"s":""} 🔧</button>`:`<p class="say">No mistakes. ${pr()}</p>`}<button class="btn ${M.length?"soft":""}" id="on">${last?"Finish":"Next part →"}</button>${last?"":`<button class="btn soft" id="map">Stop here for now</button>`}</div>`;
+  const adv=()=>{if(last)delete st.test;else{t.p++;t.i=0;t.pok=0;t.miss=[]}save()};
+  if(M.length)$("fix").onclick=()=>{adv();st.fix={q:M,i:0};save();fixUp()};$("on").onclick=()=>{adv();last?home():testStep()};if($("map"))$("map").onclick=()=>{adv();home()};focusHead()}
+function fixUp(){leave();const F=st.fix,step=()=>{if(F.i>=F.q.length){delete st.fix;save();return st.test?testHome():home()}hush();toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🔧 ${F.i+1} / ${F.q.length}</span></div><div class="panel" id="pn"></div>`;$("back").onclick=home;const c=F.q[F.i];ask($("pn"),ALLQ[c],"🔧 Try it again",ok=>{if(!ok&&F.q.filter(z=>z===c).length<3)F.q.push(c);F.i++;save()},step,"T"+c)};step()}
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>{const p=app.querySelector(".hero");if(p)home()});
+home();
+</script>
+</body></html>
