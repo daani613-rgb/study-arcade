@@ -73,3 +73,9 @@
 - Q5(d) is wrong by the key, but Rashi 12:29 gives that reason too: the feedback says so. Q20: burned, and Rashi says not on Yom Tov but the next day. Q13's bonus has no answer in the key; the answer is from the 12:3 sheet.
 - Chanan is an invented boy; his cards are labelled "Our story".
 - Not verified with the learner yet.
+
+## Bo Test Practice (games/botest-practice.html), built 2026-12-27
+- The owner asked for the Bo test "like the previous games, not like the updated skill", so it is built in the yoma6test engine (story cards, B bonus and TH think questions, the real test with options shuffled). games/botest.html (built the same day with the newer skill) was left in place.
+- Source: Shmos 11-12:28 worksheets and test, short key. Content in /home/claude/botq/content.js, built by /home/claude/botq/build.py (outside the repo); pictures are the Bo 11 and Bo 12 worksheet crops copied from those games' IMG.
+- 9 stations (Start here + 8) and the 25-question test; total 10. All 25 answers and every key bonus match the key (rebbe reviewer, no errors).
+- Fixed after review: longest-answer giveaways, silly distractors, the sort and "fast" bonus moved after TQ18/19, שֶׂה לַבָּיִת fill-in, mezuzos nikud, bigger diagram text. Not changed: Q17 follows the key (lintel and doorposts) although Rashi 12:13 says the blood was on the inside; the game never says outside.
