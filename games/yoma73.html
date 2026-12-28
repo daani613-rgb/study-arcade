@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+#app{padding-bottom:24px}.lib-back{position:static!important;display:inline-flex;margin:8px 16px 24px}.opt.ok .l,.opt.no .l{color:var(--ink)}.ph img{object-fit:contain}.picbox:has(.dia){padding:0;background:none}@media (max-width:420px){.panel{padding:12px}}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Yoma 7:3 Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Yoma 7:3 practice for a 9-year-old, from Rabbi Morris's fill-in-the-blanks worksheet and its answer key. 6 stations and a 14-question final quiz. Built in the study-test-game-classic engine. */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+[tabindex="-1"]:focus{outline:none!important}.hq{display:block;text-align:right;font-size:1.3em;line-height:1.5;margin-bottom:4px}.ex .hb{white-space:nowrap}@media(max-width:420px){.pill{font-size:.9rem;padding:3px 9px}.btn{padding:10px 15px}}@media(max-width:360px){.station{flex-wrap:wrap}.station .stars{flex-basis:100%;text-align:center}}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||14,13)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+const GOAT=(x,y,s=1,c="#8b6b4a")=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="18" fill="${c}"/><rect x="-26" y="10" width="7" height="24" rx="3" fill="${c}"/><rect x="-10" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="8" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="22" y="10" width="7" height="24" rx="3" fill="${c}"/><circle cx="36" cy="-16" r="13" fill="${c}"/><path d="M30,-28 q-6,-14 -16,-16 M40,-28 q4,-14 14,-14" stroke="#5a4632" stroke-width="3" fill="none"/><circle cx="40" cy="-18" r="2.2" fill="#222"/><path d="M42,-4 l3,10 l-6,-3z" fill="#5a4632"/></g>`;
+
+const IMG={"sheep": "data:image/jpeg;base64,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"};
+const IM=(k,alt)=>()=>{const v=IMG[k];if(!v)return emo("📜");const src=typeof v==="string"?v:v.src;
+ const cap=typeof v==="string"?(src.startsWith("data:image/svg")?"":"Drawing from Rabbi Morris's worksheet"):v.credit;
+ return `<figure class="ph"><img src="${src}" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`};
+
+/* ===== Diagrams ===== */
+const DIA={
+ sandwich:()=>svg("0 0 360 300",DEFS+
+  T(180,24,"Changing clothes on Yom Kippur",{s:20})+
+  BOX(30,40,300,44,"var(--accent-soft)","var(--accent)")+T(180,68,"👐 Wash hands and feet",{s:20})+
+  BOX(30,92,300,36)+T(180,116,"Linen clothes OFF",{s:20,w:600})+
+  BOX(30,136,300,36)+T(180,160,"💧 Toivel, then dry off",{s:20,w:600})+
+  BOX(30,180,300,36,"var(--card)","var(--sun)")+T(180,204,"Gold clothes ON",{s:20,w:600})+
+  BOX(30,224,300,44,"var(--accent-soft)","var(--accent)")+T(180,252,"👐 Wash hands and feet",{s:20}),
+  "Wash, linen off, toivel and dry, gold on, wash again"),
+ eliezer:()=>svg("0 0 360 262",
+  T(180,24,"Rebbe Eliezer in our mishnah",{s:20})+
+  BOX(10,40,165,92,"var(--accent-soft)","var(--accent)")+T(92,80,"🐏",{s:30})+T(92,114,"His ram",{s:20})+
+  BOX(185,40,165,92,"var(--accent-soft)","var(--accent)")+T(267,80,"🐏",{s:30})+T(267,114,"People's ram",{s:20})+
+  BOX(10,146,340,100,"var(--good-soft)","var(--good)")+T(180,186,"🐑🐑🐑🐑🐑🐑🐑",{s:28})+T(180,226,"7 perfect sheep, one year old",{s:20}),
+  "His ram, the people's ram, and seven perfect sheep one year old"),
+ akiva:()=>svg("0 0 360 290",DEFS+
+  T(180,24,"Rebbe Akiva: with which Tamid?",{s:20})+
+  BOX(10,40,340,96,"var(--good-soft)","var(--good)")+T(180,72,"🌅 Morning Tamid",{s:21})+T(180,112,"+ the 7 sheep 🐑",{s:20,w:600})+
+  ARROW(180,142,180,170)+
+  BOX(10,176,340,100,"var(--accent-soft)","var(--accent)")+T(180,206,"🌇 Afternoon Tamid",{s:21})+T(180,236,"+ the bull of the olah 🐂",{s:20,w:600})+T(180,262,"+ the goat done outside 🐐",{s:20,w:600}),
+  "The seven sheep go with the morning Tamid. The bull and the goat go with the afternoon Tamid")
+};
+
+/* ===== Final quiz: the 7 blanks from the worksheet (n 2,4,6,7,9,11,13) and 7 more phrases from it ===== */
+const HQ=(he,en)=>`<span class="hb hq">${he}</span>${en}`;
+const MEAN="What does it mean?",FILL="Fill in the missing word: ";
+const TEST=[
+ {n:1,q:HQ("אִם בְּבִגְדֵי בוּץ קוֹרֵא",MEAN),o:["If he read in the gold clothes","If he read in the linen clothes","If he washed the linen clothes","If he washed the gold clothes"],a:[1],why:"If he read in the linen clothes."},
+ {n:2,q:HQ("קִדֵּשׁ יָדָיו וְרַגְלָיו",FILL+"he washed his ____ and feet"),o:["face","head","hands","arms"],a:[2],why:`He washed his <b>hands</b> and feet. ${H("יָדָיו")} = his hands.`},
+ {n:3,q:HQ("פָּשַׁט, יָרַד וְטָבַל",MEAN),o:["took them off, went down and toiveled","put them on, went down and toiveled","took them off, went up and dried off","put them on, went up and dried off"],a:[0],why:"He took them off, went down and toiveled."},
+ {n:4,q:HQ("עָלָה וְנִסְתַּפַּג",FILL+"came up and ____ himself"),o:["washed","dressed","covered","dried"],a:[3],why:`He came up and <b>dried</b> himself. ${H("וְנִסְתַּפַּג")} = and dried himself.`},
+ {n:5,q:HQ("הֵבִיאוּ לוֹ בִּגְדֵי זָהָב",MEAN),o:["They brought him the linen clothes","They took from him the gold clothes","They brought him the gold clothes","They took from him the linen clothes"],a:[2],why:"They brought him the gold clothes."},
+ {n:6,q:HQ("וְלָבַשׁ וְקִדֵּשׁ יָדָיו וְרַגְלָיו",FILL+"He put them ____ and washed his hands and feet"),o:["away","on","down","back"],a:[1],why:`He put them <b>on</b> and washed his hands and feet. ${H("וְלָבַשׁ")} = he put on.`},
+ {n:7,q:HQ("וְיָצָא וְעָשָׂה אֶת אֵילוֹ",FILL+"He went out and offered his ____"),o:["bull","goat","sheep","ram"],a:[3],why:`He went out and offered his <b>ram</b>. ${H("אֵילוֹ")} = his ram.`},
+ {n:8,q:HQ("וְאֶת אֵיל הָעָם",MEAN),o:["and the ram of the people","and the goat of the people","and the ram of the Kohen","and the goat of the Kohen"],a:[0],why:`And the ram of the people. ${H("הָעָם")} = the people.`},
+ {n:9,q:HQ("וְאֶת שִׁבְעַת כְּבָשִׂים תְּמִימִים בְּנֵי שָׁנָה",FILL+"and the ____ perfect sheep, one year old"),o:["two","seven","four","ten"],a:[1],why:`And the <b>seven</b> perfect sheep, one year old. ${H("שִׁבְעַת")} = seven.`},
+ {n:10,q:HQ("דִּבְרֵי רַבִּי אֱלִיעֶזֶר",MEAN),o:["These are the sheep of Rebbe Eliezer","This is a question to Rebbe Eliezer","These are the words of Rebbe Eliezer","This is the rebbe of Rebbe Eliezer"],a:[2],why:"These are the words of Rebbe Eliezer."},
+ {n:11,q:HQ("עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין",FILL+"The sheep were offered with the ____ Tamid"),o:["morning","afternoon","second","Shabbos"],a:[0],why:`The sheep were offered with the <b>morning</b> Tamid. ${H("שַׁחַר")} = morning.`},
+ {n:12,q:HQ("וּפַר הָעוֹלָה",MEAN),o:["And the ram of the olah","And the ram of the Tamid","And the bull of the Tamid","And the bull of the olah"],a:[3],why:`And the bull of the olah. ${H("פַּר")} = bull.`},
+ {n:13,q:HQ("וְשָׂעִיר הַנַּעֲשֶׂה בַּחוּץ",FILL+"and the goat that is done ____"),o:["inside","outside","first","early"],a:[1],why:`And the goat that is done <b>outside</b>. ${H("בַּחוּץ")} = outside.`},
+ {n:14,q:HQ("הָיוּ קְרֵבִין עִם תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם",MEAN),o:["were offered with the morning Tamid","were offered with the afternoon Tamid","were eaten with the morning Tamid","were eaten with the afternoon Tamid"],a:[1],why:`Were offered with the afternoon Tamid. ${H("בֵּין הָעַרְבַּיִם")} = afternoon.`}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const B=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {bonus:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const OWN=(ex)=>({w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:ex+" If you get stuck, tap Back and look again.",he:""});
+
+const LEVELS=[
+ {id:"start",name:"Start here",ico:"🏛️",sub:"Who, where and what is happening",
+  intro:"Shalom! Before the mishnah, let's see where we are.",
+  cards:[
+   {w:"Yom Kippur in the Beis Hamikdash",pic:()=>emo("🏛️"),say:"It is Yom Kippur. The Kohen Gadol does the special avodah (service) of the day.",ex:"",he:"כֹּהֵן גָּדוֹל"},
+   {w:"Two kinds of clothes",pic:()=>emo("🥼 👑"),say:"On Yom Kippur the Kohen Gadol wears two kinds of clothes: plain white linen clothes, and gold clothes. He changes more than once that day.",ex:"בִּגְדֵי בוּץ = linen clothes. בִּגְדֵי זָהָב = gold clothes.",he:"בִּגְדֵי בוּץ, בִּגְדֵי זָהָב"},
+   {w:"He reads from the Torah",pic:()=>emo("📖"),say:"The Kohen Gadol has just read from the Torah to the people. He was allowed to read in his linen clothes. Our mishnah says: IF he did that, here is what he does next.",ex:"",he:"אִם בְּבִגְדֵי בוּץ קוֹרֵא"},
+   {w:"The Tamid",pic:IM("sheep","A sheep, drawn on the worksheet"),say:"Every single day, one sheep is offered in the morning and one in the afternoon. This korban is called the Tamid.",ex:"Tamid means \"always\". It comes every day, even on Yom Kippur.",he:"תָּמִיד"}],
+  acts:[{type:"mcq",qs:[
+    B("What day is our mishnah talking about?",["Yom Kippur","Rosh Hashanah","Erev Pesach"],0,"Yom Kippur."),
+    B(`What are ${H("בִּגְדֵי בוּץ")}?`,["Linen clothes","Gold clothes","Shabbos clothes"],0,"Linen clothes. They are plain and white."),
+    TQ(1),
+    B("When is the Tamid offered?",["Every morning and every afternoon","Every morning, but never in the afternoon","Only on Yom Kippur, in the afternoon"],0,"Every day: one sheep in the morning and one in the afternoon.")]}]},
+
+ {id:"off",name:"Off with the linen",ico:"💧",sub:"Wash, take off, toivel, dry",
+  intro:"He read in the linen clothes. Now he must change into the gold ones. First, the linen comes off!",
+  cards:[
+   {w:"1. He washes",pic:()=>emo("👐🦶"),say:"First he washes his hands and feet. He is still wearing the linen clothes!",ex:"יָדָיו = his hands. רַגְלָיו = his feet.",he:"קִדֵּשׁ יָדָיו וְרַגְלָיו"},
+   {w:"2. Off, down, toivel",pic:()=>emo("👕⬇️💧"),say:"He took them off, went down and toiveled. To toivel is to go all the way under the water of a mikvah.",ex:"Three words, three actions: פָּשַׁט = took off. יָרַד = went down. וְטָבַל = and toiveled.",he:"פָּשַׁט, יָרַד וְטָבַל"},
+   {w:"3. Up and dry",pic:()=>emo("⬆️🧖"),say:"He came up and dried himself.",ex:"He went DOWN (יָרַד) into the water, so now he comes UP (עָלָה).",he:"עָלָה וְנִסְתַּפַּג"},
+   OWN("What are the steps, from washing until he is dry?")],
+  acts:[{type:"mcq",qs:[TQ(2),TQ(3),
+    B(`Which word means "went down"?`,[H("יָרַד"),H("עָלָה"),H("פָּשַׁט")],0,`${H("יָרַד")} = went down. ${H("עָלָה")} = came up.`),
+    TQ(4),
+    TH("The Kohen Gadol finished reading in the linen clothes. He wants to take them off right away. What did he forget?",["To wash his hands and feet first","To dry his hands and feet first","To put the gold clothes on first"],0,"The mishnah starts with washing. Only then does he take them off.")]}]},
+
+ {id:"on",name:"On with the gold",ico:"👑",sub:"Gold clothes, and washing again",
+  intro:"He is dry. Now come the gold clothes!",
+  cards:[
+   {w:"4. The gold clothes come",pic:()=>emo("🎁👑"),say:"They brought him the gold clothes.",ex:"הֵבִיאוּ לוֹ = they brought him. זָהָב = gold.",he:"הֵבִיאוּ לוֹ בִּגְדֵי זָהָב"},
+   {w:"5. On, and wash again",pic:()=>emo("👑👐🦶"),say:"He put them on and washed his hands and feet.",ex:"Two opposites: פָּשַׁט = took off. לָבַשׁ = put on.",he:"וְלָבַשׁ וְקִדֵּשׁ יָדָיו וְרַגְלָיו"},
+   {w:"Two washings!",pic:()=>DIA.sandwich(),say:"He washes two times. Once before the old clothes come off, and once after the new clothes go on.",ex:"Think of a sandwich. The two washings are the bread, and the toiveling is in the middle.",he:""},
+   OWN("How does the Kohen Gadol change from linen to gold? Tell all the steps.")],
+  acts:[{type:"mcq",qs:[TQ(5),
+    B(`${H("פָּשַׁט")} means "took off". Which word is the opposite?`,[H("לָבַשׁ"),H("טָבַל"),H("קִדֵּשׁ")],0,`${H("לָבַשׁ")} = put on.`),
+    TQ(6),
+    B("How many times does he wash his hands and feet when he changes?",["Two times","One time","Three times"],0,"Two times: before the linen comes off, and after the gold goes on.")]},
+   {type:"order",q:"Put the steps in order. Tap what came FIRST.",items:[{e:"👐",t:"Washes, still in linen"},{e:"🥼",t:"Takes off the linen"},{e:"💧",t:"Goes down and toivels"},{e:"🧖",t:"Comes up and dries off"},{e:"👑",t:"Puts on the gold clothes"},{e:"🦶",t:"Washes again, in gold"}]}]},
+
+ {id:"eliezer",name:"The korbanos: Rebbe Eliezer",ico:"🐏",sub:"Two rams and seven sheep",
+  intro:"He is wearing gold. Now he goes out to offer korbanos. Which ones?",
+  cards:[
+   {w:"His ram",pic:()=>emo("🐏"),say:"He went out and offered his ram. This is the Kohen Gadol's own ram.",ex:"אַיִל = a ram, a grown-up male sheep. אֵילוֹ = HIS ram.",he:"וְיָצָא וְעָשָׂה אֶת אֵילוֹ"},
+   {w:"The people's ram",pic:()=>emo("🐏👨‍👩‍👧‍👦"),say:"He also offered the ram of the people. This one is for all of Klal Yisrael.",ex:"הָעָם = the people.",he:"וְאֶת אֵיל הָעָם"},
+   {w:"Seven sheep",pic:IM("sheep","A sheep, drawn on the worksheet"),say:"And the seven perfect sheep, one year old. Perfect means the sheep has nothing wrong with its body.",ex:"שִׁבְעַת = seven. תְּמִימִים = perfect. בְּנֵי שָׁנָה = one year old.",he:"וְאֶת שִׁבְעַת כְּבָשִׂים תְּמִימִים בְּנֵי שָׁנָה"},
+   {w:"Who says so?",pic:()=>DIA.eliezer(),say:"These are the words of Rebbe Eliezer. In our mishnah, he lists the seven sheep here, right after the two rams.",ex:"When a mishnah tells us who said it, get ready: someone else may say something different!",he:"דִּבְרֵי רַבִּי אֱלִיעֶזֶר"},
+   OWN("Which korbanos does Rebbe Eliezer list here?")],
+  acts:[{type:"mcq",qs:[TQ(7),TQ(8),
+    B(`What does ${H("תְּמִימִים")} tell us about the sheep?`,["They are perfect","They are one year old","They are very big"],0,`${H("תְּמִימִים")} = perfect. ${H("בְּנֵי שָׁנָה")} tells us they are one year old.`),
+    TQ(9),
+    TQ(10),
+    TH("A sheep is one year old, but its leg is broken. Can it be one of the seven?",["No, it must be perfect","Yes, the age is what counts","Yes, if the other six are perfect"],0,`No. The mishnah says ${H("תְּמִימִים")}: perfect.`)]}]},
+
+ {id:"akiva",name:"Rebbe Akiva says",ico:"🌅",sub:"Morning Tamid or afternoon Tamid?",
+  intro:"Rebbe Akiva has a different order for the day. Watch the times!",
+  cards:[
+   {w:"The sheep: in the morning",pic:()=>emo("🌅🐑"),say:"Rebbe Akiva says: the sheep were offered with the morning Tamid. That was early, long before the reading.",ex:"רַבִּי עֲקִיבָא אוֹמֵר = Rebbe Akiva says. שַׁחַר = morning.",he:"עִם תָּמִיד שֶׁל שַׁחַר הָיוּ קְרֵבִין"},
+   {w:"The bull",pic:()=>emo("🐂"),say:"Now Rebbe Akiva talks about two more korbanos. The first is the bull of the olah. An olah is a korban that is burned completely on the mizbeach (altar).",ex:"פַּר = a bull.",he:"וּפַר הָעוֹלָה"},
+   {w:"The goat",pic:()=>emo("🐐"),say:"The second is the goat that is done outside. Its blood goes on the mizbeach out in the courtyard.",ex:"Yom Kippur has another goat, whose blood is brought inside, into the Kodesh Hakodashim. So the mishnah tells us which goat it means: the OUTSIDE one.",he:"וְשָׂעִיר הַנַּעֲשֶׂה בַּחוּץ"},
+   {w:"Both: in the afternoon",pic:()=>DIA.akiva(),say:"In the words of our mishnah, the bull and the goat were offered with the afternoon Tamid.",ex:"בֵּין הָעַרְבַּיִם = afternoon. The Gemara talks more about the exact order of the day. Here we learn the words of our mishnah.",he:"הָיוּ קְרֵבִין עִם תָּמִיד שֶׁל בֵּין הָעַרְבַּיִם"},
+   OWN("What does Rebbe Akiva say goes with the morning Tamid? What goes with the afternoon Tamid?")],
+  acts:[{type:"mcq",qs:[TQ(11),TQ(12),TQ(13),TQ(14),
+    B(`Why does the mishnah need to add ${H("הַנַּעֲשֶׂה בַּחוּץ")} about the goat?`,["Another goat's blood is brought inside","Another goat is offered in the morning","Another goat belongs to the Kohen Gadol"],0,"Yom Kippur has another goat, whose blood is brought inside. This is the outside one.")]},
+   {type:"sort",q:"Rebbe Akiva in our mishnah: which Tamid does it go with?",bins:[{id:"m",t:"Morning Tamid",e:"🌅"},{id:"a",t:"Afternoon Tamid",e:"🌇"}],
+    items:[{e:"🐑",t:"The seven sheep",b:"m",why:"The sheep go with the morning Tamid."},{e:"🐂",t:"The bull of the olah",b:"a",why:"The bull goes with the afternoon Tamid."},{e:"🐐",t:"The goat that is done outside",b:"a",why:"The goat goes with the afternoon Tamid."}]}]},
+
+ {id:"who",name:"Who says what?",ico:"⚖️",sub:"Rebbe Eliezer and Rebbe Akiva side by side",
+  intro:"Last station! Put the two opinions next to each other.",
+  cards:[
+   {w:"The seven sheep: when?",pic:()=>emo("🐑❓"),say:"Both Rebbes talk about the same seven sheep. Rebbe Eliezer lists them here, after the reading, with the two rams. Rebbe Akiva says they came with the morning Tamid.",ex:"So for Rebbe Akiva, the sheep were done long before this part of the day.",he:"רַבִּי אֱלִיעֶזֶר, רַבִּי עֲקִיבָא"},
+   {w:"The bull and the goat",pic:()=>emo("🐂🐐"),say:"In our mishnah, Rebbe Akiva is the one who tells us about the bull and the goat: with the afternoon Tamid. The words of Rebbe Eliezer here do not mention them.",ex:"",he:"פַּר הָעוֹלָה וְשָׂעִיר הַנַּעֲשֶׂה בַּחוּץ"},
+   OWN("When are the seven sheep offered? Tell what Rebbe Eliezer says, and what Rebbe Akiva says.")],
+  acts:[{type:"sort",q:"Who says it in our mishnah?",bins:[{id:"e",t:"Rebbe Eliezer",e:"📘"},{id:"k",t:"Rebbe Akiva",e:"📙"}],
+    items:[{e:"🐑🐏",t:"The seven sheep are listed right after the two rams",b:"e",why:"Rebbe Eliezer lists the sheep after the two rams."},{e:"🐑🌅",t:"The seven sheep come with the morning Tamid",b:"k",why:"Rebbe Akiva: the sheep came in the morning."},{e:"🐂🌇",t:"The bull of the olah comes with the afternoon Tamid",b:"k",why:"Rebbe Akiva tells us about the bull."},{e:"🐐🌇",t:"The goat done outside comes with the afternoon Tamid",b:"k",why:"Rebbe Akiva tells us about the goat."}]},
+   {type:"mcq",qs:[
+    TH("It is early morning on Yom Kippur. The morning Tamid is being offered, and the seven sheep with it. Whose words are being followed?",["Rebbe Akiva","Rebbe Eliezer","Both of them"],0,"Rebbe Akiva. Rebbe Eliezer lists the sheep later, after the reading."),
+    B("What do Rebbe Eliezer and Rebbe Akiva say differently?",["When the seven sheep are offered","How many sheep are offered","How old the sheep must be"],0,"When the seven sheep are offered: after the reading, or with the morning Tamid."),
+    TH("Someone tells you: \"After the reading came two rams, and then the seven sheep.\" Whose words are these?",["Rebbe Eliezer","Rebbe Akiva","Both of them"],0,"Rebbe Eliezer. Rebbe Akiva says the sheep were already offered in the morning.")]}]}
+];
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("yoma73-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("yoma73-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">🐏</div><div class="bubble">Hi! Let's learn Yoma 7:3, from the very beginning. Start with the first station. Finish each station to win stars, then take the final quiz!</div></div>
+  <div class="row"><h1>Yoma 7:3 Quest</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Final Quiz</h3><small>14 questions: all 7 blanks from the worksheet, and 7 more phrases</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">🐏</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Final Quiz 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];
+  function ask(){const q=TEST[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Question ${q.n} / ${TEST.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/TEST.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===TEST.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<TEST.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/TEST.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / ${TEST.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You know the whole mishnah!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.n}. ${q.q}</b>${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the quiz again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>

@@ -79,3 +79,9 @@
 - Source: Shmos 11-12:28 worksheets and test, short key. Content in /home/claude/botq/content.js, built by /home/claude/botq/build.py (outside the repo); pictures are the Bo 11 and Bo 12 worksheet crops copied from those games' IMG.
 - 9 stations (Start here + 8) and the 25-question test; total 10. All 25 answers and every key bonus match the key (rebbe reviewer, no errors).
 - Fixed after review: longest-answer giveaways, silly distractors, the sort and "fast" bonus moved after TQ18/19, שֶׂה לַבָּיִת fill-in, mezuzos nikud, bigger diagram text. Not changed: Q17 follows the key (lintel and doorposts) although Rashi 12:13 says the blood was on the inside; the game never says outside.
+
+## Yoma 7:3 Quest (games/yoma73.html), built 2026-12-28
+- The owner asked for this sheet in the classic engine (skill study-test-game-classic), so it is a separate game and not a unit in games/yoma7.html. Source: Rabbi Morris's 7:3 fill-in-the-blanks sheet and key. No test was sent, so the last part is called "The Final Quiz": all 7 blanks plus 7 more phrases from the sheet.
+- 6 stations and the quiz; total 7. The content (DIA, TEST, LEVELS) can be edited inside the HTML file, before the engine comment. The engine's fixed "25" question count is replaced with TEST.length here.
+- Rebbe reviewer: all 7 blanks match the key. The game follows the mishnah's plain wording for when the korbanos are offered; the reviewer reported (from web summaries only) that Gemara Yoma 70 and Bartenura order them differently. A card says the Gemara discusses the order. Open question for Rabbi Morris.
+- Fixed after the test-wise/design review: distractors that gave the answer away, question order leaks, small diagram text, focus box. The guessing test was not run again after the fixes. Not verified with the learner yet.
