@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+#app{padding-bottom:24px}.lib-back{position:static!important;display:inline-flex;margin:8px 16px 24px}.opt.ok .l,.opt.no .l{color:var(--ink)}.ph img{object-fit:contain}.picbox:has(.dia){padding:0;background:none}@media (max-width:420px){.panel{padding:12px}}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Bo 12:33 Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Shemos 12:33-36 with Rashi, for a 9-year-old, from Rabbi Morris's fill-in-the-blanks worksheet and its answer key. 6 stations and a 22-question final quiz. Built in the study-test-game-classic engine. */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+[tabindex="-1"]:focus{outline:none!important}.hq{display:block;text-align:right;font-size:1.3em;line-height:1.5;margin-bottom:4px}.ex .hb{white-space:nowrap}@media(max-width:420px){.pill{font-size:.9rem;padding:3px 9px}.btn{padding:10px 15px}}@media(max-width:360px){.station{flex-wrap:wrap}.station .stars{flex-basis:100%;text-align:center}}@media (prefers-color-scheme:dark){.lib-back{border:1px solid #b8a990}.dots i{background:#7a6a52}.dots i.on{background:var(--accent)}}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||14,13)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+const GOAT=(x,y,s=1,c="#8b6b4a")=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="18" fill="${c}"/><rect x="-26" y="10" width="7" height="24" rx="3" fill="${c}"/><rect x="-10" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="8" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="22" y="10" width="7" height="24" rx="3" fill="${c}"/><circle cx="36" cy="-16" r="13" fill="${c}"/><path d="M30,-28 q-6,-14 -16,-16 M40,-28 q4,-14 14,-14" stroke="#5a4632" stroke-width="3" fill="none"/><circle cx="40" cy="-18" r="2.2" fill="#222"/><path d="M42,-4 l3,10 l-6,-3z" fill="#5a4632"/></g>`;
+
+const IMG={"bowl": "data:image/jpeg;base64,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Z1e+hwYl81SMPmezUUUVJYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAHzh8YbJ/D3xTi1aBdq3Kx3Skf3lOG/l+teu2lwl3Zw3MZykyB1PsRmuW/aA0f7V4XsdVRctZz+Wx/wBlx/iB+dHwy1P+0vAtoGbMlqTA34dP0IqsdH2mHhU7aEYd8tWUe+p11FAorxDvCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA8r+NWp7bbTtLVuXZp3HsOB/M16x8NtH/sP4eaTasu2R4vOk/3n+b+orwzxIreL/jJDpqHdGJ47UY7KDlv619NIixoqIMKoCgegFfQuPssPCn31PNT56spfIdRRRXObBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAYHjjR/7d8D6tp+NzyQMyf7y/MP1FeJ/BbUjHealpbnG9ROg9xwf5ivorGRg8ivmSKP8A4Qz43y2x+SEXbR+3lydP5j8q6YR9pRnT+ZhJ8lSMz2+iiivnT0wooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKr392lhptzdyHCQRtIfwGasVxfxU1P8As/wPPErYkvHWEfTq36CtqFP2lSMO7IqS5IuRy/wP099Y+IV3rMw3fZY3lJP99zgfoTX0TXl3wG0f7D4Im1F1w9/OSD/sLwP1zXqNe7ipc1RpdNDgoq0AooorlNgooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvn74+6U1l4q07WIht+1Q7Sw/voeP0I/KvoGvOfjho/9pfDyS6VcyafMswP+yflb+Y/KunDS5ai8zGtG8GWtC1BdW0Cxv1OfPhVz9cc/rV+uB+EGp/bPCD2bNl7KYqB/styP6133evExFP2VWUOzO6lLngpBRRRWBoFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFeO/GXUGuda0/SYjkxJ5hUf3mOB+g/WvYq8T0yL/hM/jpGMb4Bd7j3Hlxf/s/rXq5ZD966j2ijjxcvcUV1PoPwvpS6H4U03TVGPs9uit/vYyf1JrWoorVu7uJKysFFFFIYUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABVHWtOTV9CvtOkGVuoHi/McfrV6kpp2dxNX0Pmn4SXj6Z4yvNJm+UzoyFT/fQ/wCGa9qrxTxrCfB/xte7QbIXuEulx/df73/s1e1KwYBlOQRkVnmcffjVX2kPCP3XDsLRRRXknYFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAZfiXUhpHhnUL4nBhhYr/vEYH6muI/Z80gzatqusyLnyYxAjH+8xy36D9asfGPU/svhe3sFbDXk3zD/AGV5/niu0+Dej/2T8N7N3XbJes1y30Jwv6AV7mEj7PCuXWTPPrPmrJdjvKKKKg0CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigDxH9oXR/l0nWUX+9ayH/AMeX+tdH4J1P+1/Bmm3Rbc/lCN/95eD/ACrZ+K2j/wBtfDjU41XdLbqLlPqhyf0zXm3wW1PzdKv9MZsmGQTIPZhg/qP1rXEx9phb/wArM6T5a1u56dRRRXgnoBRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFNd1jjZ3OFUbifQUwPFvifPJrnxCs9HgO4xBIAB/fc5P8AMV9IWFnHp2nW1nEMR28SxKB6AYr51+G1u3iv4zNqUg3RwySXhz2xwn6kV9JV9FWXs4QpdkeZTfNKU+4UUUVym4UUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUARzwpc28kEgzHKpRh6gjBr5m8Ds/hf4rzaVMdqtJJaNnvg5X+Q/Ovp2vnH4x2T+H/ilDq0AKi5WO6Uj++pw38h+ddeHXOpUn1Rz1fdan2Z7DRUNrcJd2cNzGcpMiup9iM1NXzjVnZnqbhRRRSAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACuc8fan/ZPgjUZ1ba7p5KfVuP8AGujNeWfGrU9lpp2loeZGM7j2HA/UmuvB0/a14xMa8uSm2bn7Pej+VpOqaw68zyLbxn2UZP6kflXslcv8ONH/ALD+H2k2jLtkaETSf7z/ADH+YrqK9WvPnqNnLSjyxSCiiisDQKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACvJfj/AKP9q8LWOqouXsp/LY/7Lj/ED869arD8aaKfEPgvVNMVd0k8B8sf7Y5X9RWtGfJNMzqR5otHAfDLU/7S8C2YZsyWpMDfgeP0Irrq+fvDfi3WfAE1xZy6d8sjhpIbhWRgw44P/wCuvQNL+MOhXeFvobiwc9SR5ifmOf0rnxeBq+0lOCun2LoYiHKoydmeg0VQ07XdK1dA9hqFvcj0Rxn8utX68uUXF2krHYmnsFFFFSMKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAopskiRIXkdUQdWY4ArmtV+InhnSdyyakk8g/5Z248w/mOP1rSFKdR2grkynGPxOx09eJeJEbxd8ZoNMQ7oxPHa/RRy/wDWtPVPjU3KaVpQHpJcvn/x1f8AGrHwT0C/1DxtceIr62lWGJHZZXQqHkc9s9eCa9vB4aeG5qtRW00OCvVjVtCHc99RFRAijCqMAegp1FFZGoUUUUgCiiigAooooAKKKKAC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", "three": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAcFBQYFBAcGBgYIBwcICxILCwoKCxYPEA0SGhYbGhkWGRgcICgiHB4mHhgZIzAkJiorLS4tGyIyNTEsNSgsLSz/2wBDAQcICAsJCxULCxUsHRkdLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCwsLCz/wAARCACMAcwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD6DooorYyCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACis3UPEei6TKsWo6tZWcjDIWedUJH0Jqp/wAJz4U/6GTSv/AuP/GnZiujdorC/wCE58Kf9DJpX/gXH/jR/wAJz4U/6GTSv/AuP/GizC6N2isL/hOfCn/QyaV/4Fx/40f8Jz4U/wChk0r/AMC4/wDGizC6N2isL/hOfCn/AEMmlf8AgXH/AI1LaeLvDl9crb2mu6dcTPwscdyjMfoAaLMLo2KKMiikMKKKKACiiigAooooAKKKKACiiigAooooAKKKKAMDxF420HwrcQw6vem3knUsiiJ3yAcfwg1j/wDC3/BX/QVk/wDASb/4mofHi/Y/FfhnUh0Mz2zn0VhkfrW5V2Vrk3dzJ/4XB4K/6Csn/gJN/wDE0f8AC4PBX/QVk/8AASb/AOJrXootENTI/wCFweCv+grJ/wCAk3/xNH/C4PBX/QVk/wDASb/4mteii0Q1Mj/hcHgr/oKyf+Ak3/xNH/C4PBX/AEFZP/ASb/4mtejFFohqZH/C3/BX/QVk/wDASb/4mug8PeKNI8VWklzo90bmKJtjkxsmD9GAqnNIIYJJW6IpY/hWP8JYSfCtxfuPnvruSUn2zgfpQ0rXC7ud3RRRUFBRRRQAUUUUDOQ1D4o+EtK1Kexu9TeO5t22SKLaVtp+oXFV/wDhcHgn/oLSf+Ak3/xNYE0f2H4ma7a9FuVjuh7kjB/lWnXhY3N1harpOF7HbQwbqw5uYuf8Lg8E/wDQVk/8BJv/AImj/hcHgn/oKyf+Ak3/AMTVOiuP/WGP8n4m/wDZz/mLn/C4PBP/AEFZP/ASb/4mj/hcHgn/AKCsn/gJN/8AE1Too/1hj/J+If2c/wCYuf8AC4PBP/QVk/8AASb/AOJpP+FweCf+grJ/4CTf/E1Uoo/1hj/z7/EX9nP+Yt/8Lh8Egc6s/wD4CTf/ABNdjZ3kF/ZQ3Vu++GZQ6NgjIPsa8m8YyFfDU0IOGuWSAEerMBXq+nW32TS7W2Ax5USpj6DFe1gcX9bpOpy21scVej7GfLe5ZooorvMAooooAKKytc8SaT4ctDcapex26/wqTlm+ijk151qnxC1/xDui0C2Ok2TcfbLlQZWHqq9B+NXGDlsS5JHoHiDxZo3hi383U72OFj9yIfNI/wBFHJrzvVPHXiTxLui0iE6Hp7cfaJQGncey/wANZNnoNtbXLXdw0l9evy9zcNvcn8elaldMaSjuYyqNmVbeHNPiLSXEP264kOXmuv3rsfXJqx/Yulf9Ayz/AO/C/wCFXaK1Myl/Yulf9Ayz/wC/C/4Uf2LpX/QMs/8Avwv+FXaKAKX9i6V/0DLP/vwv+FH9i6V/0DLP/vwv+FXaKAKX9i6V/wBAyz/78L/hUNx4d0m5iMbWEEfo0aBGH0I5rTooAh0vxB4p8KYSGY67py/8sLhsTIP9l+/413/hvx9ofiU+RBOba9H3rS4GyQH6d/wrhqo6hpFlqYH2iH94vKSodrqfYispUlIuM2j26ivHdM8VeKPC+EkY6/py/wAMhxcIPY9G/GvQPDnjjRPE67bK62XSj57aYbJV/wCAn+YrnlTlE3jNM6KiijNZlBRRRQAUUUUAFFFFABRRRQAUUUUAcX8U4SfBwu14axuYrjPoA3P860YJRNbxyjo6hvzFWvF9iNS8H6rakZ8y3fA+gz/Sue8I3n27wjps5J3NCoOexHFWtYk9TaooopDCiiigAooooAxvF14NP8Ianc5wVgYD8eP61s+BbA6b4G0m2IwywKTnuTzXIfEiQv4et7FRlr67jhx6gtzXpVtCLe0ihHSNAg/AYpy+ES1ZLRRRUFBRRRQAUUUUAeaeNYvsfxJ0q6HCXds8LH1YHIqzTvirH5Ntoupjj7JeqCfZ/lpo6V8ZxBTtWjPuj2cvleDj5hRRRXzh6YUUUUAFFFJQBiaxH9u8ReHtN6ia8Dt7BRnNevV5bosX274sWgxlLGzeQj0LHANepV+h5VT9nhILvqfO4qXNWkFFFFemcxnaxrumaBZm61O8itYh0Ltgt7AdTXnOqfEjWddLQeGrP7Fanj7fdL8xH+wn+NTfFzQvLksfE6RCZbM+XcRsMjYT97B9KzYZEmhSSNgUYAqR6V004RauYTk07Gdb6FELo3t/NLqN83LT3B3H8B2rUooroMQooooAKKKKACiiigAooooAKKKKACiiigArPv8ARrPUHWSRDHcIcpPEdkin2YVoUUAO0vxl4m8NYivlOvaev8Y+W4Qfyf8AnXoPh7xhovieLOnXitKv3oH+SRPqp5rzum+CdHXxB8Qm1RYwlppHHmKMGWU9s9wKwqU42uaQm72PY6KKK5TpCiiigQUUUUAFFFFABRRRQAyWMSxPGw+V1Kn6GvN/h+zRaPeafJ9+yvJYvoN2R+lel15tpC/YPiP4lsPuiZku1HruFXHZol7o6miiikMKKKKACiiigDkfESnUPiD4X03qiytcuPUAY/nXp1ea6Mv9o/Gi5lA3Lp1iEz6FzXpVOfRCj1CiiioKCiiigAooooA5P4mWZu/h/qJUZeBRMo91Oa5/TpxdaZbTA5Dxq2fwrv8AWLUXui3tqRkSwuv5ivLPBsxk8L2yMctAWhJ91OK+cz+nzUYz7M9HL5WqNd0b1FJS18Ye2FFFFABRRTJHEcbOeijJppXdhPYZ8OYxd+L/ABHqPURslqD9BmvSK4T4SwEeFJ71xh727kk+ozgfpXd1+oUYezpxh2SPlpS5pOQUUUVqSV76zh1CxmtLhN8MyFHU9wa8Rsbafw9rV54buyd1sd9ux/jiPTH0r3avPPiroEk2nweIrGPN7ph3OFHLxH7w98VrSnyuzM6kbq5hZoqC0uor2ziuYWykq7hUxYKMk4A7muw5xaKyrXxFp99qzafbSGWRVLFlHy8ds1q0AFFFFABRRRQAUUUUAFFFFABRRWfqutWmjLA12XCTPsBVcgfWgDQoqOC4iuYVlhkWRGGQynINSEgDJOBQBm63eSWtmsNsu+8umEMC9yxr1Xwf4dj8MeGrbT05lA3zP3dzyT71wfw80o+IPFU/iCdc2WnkwWgPRn/ib8K9ZrlrSu7I3pxsrsKKKKwNQooooAKKKKACiiigAooooAK8719fsHxd0+fGEv7Noyf9pTx+leiV598UCNPn0DW2OyOzvNsr9grDHNXDewpbHQ0VDa3dve26T2syTROMq6MCDU2aQLUKKKKACiis/WtVtdH0qe6urhIFVDtLNjc2OAPU0LUGZXwzU3uueJ9WPIlu/JQ/7Kj/ABr0WuI+Etm1v4DgndSHvZZLg5HJDNxXb0T+II7BRRRUjCiiigAooooAK8e8PxfYdZ17TMY+zXrFR7NzXsNeSa5LDovxXvVuJFhi1KBHjLnAZxwRmvMzSk6uFkl01OnCz5KqZs0UgNLmvzw+j3CiiigArM8RXX2Lw5fXGcbIW/XitOuY8Z3cMtnBpKSK11eTxp5QOWK7uTj0rswNJ1cRCKXUwrzUKbfkeleBrH+zfA2k2xGGWBSfcnn+tb9RW0It7WKAdI0Cj8Bipa/Sj5oKKKKACmSxpNE8UihkcFWU9wafRQM8F1KM+BfEt5o8scsttM3nWKxqWZgx+4Me9dBo3w+1fxMVufEbvpunnBWwib95IP8Abbt9K9Ve2glnSaSCN5Y/uOyAsv0Papa2dZtWMlTV7s8X8UaXZaR8SbKy0+2jtreOxIWNBgDn9asU7x1/yVe2/wCvI/zptdEPhVzGW4UUUVZIUUUUAFFFFABRRRQAVQljSXxl4YSRQ6NfAMrDII2mr9Uj/wAjr4W/6/x/6CaUtmNbnTa/8Mmt5ZNQ8KSrZzsS0lk/+olPt/cP04rh7y/1C7mXQFsZ7PWbmQQmJ1Pyg9WB7jHevf6ia2ge4SdoI2mQYWQoCyjvg9q5Y1WlZm7pplPQdGt9A0K10y2UCO3QLn1Pc/nWjRRWN76mm2gUUUUAFFFFABRRRQAUUUUAFFFFABUc8EVzA8M8aSxOMMjjIYehBqSigDzrUfhveaTfNqHgy/FgzHdJYz5a3c+w/hqi3jPVdDk8nxT4durMD/l6tl86E++R0/WvU6zfEP8AyLWpf9esn/oJq1Lo0S49UcEPin4QIz/ajf8AgNL/APE0h+KfhED5dSkY9lFtJz/47VnwHbQv4D0hmhjZjAMkqDVT4hQRR6RpzJEin+0bfkKB/HV2jexOtrhH4k8TeIpDF4b8PSxQ9Ptmofu0HuF6n8K2NF+G0QvV1TxPdf23qIOVDj9xF/up/jXcjpS1Dl2KURAoUBQMAcAClooqCgooooAKKKKACiiigArO1rQdN8QWDWeqWkdzCegYcqfUHqD9K0aKAPKrzwP4p8Mlm8P3Saxp4+7aXTbZUHordDWUfG8Fgxi17T73R5wcFZoWZSfYgc/lXtVeffFwA6JpgIyPt0deZisuw1ZOco2fkdNLE1adlF6HL/8ACwvDP/QQb/wHk/8AiaQ/EDQ5Pksnub6cjiKGB9x/MCuj+zwf88U/75FUvDaInxdQIoUfYW4Ax3r5vA4fCYqt7Pla+Z6eIqVqUOa6KtppnjbxQv7mzTw9ZN/y2ufmmI9l7H6/nXbeF/AWkeGM3EaNd6g/Ml5cfNIx9s/d/CunxS19fRw9LDq1KNjx51J1HeTuHaiiitzMKKKKYBRRRQAUUUUAeQ+Ov+Sr2v8A14n+dNp3jr/kq9r/ANeJ/nTa7ofCjln8TCiiirJCiiigAooooAKKKKACqR/5HXwt/wBf4/8AQTV2qR/5HXwt/wBf4/8AQTUy2YLc9tooorgO0KKKKBBRRRQAUUUUAFFFFABRRRQAUUUUAFFFGaACs7xD/wAizqf/AF7Sf+gmtGs7xD/yLOp/9esn/oJprdAzjvAP/Ig6P/17iqfxF/5A2nf9hK3/APQ6ueAf+RB0f/r3FU/iL/yBtO/7CNv/AOh1p9ozex6dRRRWRoFFGaKACiiigAooooAKKKKACiiigArz/wCLn/IF0v8A6/469AzXn/xcP/El0v8A6/4/51FT4JejKjuhtZ/h3/kr6f8AXi386v1n+Hj/AMXfT/rwb+dfFZJ/vfyZ7WO/gnqfeijvRmvuDxAooooEFFFFABRRRQAUUUUAeQ+Ov+Sr2v8A14n+dNp3jr/kq9r/ANeJ/nTa7ofCjln8TCiiirJCiiigAooooAKKKKACqR/5HXwt/wBf4/8AQTV2qR/5HXwt/wBf4/8AQTUy2YLc9tooorgO0KKKKBBRRRQAUUUUAFFFFABRRRQAUUUUAFee+ItZ8Raj44n8P6LqcekxWduk0kxgWVnLdAA3Ar0KvLdX1O08PfFvUbrVZhaW95ZxLDLIDtYr1GauC3JkWf7L8d/9D0P/AAWxVHcaH42uraW3m8cbopVKOP7OiGQRgirf/Ce+F/8AoN2v/fdL/wAJ74X/AOg3a/8AfdVr2Fp3Maw8G+KtMsIbKz8ZeVbwrtRP7PjOB9Tz+dM1HwR4n1WGOK98YiZIpFlUGwjXDKcg8Gtz/hPfC/8A0G7X/vuj/hPfC/8A0G7X/vuneQrIr/2X46/6Hof+C2Kj+y/HX/Q9D/wWxVP/AMJ74X/6Ddr/AN9Uv/Ce+F/+g3a/990tew9Cz4J1zWZdf1TQNbuo7+axRJUuUjEZZW7FRxmu4rzfwHdRat8QPEGq2LGaxeGKFZwDtZx1AJr0ionoyo7BRRRUjCiiigAooooAbI/lxM5GQoJryC28QeMvEhnv7TxBFpdsZnjjt0tElwFOOSwzmvXZ1L28iqMsykD64rw7w5r2maLYT2GpXaWl1Dcy745flI+avOzKrWpUOagtbrpc6MPGEqlqmxt58df9Dp/5T4qz9X0TxVrsMUWo+LPPSGQSIPsMa4YdDxirn/CY+Hv+gtbf99Uf8Jj4e/6C1v8A99V839ezLs/uPS+r4Xv+JS/sLxT/ANDb/wCSMdMt/DniW01b+04fFW28CeWJPsSH5fTHT9K0P+Ex8Pf9Ba3/AO+qP+Ex8Pf9BW3/AO+qxhXx1N80IWfoXKnh5Kzl+JJnx1/0On/lPipskvjuGJ5B4xWQoC21rCIBvqab/wAJj4e/6C1v/wB9VFc+MdANrLjVICdhAAOSeK6YY7MnJJp/cZvD4W2n5nofgjXp/EnhS11C5jVJ2ykgToWU4JFdBXHfCyCWDwBZ+bG0ZkZ3UMMHaTkGuxHSvsTxgooopgFFFFABRRRQB5D46/5Kva/9eJ/nTad46/5Kva/9eR/nTa7ofCjll8TCijNGaskKKM0ZoAKKM0ZoAKKM0ZoAKpH/AJHXwt/1/j/0E1dzVIn/AIrXwt/1/j/0E1MtmNbnttFFFcB2BRRRQIKKKKACiiigAooooAKKKKACiiigAqvdWNpfoEu7WG5QHIWWMOP1qxRQBm/8I7on/QHsP/AZP8KP+Ed0T/oD2H/gMn+FaVJRdsLIzv8AhHdE/wCgPYf+Ayf4Uf8ACO6J/wBAew/8Bk/wrRooux8pnf8ACO6J/wBAew/8Bk/wo/4R3RP+gPYf+Ayf4Vo0tPUVkiK3toLSEQ28McEQ6JGoVR+AqWiikAUUUUAFFFFABRRRQAVSuNH0y7l825060nkP8ckKsfzIq7RQGhm/8I7on/QHsP8AwGT/AAo/4R3RP+gPYf8AgMn+FaVJRdgkjO/4R3RP+gPYf+Ayf4Uf8I7on/QHsP8AwGT/AArRooux8pnf8I7on/QHsP8AwGT/AApV8PaMrBl0iwDDkEW6ZH6VoUtPUVkIAAAAMAdvSloopAFFFFABRRRQAUUUUAeNfEq5/s34kWt5NBO0BtNoaOMtk59qxf8AhMLH/n2vf+/DV79/DmjNbxq2VrGTp3Z4D/wl9j/z7Xv/AH4aj/hL7H/n2vf+/DV79mjNV7byF7I8B/4S+x/59r3/AL8NR/wl9j/z7Xv/AH4avfs0Zo9t5B7I8B/4S+x/59r3/vw1H/CX2P8Az7Xv/fhq9+zRmj23kHsjwH/hL7H/AJ9r3/vw1H/CX2P/AD7Xv/fhq9+zRmj23kHsjwH/AIS+x/59r3/vw1P0rVU1rxz4cW1trr9zeB3LwlQFwec173mgcik611aw1TsxaKKK5zUKKKKACiiigAooooAKKKKAP//Z"};
+const IM=(k,alt)=>()=>{const v=IMG[k];if(!v)return emo("📜");const src=typeof v==="string"?v:v.src;
+ const cap=typeof v==="string"?(src.startsWith("data:image/svg")?"":"Drawing from Rabbi Morris's worksheet"):v.credit;
+ return `<figure class="ph"><img src="${src}" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`};
+
+/* ===== Diagrams ===== */
+const ROWS=(title,rows,label)=>{let b=T(180,26,title,{s:20});rows.forEach((r,i)=>{const y=40+i*62;b+=BOX(8,y,344,54,r[2]?"var(--good-soft)":"var(--card)",r[2]?"var(--good)":"var(--line)")+T(180,y+23,r[0],{s:19})+T(180,y+45,r[1],{s:18,w:600})});return svg(`0 0 360 ${46+rows.length*62}`,b,label)};
+const DIA={
+ last:()=>ROWS("What did they ask for?",[["1 · Silver vessels","important"],["2 · Gold vessels","important"],["3 · Clothes, LAST","the MOST important!",1]],"Silver is first, gold is second, and clothes are last and most important"),
+ two:()=>ROWS("How much did they give?",[["A Yid says:","\"May I have ONE cup?\""],["The Mitzri says:","\"Take TWO and go!\"",1]],"A Yid asks for one cup and the Mitzri says take two and go"),
+ why:()=>ROWS("Who carried it?",[["They had many animals","an animal could carry it"],["They carried it themselves","because they LOVED the mitzvah",1]],"They had many animals, but they carried it themselves because they loved the mitzvah")
+};
+
+/* ===== Final quiz: the 19 blanks from the worksheet, and 3 more phrases from it (n 15, 17, 21) ===== */
+const HQ=(he,en)=>`<span class="hb hq">${he}</span>${en}`;
+const MEAN="What does it mean?",FILL="Fill in the missing word: ";
+const TEST=[
+ {n:1,q:HQ("וַתֶּחֱזַק מִצְרַיִם עַל־הָעָם",FILL+"Mitzrayim ____ the people"),o:["chased","urged","counted","blessed"],a:[1],why:"Mitzrayim <b>urged</b> the people. To urge is to push someone with words: \"Go! Go!\""},
+ {n:2,q:HQ("לְמַהֵר לְשַׁלְּחָם מִן־הָאָרֶץ",FILL+"to ____ and send them out of the land"),o:["hurry","gather","wait","count"],a:[0],why:`To <b>hurry</b> and send them out of the land. ${H("לְמַהֵר")} = to hurry.`},
+ {n:3,q:HQ("כִּי אָמְרוּ כֻּלָּנוּ מֵתִים",FILL+"for they said, \"We are all ____!\""),o:["leaving","crying","afraid","dying"],a:[3],why:`"We are all <b>dying</b>!" ${H("מֵתִים")} = dying.`},
+ {n:4,q:HQ("וַיִּשָּׂא הָעָם אֶת־בְּצֵקוֹ",FILL+"The people ____ their dough"),o:["baked","shared","carried","forgot"],a:[2],why:`The people <b>carried</b> their dough. ${H("בָּצֵק")} = dough.`},
+ {n:5,q:HQ("טֶרֶם יֶחְמָץ",FILL+"before it could become ____"),o:["chametz","matzah","cold","burned"],a:[0],why:`Before it could become <b>chametz</b>. ${H("טֶרֶם")} = before.`},
+ {n:6,q:HQ("מִשְׁאֲרֹתָם צְרֻרֹת בְּשִׂמְלֹתָם",FILL+"their kneading bowls were ____ in their clothes"),o:["hidden","washed","forgotten","wrapped"],a:[3],why:`Their kneading bowls were <b>wrapped</b> in their clothes. ${H("צְרֻרֹת")} = wrapped.`},
+ {n:7,q:HQ("עַל־שִׁכְמָם",FILL+"on their ____"),o:["heads","shoulders","animals","wagons"],a:[1],why:`On their <b>shoulders</b>. ${H("שְׁכֶם")} = shoulder.`},
+ {n:8,q:HQ("אַף עַל פִּי שֶׁבְּהֵמוֹת הַרְבֵּה הוֹלִיכוּ עִמָּהֶם",FILL+"Even though they took many ____ with them"),o:["children","vessels","animals","clothes"],a:[2],why:`Even though they took many <b>animals</b> with them. ${H("בְּהֵמוֹת")} = animals.`},
+ {n:9,q:HQ("מְחַבְּבִים הָיוּ אֶת הַמִּצְוָה",FILL+"they ____ the mitzvah"),o:["finished","loved","learned","remembered"],a:[1],why:"They <b>loved</b> the mitzvah, so they carried it themselves."},
+ {n:10,q:HQ("וּבְנֵי־יִשְׂרָאֵל עָשׂוּ כִּדְבַר מֹשֶׁה",FILL+"Bnei Yisrael did as Moshe had ____"),o:["said","hoped","dreamed","written"],a:[0],why:`Bnei Yisrael did as Moshe had <b>said</b>. ${H("דְּבַר")} = the word of.`},
+ {n:11,q:HQ("וַיִּשְׁאֲלוּ מִמִּצְרַיִם",FILL+"they ____ from Mitzrayim"),o:["ran away","came back","asked for","bought"],a:[2],why:`They <b>asked for</b> things from Mitzrayim. ${H("וַיִּשְׁאֲלוּ")} is from ${H("שׁוֹאֵל")}, ask.`},
+ {n:12,q:HQ("כְּלֵי־כֶסֶף וּכְלֵי זָהָב",FILL+"vessels of ____ and vessels of gold"),o:["copper","glass","clay","silver"],a:[3],why:`Vessels of <b>silver</b> and vessels of gold. ${H("כֶּסֶף")} = silver.`},
+ {n:13,q:HQ("וּשְׂמָלֹת",FILL+"and ____"),o:["clothes","shoes","dough","jewels"],a:[0],why:"And <b>clothes</b>."},
+ {n:14,q:HQ("אַף הֵן הָיוּ חֲשׁוּבוֹת לָהֶם",FILL+"The clothes were even more ____ to them"),o:["beautiful","important","comfortable","surprising"],a:[1],why:`The clothes were even more <b>important</b> to them. ${H("חָשׁוּב")} = important.`},
+ {n:15,q:HQ("מִן הַכֶּסֶף וּמִן הַזָּהָב",MEAN),o:["than the clothes and the gold","with the silver and the gold","with the clothes and the gold","than the silver and the gold"],a:[3],why:"Than the silver and the gold."},
+ {n:16,q:HQ("וְהַמְאֻחָר בַּפָּסוּק חָשׁוּב",FILL+"what comes ____ in the pasuk is the most important"),o:["first","twice","last","next"],a:[2],why:`What comes <b>last</b> in the pasuk is the most important. ${H("מְאֻחָר")} = late, at the end.`},
+ {n:17,q:HQ("וַיַּשְׁאִלוּם",MEAN),o:["and they lent to them","and they sold to them","and they ran to them","and they spoke to them"],a:[0],why:"And they lent to them: Mitzrayim let them take the things."},
+ {n:18,q:HQ("וַיקֹוָק נָתַן אֶת־חֵן הָעָם בְּעֵינֵי מִצְרַיִם",FILL+"Hashem gave the people ____ in the eyes of Mitzrayim"),o:["fear","favor","strength","pity"],a:[1],why:`Hashem gave the people <b>favor</b> in the eyes of Mitzrayim. ${H("חֵן")} = favor: people like you and want to help you.`},
+ {n:19,q:HQ("וַיְנַצְּלוּ אֶת־מִצְרָיִם",FILL+"and they ____ Mitzrayim"),o:["forgave","ran out of","looked back at","emptied out"],a:[3],why:"And they <b>emptied out</b> Mitzrayim."},
+ {n:20,q:HQ("אַף מַה שֶּׁלֹּא הָיוּ שׁוֹאֲלִים מֵהֶם הָיוּ נוֹתְנִים לָהֶם",FILL+"Even what they did not ____ for, they gave to them"),o:["pay","look","ask","work"],a:[2],why:`Even what they did not <b>ask</b> for, they gave to them. ${H("שׁוֹאֲלִים")} = ask.`},
+ {n:21,q:HQ("אַתָּה אוֹמֵר אֶחָד?",MEAN),o:["\"You say one?\"","\"You say two?\"","\"Who said one?\"","\"Who took two?\""],a:[0],why:"\"You say one?\""},
+ {n:22,q:HQ("טֹל שְׁנַיִם וָלֵךְ",FILL+"\"Take ____ and go!\""),o:["one","two","all","gold"],a:[1],why:`"Take <b>two</b> and go!" ${H("שְׁנַיִם")} = two.`}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const B=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {bonus:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const OWN=(ex)=>({w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:ex+" If you get stuck, tap Back and look again.",he:""});
+
+const LEVELS=[
+ {id:"start",name:"Start here",ico:"🌙",sub:"The night of Makkas Bechoros",
+  intro:"Shalom! Before the pesukim, let's see where we are in the story.",
+  cards:[
+   {w:"The big night",pic:()=>emo("🌙🏠"),say:"It is the night of the 15th of Nissan. The Yidden are in their houses, eating the Korban Pesach with matzah.",ex:"Hashem passes over their houses.",he:"לֵיל פֶּסַח"},
+   {w:"Makkas Bechoros",pic:()=>emo("🕛😱"),say:"At midnight the firstborn of Mitzrayim die. There is crying in every house of the Mitzrim.",ex:"A bechor is the first child born in a family.",he:"מַכַּת בְּכוֹרוֹת"},
+   {w:"Pharaoh gives up",pic:()=>emo("👑🏃"),say:"Pharaoh gets up in the middle of the night. He calls Moshe and Aharon: \"Get up and go out!\"",ex:"After so many times of saying NO, now he says GO!",he:"קוּמוּ צְּאוּ"},
+   {w:"Our four pesukim",pic:()=>emo("🎒➡️"),say:"What happens next? The Mitzrim push them to leave. They take their dough. They get silver, gold and clothes.",ex:"Mitzrayim = the land of Egypt, and also its people. One man is a Mitzri. Many are Mitzrim.",he:"שְׁמוֹת יב, לג–לו"}],
+  acts:[{type:"mcq",qs:[
+    B("What happened at midnight?",["Makkas Bechoros","The splitting of the sea","The makkah of darkness"],0,"Makkas Bechoros."),
+    B("What did Pharaoh tell Moshe and Aharon that night?",["Get up and go out!","Come back tomorrow!","Take only the men!"],0,"\"Get up and go out!\""),
+    B("What is a bechor?",["The first child born in a family","The last child born in a family","The strongest son in a family"],0,"The first child born in a family.")]},
+   {type:"order",q:"Put the story in order. Tap what came FIRST.",items:[{e:"🍖",t:"They eat the Korban Pesach"},{e:"🕛",t:"Makkas Bechoros at midnight"},{e:"👑",t:"Pharaoh says: Go out!"},{e:"🎒",t:"The Yidden leave with their dough"}]}]},
+
+ {id:"hurry",name:"The scared Mitzrim",ico:"😨",sub:"Pasuk 33",
+  intro:"The Mitzrim are very scared. Listen to what they say!",
+  cards:[
+   {w:"They pushed",pic:()=>emo("👉🚪"),say:"Mitzrayim urged the people. To urge is to push someone with words, again and again: \"Please go! Go now!\"",ex:"Ima says \"Get your shoes, the bus is here, let's go!\" She is urging you.",he:"וַתֶּחֱזַק מִצְרַיִם עַל־הָעָם"},
+   {w:"Hurry!",pic:()=>emo("⏰🏃"),say:"They wanted to hurry and send them out of the land.",ex:"לְמַהֵר = to hurry. מִן־הָאָרֶץ = out of the land.",he:"לְמַהֵר לְשַׁלְּחָם מִן־הָאָרֶץ"},
+   {w:"Why were they so scared?",pic:()=>emo("😨"),say:"They said: \"We are all dying!\"",ex:"כֻּלָּנוּ = all of us. מֵתִים = dying.",he:"כִּי אָמְרוּ כֻּלָּנוּ מֵתִים"},
+   {w:"Why did they say ALL?",pic:()=>emo("🏠❓"),say:"Moshe had warned only about the firstborn. But Rashi says the Mitzrim saw five or ten die in one house! So they thought: soon it will be everybody.",ex:"That was more than they expected from Moshe's warning.",he:""},
+   OWN("What did the Mitzrim want the Yidden to do? What were they afraid of?")],
+  acts:[{type:"mcq",qs:[TQ(1),TQ(2),TQ(3),
+    B("Moshe warned that only the firstborn would die. Why did the Mitzrim say \"ALL\"?",["They saw many die in one house","They did not hear Moshe's warning","They forgot who the firstborn were"],0,"Rashi: they saw five or ten die in one house."),
+    TH("Your friend says ten times: \"Come on, come out and play! Come now!\" Which word tells what he is doing?",["He is urging you","He is lending to you","He is wrapping you"],0,"To urge is to push someone with words.")]}]},
+
+ {id:"dough",name:"The dough",ico:"🥣",sub:"Pasuk 34",
+  intro:"No time to bake! What do they do with the dough?",
+  cards:[
+   {w:"They carried their dough",pic:()=>emo("🥣🚶"),say:"The people carried their dough before it could become chametz.",ex:"Dough that waits too long puffs up. That is chametz. They were rushed out, so it had no time!",he:"וַיִּשָּׂא הָעָם אֶת־בְּצֵקוֹ טֶרֶם יֶחְמָץ"},
+   {w:"Wrapped in clothes",pic:IM("bowl","A kneading bowl wrapped in cloth, drawn on the worksheet"),say:"Their kneading bowls were wrapped in their clothes, on their shoulders.",ex:"To knead is to push and squeeze dough with your hands. A kneading bowl is where you do it.",he:"מִשְׁאֲרֹתָם צְרֻרֹת בְּשִׂמְלֹתָם עַל־שִׁכְמָם"},
+   OWN("What did they carry? How did they carry it? Why was it not chametz?")],
+  acts:[{type:"mcq",qs:[TQ(4),TQ(5),TQ(6),TQ(7),
+    B("Why did the dough have no time to become chametz?",["The Mitzrim rushed them out","The night was much too cold","They mixed it without water"],0,"The Mitzrim hurried them out of the land."),
+    TH("Someone mixes flour and water and then goes to sleep for the night. What will the dough be in the morning?",["Chametz, because it waited too long","Matzah, because nobody baked it","Matzah, because it is still flat"],0,"Dough that waits too long becomes chametz.")]}]},
+
+ {id:"rashi34",name:"Rashi's question",ico:"❤️",sub:"Rashi on pasuk 34",
+  intro:"Rashi asks a question. Let's ask it too!",
+  cards:[
+   {w:"Rashi's question",pic:()=>emo("🫏❓"),say:"They took many animals with them. An animal can carry heavy things! So why did the people carry the bundles on their own shoulders?",ex:"אַף עַל פִּי = even though. בְּהֵמוֹת הַרְבֵּה = many animals.",he:"אַף עַל פִּי שֶׁבְּהֵמוֹת הַרְבֵּה הוֹלִיכוּ עִמָּהֶם"},
+   {w:"Rashi's answer",pic:()=>DIA.why(),say:"They loved the mitzvah! When you love something, you want to hold it yourself.",ex:"On Sukkos, do you want to carry your own esrog? The same idea!",he:"מְחַבְּבִים הָיוּ אֶת הַמִּצְוָה"},
+   {w:"Which mitzvah?",pic:()=>emo("🫓🌿"),say:"Rashi explains that they were carrying what was left over from the matzah and maror they ate that night (not the meat!). That is the mitzvah they loved.",ex:"There are two ways to explain מִשְׁאֲרֹתָם. The worksheet says \"their kneading bowls\". Rashi says \"their leftovers\". On the worksheet, use the worksheet's words.",he:"שְׁיָרֵי מַצָּה וּמָרוֹר"},
+   OWN("What is Rashi's question? What is his answer?")],
+  acts:[{type:"mcq",qs:[TQ(8),TQ(9),
+    B("What is Rashi's question?",["Why not put the bundles on the animals?","Why did they wrap the bundles in clothes?","Why did they take so many animals along?"],0,"They had many animals, so why carry the bundles on their shoulders?"),
+    TH("Shimon can put his new siddur on the cart. He holds it in his hands the whole way. What does Rashi teach us about him?",["He loves the mitzvah","He does not trust the cart","He is stronger than others"],0,"When you love a mitzvah, you carry it yourself.")]}]},
+
+ {id:"asked",name:"Not with empty hands",ico:"🏺",sub:"Pasuk 35, with Rashi",
+  intro:"Now the Yidden get ready to go. What will they take along?",
+  cards:[
+   {w:"They did what Moshe said",pic:()=>emo("👂✅"),say:"Bnei Yisrael did as Moshe had said. They asked for things from Mitzrayim.",ex:"Earlier, in perek 11, Hashem told Moshe to tell the people to ask for silver and gold.",he:"וּבְנֵי־יִשְׂרָאֵל עָשׂוּ כִּדְבַר מֹשֶׁה וַיִּשְׁאֲלוּ מִמִּצְרַיִם"},
+   {w:"What did they ask for?",pic:IM("three","A silver cup, a gold cup and clothes, drawn on the worksheet"),say:"Vessels of silver, vessels of gold, and clothes.",ex:"Vessels are things like cups, bowls and plates.",he:"כְּלֵי־כֶסֶף וּכְלֵי זָהָב וּשְׂמָלֹת"},
+   {w:"Why are the clothes last?",pic:()=>DIA.last(),say:"Rashi says: the clothes were even more important to them than the silver and the gold. What comes last in the pasuk is the most important.",ex:"חָשׁוּב = important. מִן הַכֶּסֶף = than the silver. מְאֻחָר = last.",he:"וְהַמְאֻחָר בַּפָּסוּק חָשׁוּב"},
+   OWN("What three things did they ask for? Why are the clothes last?")],
+  acts:[{type:"mcq",qs:[TQ(10),TQ(11),TQ(12),TQ(13),TQ(15),TQ(14),TQ(16),
+    TH("If Rashi's rule works here, what was more important to them: the gold or the silver?",["Gold, because it comes later","Silver, because it comes first","Both were exactly the same"],0,"Rashi himself tells us only about the clothes. But if we use his rule on the whole list, gold comes after silver.")]},
+   {type:"order",q:"Put them in the order of the pasuk. Tap what comes FIRST.",items:[{e:"🥈",t:"Silver vessels"},{e:"🥇",t:"Gold vessels"},{e:"👕",t:"Clothes"}]}]},
+
+ {id:"two",name:"Why did they say yes?",ico:"🤲",sub:"Pasuk 36, with Rashi",
+  intro:"Last station! Why did the Mitzrim say yes?",
+  cards:[
+   {w:"Hashem gave them favor",pic:()=>emo("😊✨"),say:"Hashem gave the people favor in the eyes of Mitzrayim.",ex:"חֵן = favor. When you find favor in someone's eyes, he likes you and wants to help you. The Mitzrim were scared, and Hashem also made them like the Yidden.",he:"וַיקֹוָק נָתַן אֶת־חֵן הָעָם בְּעֵינֵי מִצְרַיִם"},
+   {w:"They lent to them",pic:()=>emo("🤲🏆"),say:"And they lent to them. The Mitzrim handed over their things.",ex:"To lend is to let someone take and use your things. וַיִּשְׁאֲלוּ = the Yidden asked. וַיַּשְׁאִלוּם = the Mitzrim lent.",he:"וַיַּשְׁאִלוּם"},
+   {w:"More than they asked!",pic:()=>DIA.two(),say:"Rashi says: even what they did not ask for, the Mitzrim gave to them. \"You say one? Take two and go!\"",ex:"אַתָּה אוֹמֵר = you say. אֶחָד = one. שְׁנַיִם = two.",he:"אַתָּה אוֹמֵר אֶחָד? טֹל שְׁנַיִם וָלֵךְ"},
+   {w:"Mitzrayim was empty",pic:()=>emo("💰➡️"),say:"And they emptied out Mitzrayim. The Yidden left with so much!",ex:"Long before, Hashem promised Avraham that his children would leave with lots of silver, gold and good things. Now it came true.",he:"וַיְנַצְּלוּ אֶת־מִצְרָיִם"},
+   OWN("Why did the Mitzrim give? How much did they give? What was left in Mitzrayim?")],
+  acts:[{type:"mcq",qs:[TQ(17),TQ(18),TQ(20),TQ(21),TQ(22),TQ(19),
+    B("Why did the Mitzrim want to give so much?",["Hashem gave the people favor","Pharaoh paid them to do it","Moshe gave them gold for it"],0,"Hashem gave the people favor in the eyes of Mitzrayim."),
+    TH("A Yid asks a Mitzri for three plates. What might the Mitzri say, in Rashi's way?",["\"Take six and go!\"","\"Take three and go!\"","\"Take one and go!\""],0,"They gave even more than they were asked for.")]},
+   {type:"sort",q:"Who did it?",bins:[{id:"y",t:"Bnei Yisrael",e:"🎒"},{id:"m",t:"The Mitzrim",e:"🏺"}],items:[{e:"📣",t:"Said: \"We are all dying!\"",b:"m",why:"The Mitzrim said it. They were scared."},{e:"🥣",t:"Carried dough on their shoulders",b:"y",why:"Bnei Yisrael carried it."},{e:"🙋",t:"Asked for silver, gold and clothes",b:"y",why:"Bnei Yisrael asked."},{e:"🤲",t:"Lent and gave even more",b:"m",why:"The Mitzrim gave."}]}]}
+];
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("bo1233-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("bo1233-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">🐑</div><div class="bubble">Hi! Let's learn Shemos 12:33 to 36: leaving with the dough. Start with the first station. Finish each station to win stars, then take the final quiz!</div></div>
+  <div class="row"><h1>Bo 12:33 Quest</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Final Quiz</h3><small>22 questions: all 19 blanks from the worksheet, and 3 more phrases</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">🐑</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Final Quiz 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];
+  function ask(){const q=TEST[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 ${q.n} / ${TEST.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/TEST.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===TEST.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<TEST.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/TEST.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / ${TEST.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You know all four pesukim!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.n}. ${q.q}</b>${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the quiz again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>

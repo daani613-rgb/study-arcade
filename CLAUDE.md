@@ -92,3 +92,9 @@
 - Q10 and Q11 keep the key's answer but also accept a second true answer (`alt`): the Gemara ends the last bracha with shomea tefillah, and Mishnah 7:2 also gives "at the same time". The feedback tells the child to pick the key's answer on paper.
 - Q13 (Rebbe Eliezer, 5th) follows the key and the Gemara; the plain Mishnah lists his sheep with the two rams.
 - Reviewed by a rebbe adversary, a guesser/designer and a 9-year-old learner persona; fixes applied. Mishnah commentaries were checked mostly from memory and web summaries. The guessing test was not run again after the fixes. Not verified with the real learner yet.
+
+## Bo 12:33 Quest (games/bo12-33.html), built 2026-12-30
+- Source: Rabbi Morris's fill-in-the-blanks sheet on Shemos 12:33 to 36 with Rashi, and its key. Classic engine (skill study-test-game-classic), a separate game like Yoma 7:3, not a unit in games/bo12.html. No test was sent, so it ends with "The Final Quiz": all 19 blanks plus 3 more phrases from the sheet. 6 stations and the quiz; total 7. The content (DIA, TEST, LEVELS) can be edited inside the HTML file, before the engine comment.
+- The sheet translates mish'arosam as "their kneading bowls"; Rashi says it means the leftovers of the matzah and maror. A card teaches both and says to use the sheet's words on the sheet.
+- Rashi says only that the clothes were more important than the silver and gold. Gold over silver appears only in a Think question that says "if we use his rule".
+- Reviewed by a rebbe adversary (all 19 blanks match; Rashi mostly checked from memory), a guesser/designer and a 9-year-old learner persona; fixes applied. Not changed: the final quiz uses the same choices as the stations. The guessing test was not run again after the fixes. Not verified with the real learner yet.
