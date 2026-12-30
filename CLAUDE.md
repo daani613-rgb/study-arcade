@@ -85,3 +85,10 @@
 - 6 stations and the quiz; total 7. The content (DIA, TEST, LEVELS) can be edited inside the HTML file, before the engine comment. The engine's fixed "25" question count is replaced with TEST.length here.
 - Rebbe reviewer: all 7 blanks match the key. The game follows the mishnah's plain wording for when the korbanos are offered; the reviewer reported (from web summaries only) that Gemara Yoma 70 and Bartenura order them differently. A card says the Gemara discusses the order. Open question for Rabbi Morris.
 - Fixed after the test-wise/design review: distractors that gave the answer away, question order leaks, small diagram text, focus box. The guessing test was not run again after the fixes. Not verified with the learner yet.
+
+## Yoma 7 Test Quest (games/yoma7test.html), built 2026-12-30
+- Source: Rabbi Morris's Yoma 7 Practice Test (25 questions) and short key. Classic engine (skill study-test-game-classic). 9 stations and the 25-question practice test; total 10. All 19 key bonuses are included. The content (DIA, TEST, LEVELS) can be edited inside the HTML file, before the engine comment.
+- Q14 follows Mishnah 7:3 (third tevila), not the key (fifth), by the owner's rule that the Mishnah wins. The feedback says what the key says and to ask Rabbi Morris.
+- Q10 and Q11 keep the key's answer but also accept a second true answer (`alt`): the Gemara ends the last bracha with shomea tefillah, and Mishnah 7:2 also gives "at the same time". The feedback tells the child to pick the key's answer on paper.
+- Q13 (Rebbe Eliezer, 5th) follows the key and the Gemara; the plain Mishnah lists his sheep with the two rams.
+- Reviewed by a rebbe adversary, a guesser/designer and a 9-year-old learner persona; fixes applied. Mishnah commentaries were checked mostly from memory and web summaries. The guessing test was not run again after the fixes. Not verified with the real learner yet.

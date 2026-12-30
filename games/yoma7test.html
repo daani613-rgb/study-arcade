@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}
+.lib-back{position:fixed;left:max(12px,env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:50;font:700 14px system-ui,sans-serif;padding:8px 14px;border-radius:999px;background:rgba(20,20,40,.82);color:#fff;text-decoration:none}.dia{margin:0;width:100%;box-sizing:border-box;background:var(--bg);border-radius:16px;padding:6px;border:2px solid var(--line)}
+.dia svg{width:100%;height:auto;display:block}
+.picbox:has(.dia),.picbox:has(.ph){display:block;width:100%}
+.ph{margin:0}.ph img{width:100%;max-height:320px;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.ph figcaption{font-size:.8rem;color:var(--muted);margin-top:6px;text-align:left}.ph figcaption a{color:var(--muted)}
+.ph.noimg img{display:none}.ph.noimg figcaption{display:none}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ink)!important;outline-offset:3px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn:not(.soft),:root:not([data-theme="light"]) .station.final{background:#2554b0;color:#fff}}
+:root[data-theme="dark"] .btn:not(.soft),:root[data-theme="dark"] .station.final{background:#2554b0;color:#fff}
+#app{padding-bottom:24px}.lib-back{position:static!important;display:inline-flex;margin:8px 16px 24px}.opt.ok .l,.opt.no .l{color:var(--ink)}.ph img{object-fit:contain}.picbox:has(.dia){padding:0;background:none}@media (max-width:420px){.panel{padding:12px}}
+</style>
+</head><body>
+<a class="lib-back" href="../">&larr; All games</a>
+<title>Yoma 7 Test Quest</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800&family=Frank+Ruhl+Libre:wght@500;700&display=swap">
+<style>
+/* Yoma perek 7 practice for a 9-year-old: a Start-here station, 8 stations with every key bonus, then Rabbi Morris's 25-question practice test. Built in the study-test-game-classic engine. */
+:root{
+  --bg:#f6ead2; --card:#fffaf0; --ink:#2b2140; --muted:#6c6280; --line:#e6d3ad;
+  --accent:#2f6fd6; --accent-soft:#dbe7fb; --good:#1f9a5b; --good-soft:#d5f3e3; --bad:#d63b3b; --bad-soft:#fbe0de; --sun:#f0a92b; --hl:#d6336c;
+  --display:"Baloo 2","Trebuchet MS",system-ui,sans-serif; --body:"Nunito","Segoe UI",system-ui,sans-serif; --heb:"Frank Ruhl Libre","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1c1712; --card:#2a2219; --ink:#f3eadb; --muted:#b8a990; --line:#45392a;
+  --accent:#7fa8f0; --accent-soft:#25344f; --good:#4fd18b; --good-soft:#173d2a; --bad:#ff6b6b; --bad-soft:#4a1d1d; --sun:#f5be55; --hl:#ff7aa8; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.45;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px 40px}
+.wrap{max-width:620px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:2rem} h2{font-size:1.55rem} h3{font-size:1.2rem}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hb{font-family:var(--heb);font-weight:700;font-size:1.15em;unicode-bidi:isolate;direction:rtl}
+.guide{display:flex;gap:12px;align-items:flex-start}
+.guide .face{font-size:3rem;line-height:1;flex:none}
+.bubble{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:700;min-width:0}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.btn{font-family:var(--display);font-weight:700;font-size:1.15rem;border:0;border-radius:16px;padding:12px 20px;cursor:pointer;background:var(--accent);color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.soft{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.pill{font-family:var(--display);font-weight:700;background:var(--accent-soft);border-radius:999px;padding:3px 12px;font-variant-numeric:tabular-nums}
+.stations{display:flex;flex-direction:column;gap:12px}
+.station{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:12px 16px;cursor:pointer;text-align:left;width:100%}
+.station .ico{font-size:2.2rem;width:58px;height:58px;display:grid;place-items:center;background:var(--bg);border-radius:16px;flex:none}
+.station .txt{flex:1;min-width:0}
+.station small{display:block;color:var(--muted);font-weight:700;font-size:.9rem}
+.stars{font-size:1.05rem;letter-spacing:2px;white-space:nowrap}
+.station.final{background:var(--accent);border-color:var(--accent);color:#fff}
+.station.final small{color:#fff;opacity:.9}
+.station.final .ico{background:rgba(255,255,255,.22)}
+.learn{display:flex;flex-direction:column;gap:12px}
+.picbox{background:var(--bg);border-radius:18px;padding:14px;display:grid;place-items:center;min-height:120px;text-align:center}
+.emo{font-size:3.8rem;line-height:1.15;letter-spacing:6px;text-align:center}
+.bigheb{font-family:var(--heb);font-size:2.6rem;font-weight:700;direction:rtl;line-height:1.3}
+.bigheb .p1{color:var(--hl)} .bigheb .p2{color:var(--accent)}
+.legend{display:flex;flex-direction:column;gap:4px;font-weight:800;font-size:1rem;margin-top:6px}
+.legend .p1{color:var(--hl)} .legend .p2{color:var(--accent)}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:800;color:var(--accent);line-height:1.1}
+.say{font-size:1.15rem;font-weight:800;margin:0}
+.ex{margin:0;background:var(--good-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.he{margin:0;color:var(--muted);font-weight:700;direction:rtl;text-align:right}
+.animals{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
+.animals div{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem}
+.animals span{font-size:2.3rem}
+.dots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.q{font-size:1.25rem;font-weight:800;margin:0}
+.tag{align-self:flex-start;font-family:var(--display);font-weight:700;background:var(--sun);color:#2b1d00;border-radius:999px;padding:2px 12px;font-size:.95rem}
+.big-item{display:flex;flex-direction:column;align-items:center;gap:4px;background:var(--bg);border-radius:18px;padding:14px;text-align:center}
+.big-item .emo{font-size:3.6rem}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:3px solid var(--line);background:var(--card);border-radius:18px;padding:12px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font-family:var(--display);font-weight:700;font-size:1.1rem;line-height:1.15}
+.bin span{font-size:2.2rem}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;font-weight:800;cursor:pointer;font-size:1.05rem;display:flex;gap:8px;align-items:baseline}
+.opt .l{font-family:var(--display);color:var(--accent);flex:none}
+.opt.pick{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 22%,var(--card))}
+.opt.ok,.bin.ok{border-color:var(--good);background:var(--good-soft)}
+.opt.no,.bin.no{border-color:var(--bad);background:var(--bad-soft)}
+.shake{animation:shake .35s}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{border:3px solid var(--line);background:var(--card);border-radius:16px;padding:8px 10px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:100px;max-width:150px;font-weight:800;font-size:.92rem;text-align:center}
+.tile span{font-size:2.4rem}
+.tile.used{opacity:.25;cursor:default}
+.tile.no{border-color:var(--bad)}
+.seq{display:flex;gap:8px;justify-content:center;min-height:70px;background:var(--bg);border-radius:16px;padding:8px;flex-wrap:wrap;align-items:center}
+.seq span{font-size:2.4rem}
+.seq .arrow{font-size:1.3rem;color:var(--muted)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.col{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mt{border:3px solid var(--line);background:var(--card);border-radius:14px;padding:10px;font-weight:800;cursor:pointer;min-height:54px;font-size:1.05rem;text-align:center}
+.mt.sel{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.mt.done{border-color:var(--good);background:var(--good-soft);cursor:default}
+.mt.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb{font-weight:800;margin:0;min-height:1.4em;padding:10px 12px;border-radius:14px}
+.fb.ok{background:var(--good-soft)}
+.fb.no{background:var(--bad-soft)}
+.fb:empty{padding:0}
+.bar{height:12px;background:var(--bg);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);transition:width .3s}
+.huge{font-family:var(--display);font-size:3.6rem;font-weight:800;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+[tabindex="-1"]:focus{outline:none!important}.hq{display:block;text-align:right;font-size:1.3em;line-height:1.5;margin-bottom:4px}.ex .hb{white-space:nowrap}@media(max-width:420px){.pill{font-size:.9rem;padding:3px 9px}.btn{padding:10px 15px}}@media(max-width:360px){.station{flex-wrap:wrap}.station .stars{flex-basis:100%;text-align:center}}
+.bigstars{font-size:3rem;text-align:center;letter-spacing:6px}
+.miss{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.miss li{background:var(--bad-soft);border-radius:14px;padding:10px 12px;font-weight:700}
+.miss b{display:block}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:420px){.emo{font-size:3rem}.bigheb{font-size:2.1rem}.animals span{font-size:1.9rem}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const H=t=>`<span class="hb">${t}</span>`;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const hw=t=>t.replace(/[֐-׿][֐-׿\s'״׳]*[֐-׿]|[֐-׿]/g,m=>`<bdi class="hb">${m}</bdi>`);
+const emo=s=>`<div class="emo">${s}</div>`;
+
+/* ===== Diagrams: drawn for this perek, every label taken from the test and key ===== */
+const cssv=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim()||"#2b2140";
+const svg=(vb,body,label)=>(body=body.replace(/var\((--[a-z-]+)\)/g,(m,v)=>cssv(v)),`<figure class="dia"><svg viewBox="${vb}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit">${body}</svg></figure>`);
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||"middle"}" font-size="${Math.max(o.s||14,13)}" font-weight="${o.w||700}" fill="${o.c||"var(--ink)"}"${o.he?' direction="rtl" unicode-bidi="plaintext"':""}>${t}</text>`;
+const BOX=(x,y,w,h,f,st)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f||"var(--card)"}" stroke="${st||"var(--line)"}" stroke-width="2"/>`;
+const ARROW=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c||"var(--ink)"}" stroke-width="2.5" marker-end="url(#ah)"/>`;
+const DEFS=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--ink)"/></marker></defs>`;
+const GOAT=(x,y,s=1,c="#8b6b4a")=>`<g transform="translate(${x},${y}) scale(${s})"><ellipse cx="0" cy="0" rx="34" ry="18" fill="${c}"/><rect x="-26" y="10" width="7" height="24" rx="3" fill="${c}"/><rect x="-10" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="8" y="12" width="7" height="22" rx="3" fill="${c}"/><rect x="22" y="10" width="7" height="24" rx="3" fill="${c}"/><circle cx="36" cy="-16" r="13" fill="${c}"/><path d="M30,-28 q-6,-14 -16,-16 M40,-28 q4,-14 14,-14" stroke="#5a4632" stroke-width="3" fill="none"/><circle cx="40" cy="-18" r="2.2" fill="#222"/><path d="M42,-4 l3,10 l-6,-3z" fill="#5a4632"/></g>`;
+
+const IMG={};
+const IM=(k,alt)=>()=>{const v=IMG[k];if(!v)return emo("📜");const src=typeof v==="string"?v:v.src;
+ const cap=typeof v==="string"?(src.startsWith("data:image/svg")?"":"Drawing from Rabbi Morris's worksheet"):v.credit;
+ return `<figure class="ph"><img src="${src}" alt="${alt}" loading="lazy" onerror="this.closest('figure').classList.add('noimg')">${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`};
+
+/* ===== Diagrams ===== */
+const ROWS=(title,rows,label)=>{let b=T(180,26,title,{s:20});rows.forEach((r,i)=>{const y=40+i*62;b+=BOX(8,y,344,54,r[2]?"var(--card)":"var(--accent-soft)",r[2]?"var(--line)":"var(--accent)")+T(180,y+23,r[0],{s:19})+T(180,y+45,r[1],{s:18,w:600})});return svg(`0 0 360 ${46+rows.length*62}`,b,label)};
+const DIA={
+ tevilos:()=>ROWS("The 5 tevilos of Yom Kippur",[
+  ["1 · Gold 👑","🌅 morning Tamid"],["2 · Linen 🤍","the Kodesh Kodashim",1],["3 · Gold 👑","🐏🐏 his ram, the nation's ram"],["4 · Linen 🤍","take out ladle and shovel",1],["5 · Gold 👑","🌇 afternoon Tamid"]],
+  "Five tevilos: gold for the morning Tamid, linen for the Kodesh Kodashim, gold for the two rams, linen to take out the ladle and shovel, gold for the afternoon Tamid"),
+ chain:()=>ROWS("Pass the sefer Torah ⬇️",[["1 · Chazzan haknesses","takes it out"],["2 · Head of the shul","gives it to the deputy",1],["3 · The deputy","gives it to the Cohen Gadol"],["4 · Cohen Gadol 👑","reads it",1]],"From the chazzan to the head of the shul, to the deputy, to the Cohen Gadol"),
+ wear:()=>ROWS("To read the Torah he may wear",[["White linen clothes","or"],["His own white clothes","both are fine!",1]],"White linen clothes or his own white clothes"),
+ count:()=>ROWS("13 korbanos",[["🐑🐑🐑🐑🐑🐑🐑","7 sheep"],["🐂🐂","2 bulls",1],["🐐🐐","2 goats"],["🐏🐏","2 rams",1]],"7 sheep, 2 bulls, 2 goats and 2 rams make 13"),
+ eight:()=>svg("0 0 360 330",T(180,26,"The Cohen Gadol's 8 clothes",{s:20})+
+  BOX(8,40,344,130)+T(180,64,"4 that every Cohen wears",{s:19})+T(95,98,"pants",{s:19,w:600})+T(265,98,"shirt",{s:19,w:600})+T(95,140,"belt",{s:19,w:600})+T(265,140,"turban",{s:19,w:600})+
+  BOX(8,184,344,136,"var(--accent-soft)","var(--accent)")+T(180,208,"+ 4 only for the Cohen Gadol",{s:19})+T(95,240,"me'il",{s:20})+T(95,260,"cloak",{s:18,w:600})+T(265,240,"ephod",{s:20})+T(265,260,"apron",{s:18,w:600})+T(95,288,"choshen",{s:20})+T(95,308,"breastplate",{s:18,w:600})+T(265,288,"tzitz",{s:20})+T(265,308,"gold plate",{s:18,w:600}),
+  "Pants, shirt, belt and turban for every Cohen, plus the me'il, ephod, choshen and tzitz for the Cohen Gadol"),
+ tzitz:()=>svg("0 0 360 170",`<rect x="20" y="30" width="320" height="110" rx="14" fill="#f3c64e" stroke="#a87812" stroke-width="3"/>`+
+  `<text x="180" y="75" text-anchor="middle" font-size="26" font-weight="700" fill="#3a2600">Hashem</text><text x="180" y="120" text-anchor="middle" font-size="26" font-weight="700" fill="#3a2600">Kodesh La-</text>`,"A gold plate with the word Hashem on the top line and Kodesh La on the line under it"),
+ letters:()=>{const r=(y,n,a,c)=>BOX(8,y,344,56)+T(300,y+38,n,{s:28,he:1})+T(222,y+36,"+",{s:22})+T(165,y+38,a,{s:a==="nothing"?19:28,he:a!=="nothing",c:"var(--hl)"})+T(52,y+36,c,{s:19});
+  return svg("0 0 360 226",T(180,26,"Letters added to the name",{s:20})+r(40,"בנימין","nothing","= 6")+r(102,"לוי","רהם","= 6")+r(164,"גד","שבטי","= 6"),"Binyamin has nothing added, Levi has three letters added, Gad has the word shivtei added. Each comes to six letters")},
+ chana:()=>{const L=(y,w,c)=>[...w].map((x,i)=>BOX(262-i*66,y,58,58,c)+T(291-i*66,y+42,x,{s:32})).join("");
+  return svg("0 0 360 262",T(180,26,"The same 4 letters!",{s:20})+L(42,"שכרה","var(--bad-soft)")+T(180,126,"Eli read: shikora, drunk",{s:19})+L(148,"כשרה","var(--good-soft)")+T(180,234,"Really: ksheira, a good woman",{s:19}),"The same four letters can spell shikora, drunk, or ksheira, a good woman")},
+ ask:()=>svg("0 0 360 250",DEFS+T(180,26,"Asking the Urim V'tumim",{s:20})+
+  BOX(70,42,220,46,"var(--good-soft)","var(--good)")+T(180,72,"The Aron",{s:19})+ARROW(180,116,180,92)+
+  BOX(70,118,220,46,"var(--accent-soft)","var(--accent)")+T(180,148,"💎 Cohen Gadol",{s:19})+ARROW(180,192,180,168)+
+  BOX(70,194,220,46)+T(180,224,"🧍 The one who asks",{s:19}),"The Cohen Gadol faces the Aron. The person asking stands behind him")
+};
+
+/* ===== Rabbi Morris's Yoma 7 Practice Test, answers from his short key.
+   Q14 follows Mishnah 7:3 (third tevila), not the key (fifth). Q10 and Q11 also accept a second true answer (alt). ===== */
+const KG=H("כֹּהֵן גָּדוֹל");
+const TEST=[
+ {n:1,q:"What clothes did the Cohen Gadol use to go into the Kodesh Kodashim?",o:["his own white clothes","any he wanted","the gold clothes","white linen clothes"],a:[3],why:"White linen clothes."},
+ {n:2,q:"Who took the sefer Torah out of the Aron Kodesh for the Cohen Gadol to read?",o:[H("חַזַּן הַכְּנֶסֶת"),"The Cohen Gadol himself",`the ${H("סְגַן כֹּהֵן גָּדוֹל")}`,`the ${H("רֹאשׁ בֵּית הַכְּנֶסֶת")}`],a:[0],why:`The ${H("חַזַּן הַכְּנֶסֶת")}.`},
+ {n:3,q:"Why did so many people pass the sefer Torah?",o:["to make the Chazzan feel important","to show honor and respect to the Cohen Gadol","to show honor to the sefer Torah","it was too hard for the Cohen Gadol to do himself"],a:[1],why:"To show honor and respect to the Cohen Gadol."},
+ {n:4,q:"The Cohen Gadol read three sections of the Torah. How did he read the <b>third</b> section?",o:["by heart","he rolled the sefer Torah","they brought another sefer Torah","he read it from a chumash"],a:[0],why:"By heart."},
+ {n:5,q:"Why did the Cohen Gadol read the 3rd parsha by heart?",o:["he was too tired to roll the sefer Torah","the people would have to wait","to give honor to the sefer Torah","it was close to the first parsha"],a:[1],why:"Rolling the sefer Torah that far takes time, and the people would have to wait."},
+ {n:6,q:"Why didn't they just bring another sefer Torah for his third reading?",o:["They only had one","It was too much work","People might think the first one was pasul","It wasn't necessary"],a:[2],why:"People might think the first one was pasul (not kosher)."},
+ {n:7,q:"What do the Mishna and (l'havdil) non-Jews call the book of Bemidbar?",o:["Numbers","Bemidbar","Pekudim","Dvarim"],a:[2],why:"Pekudim. The Mishna calls it Chumash Hapekudim, which means the book of the numbers. The English name, Numbers, has the same meaning."},
+ {n:8,q:"The first bracha the Cohen Gadol made was a bracha we make today. What is it?",o:[H("אֲשֶׁר יָצַר"),H("הַמּוֹצִיא לֶחֶם מִן הָאָרֶץ"),H("אֲשֶׁר בָּחַר בָּנוּ מִכָּל הָעַמִּים וְנָתַן לָנוּ אֶת תּוֹרָתוֹ"),H("שִׂים שָׁלוֹם")],a:[2],why:`${H("אֲשֶׁר בָּחַר בָּנוּ")}: the bracha on the Torah.`},
+ {n:9,q:`How many ${H("בְּרָכוֹת")} did the ${KG} make over the Torah?`,o:["8","4","16","2"],a:[0],why:"8 brachos."},
+ {n:10,q:"What was the last bracha the Cohen Gadol made?",o:["he davened for whatever we needed",H("שׁוֹמֵעַ תְּפִלָּה"),H("עַל הַצַּדִּיקִים"),H("עָלֵינוּ לְשַׁבֵּחַ")],a:[0],alt:[1],why:`The key's answer: he davened for whatever we needed. (The Gemara says this bracha ended with the words ${H("שׁוֹמֵעַ תְּפִלָּה")}, so that is a true answer too. On the paper test, pick the key's answer.)`},
+ {n:11,q:`Why couldn't you see both the ${H("שְׂרֵיפַת פַּר וְשָׂעִיר")} and the ${H("קְרִיאַת הַתּוֹרָה")}?`,o:["they were too far apart",`one was ${H("טָמֵא")}`,"it was assur to see both","they were at the same time"],a:[0],alt:[3],why:"The key's answer: they were too far apart. (The Mishna also says they were done at the same time, so that is a true answer too. On the paper test, pick the key's answer.)"},
+ {n:12,q:`According to R. Akiva when were the sheep of the ${H("קָרְבַּן מוּסָף")} offered?`,o:["4th tevila","7th tevila","2nd tevila","1st tevila"],a:[3],why:"The 1st tevila, with the morning Tamid."},
+ {n:13,q:"According to Rebbe Eliezer, which tevila was the korban mussaf in?",o:["the 6th","the 5th","the 4th","the 2nd"],a:[1],why:"The 5th, with the afternoon Tamid. This is how the Gemara explains him."},
+ {n:14,q:"During which tevila are \"his ram and the ram of the nation\" offered?",o:["first","third","fifth","seventh"],a:[1],why:"The third. In the Mishna (7:3) he changes to gold after the reading and offers the two rams. The fourth tevila comes only after that. (Rabbi Morris's key says fifth. Ask him which one he wants!)"},
+ {n:15,q:"Not counting the Korban Tamid of the morning or afternoon, how many korbanos did the Cohen Gadol offer up?",o:["2","13","20","18"],a:[1],why:"13: 7 sheep, 2 bulls, 2 goats and 2 rams."},
+ {n:16,q:"What was done in the fourth tevila?",o:[`sprinkling the blood on the inner ${H("מִזְבֵּחַ")}`,"taking away the ladle and shovel from the kodesh kodashim",`removing the ${H("כַּף וּמַחְתָּה")}`,"the afternoon korban tomid"],a:[1,2],why:`Two answers that mean the same thing! ${H("כַּף")} = ladle, ${H("מַחְתָּה")} = shovel.`},
+ {n:17,q:"How many pieces of clothing did the Cohen Gadol wear?",o:["4","8","10","6"],a:[1],why:"8. (In the white linen clothes of Yom Kippur he wears only 4.)"},
+ {n:18,q:"Which of these used to be used for idol worship?",o:["blue cloak","forehead plate","backwards apron","pants"],a:[2],why:"The backwards apron, the ephod."},
+ {n:19,q:"Where were there bells and \"pomegranates\"?",o:[`on the ${H("מְעִיל")} (blue cloak)`,"around the Aron Kodesh","on the bottom of the backwards apron","on the shirt of the regular cohen"],a:[0],why:`On the ${H("מְעִיל")}, the blue cloak.`},
+ {n:20,q:"Which of these had the words \"Kodesh Lashem\" engraved in it?",o:["the breastplate",`the ${H("צִיץ")} (forehead plate)`,"the blue cloak",`the ${H("חֹשֶׁן מִשְׁפָּט")}`],a:[1],why:`The ${H("צִיץ")}, the forehead plate.`},
+ {n:21,q:"Which of these had the names of the Shevatim engraved on precious stones?",o:[`the ${H("מְעִיל")}`,`the ${H("צִיץ")}`,`the ${H("חֹשֶׁן מִשְׁפָּט")}`,`the ${H("אָרוֹן קֹדֶשׁ")}`],a:[2],why:`The ${H("חֹשֶׁן מִשְׁפָּט")}, the breastplate.`},
+ {n:22,q:`Which of these were allowed to consult the ${H("אוּרִים וְתֻמִּים")}?`,o:[H("מֶלֶךְ"),H("בֵּית דִּין"),`the ${H("לְוִיִּם")}`,"anyone needed by the congregation"],a:[0,1,3],why:"Three answers: the king, Beis Din, and anyone needed by the congregation."},
+ {n:23,q:"Who taught the (WRONG) opinion that only the king and the Beis Din are allowed to consult the Urim V'tumim?",o:["Shaul Hamelech","Dovid Hamelech","Nov Ir Hacohanim","Doeg"],a:[3],why:"Doeg."},
+ {n:24,q:`Where would the person asking the ${KG} stand when he asked his question?`,o:[`behind the ${KG}`,`on the right of the ${KG}`,`facing the ${KG}`,`anywhere in the same room as the ${KG}`],a:[0],why:"Behind the Cohen Gadol, looking toward his back."},
+ {n:25,q:"In what tone of voice would he ask?",o:["shouting","loud, but not shouting","no voice--he would think the question in his head","a quiet tone of voice"],a:[3],why:"A quiet tone of voice."}
+];
+const TQ=n=>TEST.find(x=>x.n===n);
+const TH=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {think:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const B=(q,o,a,why)=>{const ord=shuffle(o.map((x,i)=>i));return {bonus:true,q,o:ord.map(i=>o[i]),a:[ord.indexOf(a)],why}};
+const OWN=(ex)=>({w:"Tell it in your own words",pic:()=>emo("🗣️👨‍👦"),say:"Before the games: close your eyes and tell Abba or Ima, in your OWN words:",ex:ex+" If you get stuck, tap Back and look again.",he:""});
+
+const LEVELS=[
+ {id:"start",name:"Start here",ico:"🏛️",sub:"Yom Kippur in the Beis Hamikdash",
+  intro:"Shalom! Before the test, let's see where we are.",
+  cards:[
+   {w:"The Cohen Gadol's day",pic:()=>emo("🏛️👑"),say:"It is Yom Kippur. The Cohen Gadol does the avodah (service) of the day in the Beis Hamikdash.",ex:"In perek 6, the goat to Azazel was sent away. Perek 7 tells what comes next.",he:"כֹּהֵן גָּדוֹל"},
+   {w:"The Kodesh Kodashim",pic:()=>emo("✨🚪"),say:"The Kodesh Kodashim is the holiest room in the world. Only the Cohen Gadol goes in, and only on Yom Kippur.",ex:"",he:"קֹדֶשׁ הַקֳּדָשִׁים"},
+   {w:"Tevila",pic:()=>emo("💧"),say:"A tevila is going all the way under the water of a mikvah. The Cohen Gadol does it each time he changes his clothes.",ex:"On Yom Kippur he has five tevilos.",he:"טְבִילָה"},
+   {w:"Korbanos",pic:()=>emo("🐑🐂🐐🐏"),say:"A korban is an offering to Hashem. The Tamid is a sheep offered every morning and every afternoon. The Mussaf is extra korbanos for a special day.",ex:"We still say it that way: on Yom Tov we daven an extra tefillah called Mussaf!",he:"תָּמִיד, מוּסָף"}],
+  acts:[{type:"mcq",qs:[
+    B("Who goes into the Kodesh Kodashim?",["Only the Cohen Gadol","Any Cohen who toiveled","Only the king"],0,"Only the Cohen Gadol, and only on Yom Kippur."),
+    B("What is a tevila?",["Going under the water of a mikvah","Washing the hands and the feet","Putting on clean white clothes"],0,"Going all the way under the water of a mikvah."),
+    B("What is the Tamid?",["The korban of every morning and afternoon","The extra korbanos of a special day","The goat that is sent to Azazel"],0,"One sheep in the morning and one in the afternoon, every day.")]}]},
+
+ {id:"torah",name:"Clothes and the sefer Torah",ico:"📜",sub:"What he wears, and who passes the Torah",
+  intro:"The Cohen Gadol comes to read the Torah to the people. What does he wear? How does the Torah get to him?",
+  cards:[
+   {w:"Clothes for the Kodesh Kodashim",pic:()=>emo("🤍✨"),say:"To go into the Kodesh Kodashim he wears white linen clothes. No gold there!",ex:"Rashi explains why: Klal Yisrael once sinned with a GOLDEN calf. So he doesn't come in with gold to ask for forgiveness.",he:"בִּגְדֵי בוּץ"},
+   {w:"Clothes for reading",pic:()=>DIA.wear(),say:"To read the Torah he has a choice: the white linen clothes, or his own white clothes.",ex:"Reading is not part of the avodah itself, so his own clothes are fine.",he:"אִצְטְלִית לָבָן מִשֶּׁלּוֹ"},
+   {w:"Four people, one Torah",pic:()=>DIA.chain(),say:"The chazzan haknesses takes out the sefer Torah. He gives it to the head of the shul. The head gives it to the deputy. The deputy gives it to the Cohen Gadol.",ex:"חַזַּן הַכְּנֶסֶת = what we call the shammos today. רֹאשׁ בֵּית הַכְּנֶסֶת = head of the shul. סְגָן = deputy.",he:""},
+   {w:"Why so many people?",pic:()=>emo("🤝👑"),say:"It shows honor and respect to the Cohen Gadol.",ex:"Think of a king. Many important people help him, and that shows how great he is.",he:""},
+   OWN("What may he wear to read? Who passes the Torah to whom? Why?")],
+  acts:[{type:"mcq",qs:[TQ(1),
+    B("What clothes could he use to read the Torah?",["His own white clothes or white linen clothes","White linen clothes or the gold clothes","Only his own white clothes"],0,"Either his own white clothes or white linen clothes."),
+    TQ(2),
+    B("Who passed the sefer Torah to the deputy Cohen Gadol?",["The Rosh Beis Haknesses","The Chazzan Haknesses","The head of Beis Din"],0,"The Rosh Beis Haknesses, the head of the shul."),
+    B("What do we call the Chazzan Haknesses today?",["The Shammos","The Gabbai","The Rav"],0,"The Shammos: the man who takes care of the shul."),
+    TQ(3)]},
+   {type:"order",q:"Pass the Torah! Tap who holds it FIRST.",items:[{e:"🧹",t:"Chazzan Haknesses"},{e:"🏠",t:"Rosh Beis Haknesses"},{e:"🥈",t:"The deputy"},{e:"👑",t:"The Cohen Gadol"}]}]},
+
+ {id:"read",name:"Three readings",ico:"📖",sub:"By heart, and why",
+  intro:"He reads three pieces of the Torah. The third one is special!",
+  cards:[
+   {w:"One and two",pic:()=>emo("📜"),say:"First he reads in Acharei Mos, which has the order of the Cohen Gadol's day. The second piece is close by, in Emor, so they roll the sefer Torah a little.",ex:"",he:"אַחֲרֵי מוֹת"},
+   {w:"Three: by heart!",pic:()=>emo("🧠📖"),say:"The third piece is far away, in Bemidbar. He does not roll there. He says it by heart.",ex:"Try it: rolling a big, heavy sefer Torah from Vayikra to near the end of Bemidbar takes a long time.",he:"קוֹרֵא עַל פֶּה"},
+   {w:"Don't make people wait",pic:()=>emo("⏳👨‍👩‍👧‍👦"),say:"Everyone would have to stand and wait while they roll. We don't bother the people like that.",ex:"It has a name: Tirchas D'tzibura. Tircha = bother. Tzibur = the people together.",he:"טִרְחָא דְּצִבּוּרָא"},
+   {w:"Why not a second Torah?",pic:()=>emo("📜📜❓"),say:"If they bring out another sefer Torah, people might think: \"Something is wrong with the first one! It must be pasul.\"",ex:"Pasul = not kosher to use.",he:"פָּסוּל"},
+   {w:"The book of Pekudim",pic:()=>emo("🔢"),say:"The Mishna calls the book of Bemidbar \"Pekudim\". Pekudim means numbers, because the book has the numbers of Bnei Yisrael: how many people were in each shevet.",ex:"L'havdil, its English name is Numbers. The same idea!",he:"חֻמַּשׁ הַפְּקוּדִים"},
+   OWN("How does he read the third piece? Why not roll? Why not bring another Torah?")],
+  acts:[{type:"mcq",qs:[TQ(4),
+    B("What is the parsha that has the order of the Cohen Gadol's day?",["Acharei Mos","Kedoshim","Bemidbar"],0,"Acharei Mos."),
+    TQ(5),
+    B("What do we call it when the people have to wait like that?",["Tirchas D'tzibura","Kavod Hatorah","Korban Mussaf"],0,"Tirchas D'tzibura: bothering the people."),
+    TQ(6),
+    B("Why is the book of Bemidbar called Pekudim?",["It has the numbers of Bnei Yisrael","It has the mitzvos of the Cohanim","It has the brachos of the shevatim"],0,"It has the \"numbers\" of Bnei Yisrael."),
+    TQ(7),
+    TH("In shul, the gabbai rolls the sefer Torah to the right place before davening starts. What problem does that prevent?",["People waiting while it is rolled","People thinking that it is pasul","People reading the wrong words"],0,"That way there is no Tirchas D'tzibura.")]}]},
+
+ {id:"brachos",name:"Eight brachos",ico:"🙏",sub:"First, last, and two things far apart",
+  intro:"The Cohen Gadol makes brachos over the Torah reading.",
+  cards:[
+   {w:"The first bracha",pic:()=>emo("1️⃣📜"),say:"The first bracha is on the Torah. We make it too, when we get an aliyah!",ex:"It says that Hashem chose us from all the nations and gave us His Torah.",he:"אֲשֶׁר בָּחַר בָּנוּ מִכָּל הָעַמִּים"},
+   {w:"Eight brachos",pic:()=>emo("8️⃣🙏"),say:"Over the reading he makes 8 brachos: on the Torah, the avodah, thanking Hashem, forgiving sins, the Beis Hamikdash, Bnei Yisrael, the Cohanim, and the rest of the tefillah.",ex:"You don't need the whole list for the test. Remember the number: 8.",he:"שְׁמֹנֶה בְּרָכוֹת"},
+   {w:"The last bracha",pic:()=>emo("🤲"),say:"In the last bracha he davened for whatever we needed.",ex:"The Gemara says it ended with the words שׁוֹמֵעַ תְּפִלָּה: Hashem listens to tefillah.",he:"שְׁאָר הַתְּפִלָּה"},
+   {w:"You can't see both",pic:()=>emo("📖↔️🔥"),say:"While he was reading, other people were burning the bull and the goat (שְׂרֵיפַת פַּר וְשָׂעִיר) outside Yerushalayim. If you watched one, you could not see the other. They were too far apart!",ex:"It was not assur to look. It was just a long way, and both were done at the same time.",he:"דֶּרֶךְ רְחוֹקָה"},
+   OWN("What is the first bracha? How many are there? What is the last one?")],
+  acts:[{type:"mcq",qs:[TQ(8),TQ(9),TQ(10),TQ(11),
+    TH("A boy runs very fast from the reading to the burning. Is he allowed to look at both?",["Yes, it was never assur to see both","Yes, but only if he is a Cohen","No, he must choose only one of them"],0,"Yes. The Mishna says it was allowed. It was just too far.")]}]},
+
+ {id:"tevilos",name:"The five tevilos",ico:"💧",sub:"What happens in each one",
+  intro:"Five times he goes into the mikvah, and each time a new part of the day begins.",
+  cards:[
+   {w:"Gold, linen, gold, linen, gold",pic:()=>emo("👑🤍👑🤍👑"),say:"He changes back and forth. White linen is for the special Yom Kippur avodah, like going into the Kodesh Kodashim. Gold is for the rest.",ex:"So tevilos 1, 3 and 5 are gold. Tevilos 2 and 4 are linen.",he:"חָמֵשׁ טְבִילוֹת"},
+   {w:"What happens in each?",pic:()=>DIA.tevilos(),say:"The day starts and ends with the Tamid. In the 2nd he does the avodah in the Kodesh Kodashim. In the 3rd he offers two rams: his own, and the ram of the nation. In the 4th he takes out the ladle and shovel that he left inside.",ex:"His ram and the ram of the nation: third.",he:"אֵילוֹ וְאֵיל הָעָם"},
+   {w:"Mussaf: Rebbe Akiva",pic:()=>emo("🌅🐑"),say:"The Mussaf of Yom Kippur has seven sheep. When do they come? Rebbe Akiva says: with the MORNING Tamid.",ex:"The morning Tamid is in the 1st tevila. So for Rebbe Akiva, the sheep are in the 1st.",he:"קָרְבַּן מוּסָף"},
+   {w:"Mussaf: Rebbe Eliezer",pic:()=>emo("🌇🐑"),say:"Rebbe Eliezer does not agree. The Gemara explains: he says the Mussaf comes with the AFTERNOON Tamid.",ex:"The afternoon Tamid is in the 5th tevila. So for Rebbe Eliezer, the Mussaf is in the 5th.",he:"רַבִּי אֱלִיעֶזֶר"},
+   OWN("What happens in each of the five tevilos? When does each Rebbe say the Mussaf sheep come?")],
+  acts:[{type:"order",q:"Put the day in order. Tap what comes FIRST.",items:[{e:"🌅",t:"Morning Tamid"},{e:"✨",t:"Avodah in the Kodesh Kodashim"},{e:"🐏",t:"His ram and the nation's ram"},{e:"🥄",t:"Taking out the ladle and shovel"},{e:"🌇",t:"Afternoon Tamid"}]},
+   {type:"mcq",qs:[TQ(12),TQ(13),TQ(14),
+    TH("The Cohen Gadol comes out of the mikvah and they hand him gold clothes. Which tevila could it be?",["The third","The second","The fourth"],0,"The third. Gold is 1, 3 and 5. Linen is 2 and 4.")]}]},
+
+ {id:"count",name:"Thirteen korbanos",ico:"🔢",sub:"Counting, and the fourth tevila",
+  intro:"Let's count the korbanos. Then we go back into the Kodesh Kodashim.",
+  cards:[
+   {w:"Count them",pic:()=>DIA.count(),say:"Don't count the two Tamids. There are 7 sheep, 2 bulls, 2 goats and 2 rams. That makes 13.",ex:"7 + 2 + 2 + 2 = 13. The 2 goats are the goat for Hashem and the Mussaf goat. The goat to Azazel was sent away, so we don't count it.",he:"שְׁלֹשָׁה עָשָׂר"},
+   {w:"13 is a special number",pic:()=>emo("❤️☝️"),say:"In gematria, letters are numbers. אֶחָד (one) is 1 + 8 + 4 = 13. אַהֲבָה (love) is 1 + 5 + 2 + 5 = 13 too!",ex:"א = 1, ב = 2, ד = 4, ה = 5, ח = 8.",he:"אֶחָד, אַהֲבָה"},
+   {w:"The fourth tevila",pic:()=>emo("🥄🔥"),say:"Earlier he put ketores (incense) in the Kodesh Kodashim, using a ladle and a shovel of coals. In the fourth tevila he goes back in to take them out.",ex:"כַּף = ladle. מַחְתָּה = shovel. It is the Kodesh Kodashim, so he wears white linen clothes.",he:"כַּף וּמַחְתָּה"},
+   OWN("How do you get to 13? What does he do in the fourth tevila, and what does he wear?")],
+  acts:[{type:"mcq",qs:[TQ(15),
+    B("What words have this gematria, 13?",[`${H("אֶחָד")} and ${H("אַהֲבָה")}`,`${H("אֶחָד")} and ${H("תּוֹרָה")}`,`${H("אַהֲבָה")} and ${H("שָׁלוֹם")}`],0,`${H("אֶחָד")} = 1 + 8 + 4. ${H("אַהֲבָה")} = 1 + 5 + 2 + 5.`),
+    B("How many of each korban were there?",["Sheep 7, bulls 2, goats 2, rams 2","Sheep 2, bulls 7, goats 2, rams 2","Sheep 7, bulls 1, goats 2, rams 3"],0,"Sheep: 7. Bulls: 2. Goats: 2. Rams: 2."),
+    TQ(16),
+    B("What kind of clothing was worn during the 4th tevila?",["White linen clothes","The gold clothes","His own white clothes"],0,"White linen clothes, because he goes into the Kodesh Kodashim."),
+    TH("Which goat is NOT one of the 13?",["The goat sent to Azazel","The goat for Hashem","The Mussaf goat"],0,"The goat to Azazel was sent away. It was not offered.")]}]},
+
+ {id:"clothes",name:"Eight pieces of clothing",ico:"👕",sub:"The me'il and the ephod",
+  intro:"Now let's look at the clothes themselves.",
+  cards:[
+   {w:"Four and four",pic:()=>DIA.eight(),say:"A regular Cohen wears 4 pieces: pants, shirt, belt and turban. The Cohen Gadol wears 8: those same kinds, and 4 more. These 8 are what we call his gold clothes.",ex:"In the white linen clothes of Yom Kippur he wears only 4. When the test asks how many the Cohen Gadol wears, it means the 8.",he:"שְׁמוֹנָה בְגָדִים"},
+   {w:"The ephod",pic:()=>emo("👕↩️"),say:"The ephod is like a backwards apron. Your apron covers your front. The ephod covers the back and ties in front.",ex:"Long ago, some people made an ephod and used it for idol worship.",he:"אֵפוֹד"},
+   {w:"The me'il",pic:()=>emo("💙🔔"),say:"The me'il is a blue cloak. Along the bottom it has little gold bells and \"pomegranates\" made of wool.",ex:"A pomegranate is a round fruit, a rimon. You could hear the bells when he walked!",he:"מְעִיל"},
+   OWN("How many clothes does each Cohen wear? What is special about the ephod and the me'il?")],
+  acts:[{type:"mcq",qs:[TQ(17),
+    B("How many did a regular Cohen wear?",["4","8","6"],0,"4."),
+    TQ(18),
+    B("What is the backwards apron called in Hebrew?",["Ephod","Me'il","Choshen"],0,"Ephod."),
+    TQ(19)]},
+   {type:"sort",q:"Who wears it?",bins:[{id:"a",t:"Every Cohen",e:"👥"},{id:"g",t:"Only the Cohen Gadol",e:"👑"}],items:[{e:"👖",t:"Pants",b:"a",why:"Every Cohen wears pants."},{e:"🔔",t:"The me'il",b:"g",why:"Only the Cohen Gadol."},{e:"🧣",t:"Belt",b:"a",why:"Every Cohen wears a belt."},{e:"↩️",t:"The ephod (backwards apron)",b:"g",why:"Only the Cohen Gadol."}]}]},
+
+ {id:"stones",name:"The tzitz and the choshen",ico:"💎",sub:"Words in gold, names in stone",
+  intro:"Two pieces have writing on them. Let's read them!",
+  cards:[
+   {w:"The tzitz",pic:()=>DIA.tzitz(),say:"The tzitz is a gold plate on the forehead. The words \"Kodesh Lashem\" are engraved in it. It means: holy to Hashem.",ex:"The unusual thing: it was on two lines. The word \"Hashem\" was OVER the words \"Kodesh La-\".",he:"צִיץ"},
+   {w:"The choshen",pic:()=>emo("💎💎💎"),say:"The choshen mishpat is the breastplate. It has 12 precious stones. The name of a shevet is engraved on each stone.",ex:"12 shevatim, 12 stones.",he:"חֹשֶׁן מִשְׁפָּט"},
+   {w:"Extra letters",pic:()=>DIA.letters(),say:"The names of the shevatim don't have every letter of the alef-beis. So more letters were added. Levi got רהם. Gad got the word שִׁבְטֵי. Binyamin got nothing.",ex:"A trick to remember: in this way of adding, every stone has 6 letters. Binyamin already has 6!",he:"בִּנְיָמִין, לֵוִי, גָּד"},
+   OWN("What is written on the tzitz, and how? What is on the choshen? Who got extra letters?")],
+  acts:[{type:"mcq",qs:[TQ(20),
+    B("What was unusual about how these words were engraved?",["\"Hashem\" was over \"Kodesh La-\"","\"Kodesh La-\" was over \"Hashem\"","The two words were written backwards"],0,"The word \"Hashem\" was over the words \"Kodesh La-\"."),
+    TQ(21),
+    B(`Which ${H("שֵׁבֶט")} had <b>no</b> letters added to his name?`,[H("בִּנְיָמִין"),H("לֵוִי"),H("גָּד"),H("דָּן")],0,`${H("בִּנְיָמִין")}.`),
+    B(`Which ${H("שֵׁבֶט")} had "רהם" added to it?`,[H("לֵוִי"),H("גָּד"),H("יְהוּדָה"),H("רְאוּבֵן")],0,`${H("לֵוִי")}.`),
+    B(`Which ${H("שֵׁבֶט")} had the word ${H("שִׁבְטֵי")} added to it?`,[H("גָּד"),H("דָּן"),H("אָשֵׁר"),H("לֵוִי")],0,`${H("גָּד")}.`),
+    TH(`${H("דָּן")} has 2 letters. If every stone has 6 letters, how many were added to it?`,["4","3","6"],0,"4, because 2 + 4 = 6.")]}]},
+
+ {id:"urim",name:"Urim V'tumim",ico:"✨",sub:"Who asks, where, and how",
+  intro:"Last station! Klal Yisrael could ask Hashem a question through the choshen.",
+  cards:[
+   {w:"Letters that light up",pic:()=>emo("💎✨"),say:"Someone comes to ask (\"consult\") a big question. Letters on the choshen light up, and the Cohen Gadol reads the answer.",ex:"What makes them light up? The Holy Name of Hashem inside the choshen.",he:"אוּרִים וְתֻמִּים"},
+   {w:"Who may ask?",pic:()=>emo("👑⚖️👥"),say:"Not just anyone. Only the king, Beis Din, or someone needed by the congregation.",ex:"Needed by the congregation = many Yidden depend on him. A person asking \"Where did I lose my hat?\" can't use it!",he:"מֶלֶךְ, בֵּית דִּין, מִי שֶׁהַצִּבּוּר צָרִיךְ בּוֹ"},
+   {w:"Doeg's mistake",pic:()=>emo("❌"),say:"The Cohen Gadol in the city of Nov asked the Urim V'tumim for Dovid. Doeg taught that this was wrong: only the king and Beis Din may ask.",ex:"Doeg left out the third one: people the congregation needs. So his opinion was WRONG.",he:"דּוֹאֵג"},
+   {w:"What happened to Nov",pic:()=>emo("😔"),say:"Because of this opinion, Nov, the city of the Cohanim, was destroyed and its Cohanim were killed.",ex:"A wrong teaching can cause terrible harm.",he:"נוֹב עִיר הַכֹּהֲנִים"},
+   {w:"Where and how to ask",pic:()=>DIA.ask(),say:"The Cohen Gadol faces the Aron in the Kodesh Kodashim. The person asking stands behind him and asks in a quiet voice.",ex:"Not shouting, and not only thinking. He says the words quietly, like we daven Shemoneh Esrei.",he:""},
+   {w:"Eli and Chana",pic:()=>DIA.chana(),say:"Chana, the mother of Shmuel, davened very quietly. Only her lips moved. Eli, the Cohen Gadol, thought she was drunk! Some explain: the letters lit up, and he read them in the wrong order: \"shikora\", which means drunk.",ex:"They really said \"Ksheira\" (a good, kosher woman) or \"Ksara\" (like Sarah, who also davened for a child).",he:"כְּשֵׁרָה, כְּשָׂרָה"},
+   OWN("Who may ask? Where does he stand, and how does he talk? What mistake did Eli make?")],
+  acts:[{type:"mcq",qs:[TQ(22),
+    B("What made the letters light up in the Urim V'tumim?",["The Holy Name of Hashem inside the choshen","The gold plate on the Cohen Gadol's forehead","The light of the Menorah on the stones"],0,"The Holy Name of Hashem inside the choshen."),
+    TQ(23),
+    B("What horrible thing happened because of this opinion?",["Nov was destroyed and its Cohanim were killed","Nov was locked and its Cohanim were sent away","Shiloh was burned and its Cohanim were captured"],0,"Nov, the city of the Cohanim, was destroyed and its Cohanim were killed."),
+    TQ(24),TQ(25),
+    B("What mistake did a Cohen Gadol make about Chana (the mother of Shmuel)?",["Eli thought she was drunk","Eli thought she was asleep","Eli thought she was sick"],0,"Eli thought she was drunk."),
+    B("What did the letters really say?",["\"Ksheira\" or \"Ksara\"","\"Shmuel\" or \"Shaul\"","\"Kedosha\" or \"Kesuba\""],0,"\"Ksheira\" (a good, kosher woman) or \"Ksara\" (like Sarah)."),
+    TH("The leader of the army must know if his soldiers should go out to war. May he ask?",["Yes, many Yidden depend on him","Yes, anyone at all may ask","No, only the king may ask about war"],0,"Yes. He is someone needed by the congregation.")]}]}
+];
+
+/* ===== engine ===== */
+/* ===== engine ===== */
+const app=document.getElementById("app");
+const L4="abcd";
+const PRAISE=["Awesome!","Great job!","You got it!","Super!","Yasher koach!"];
+let stars={};try{stars=JSON.parse(localStorage.getItem("yoma7test-stars")||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem("yoma7test-stars",JSON.stringify(stars))}catch(e){}};
+const starStr=n=>"⭐".repeat(n)+"☆".repeat(3-n);
+const toTop=()=>{window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});setTimeout(()=>{const h=app.querySelector(".panel h2, .panel .q, h1");if(h&&!app.contains(document.activeElement)){h.tabIndex=-1;h.focus({preventScroll:true})}},30)};
+const $=id=>document.getElementById(id);
+const shk=el=>{el.classList.add("shake");setTimeout(()=>el.classList.remove("shake"),400)};
+
+function home(){
+  const done=LEVELS.filter(l=>stars[l.id]).length;
+  app.innerHTML=`<div class="guide"><div class="face">🐏</div><div class="bubble">Hi! Let's get ready for the Yoma perek 7 test, from the very beginning. Start with the first station. Finish each station to win stars, then take the practice test!</div></div>
+  <div class="row"><h1>Yoma 7 Test Quest</h1><span class="pill">${done} / ${LEVELS.length}</span></div>
+  <div class="stations">${LEVELS.map((l,i)=>`<button class="station" data-i="${i}"><div class="ico">${l.ico}</div><div class="txt"><h3>${i+1}. ${l.name}</h3><small>${l.sub}</small></div><span class="stars">${starStr(stars[l.id]||0)}</span></button>`).join("")}
+  <button class="station final" id="final"><div class="ico">🏆</div><div class="txt"><h3>The Practice Test</h3><small>All 25 questions from Rabbi Morris's practice test. How many can you get?</small></div></button></div>`;
+  app.querySelectorAll(".station[data-i]").forEach(b=>b.onclick=()=>learn(+b.dataset.i,0));
+  $("final").onclick=finalQuiz;
+}
+
+function learn(li,ci){
+  const L=LEVELS[li],C=L.cards[ci];toTop();
+  app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} ${L.name}</span></div>
+  ${ci===0?`<div class="guide"><div class="face">🐏</div><div class="bubble">${L.intro}</div></div>`:""}
+  <div class="panel learn pop"><div class="picbox">${C.pic()}</div>
+   <div class="word">${C.w}</div><p class="say">${hw(C.say)}</p>${C.ex?`<p class="ex">💡 ${hw(C.ex)}</p>`:""}${C.he?`<p class="he">${C.he}</p>`:""}
+   <div class="dots">${L.cards.map((c,i)=>`<i class="${i===ci?"on":""}"></i>`).join("")}</div>
+   <div class="row"><button class="btn soft" id="prev" ${ci===0?'style="visibility:hidden"':""}>← Back</button>
+   <button class="btn" id="next">${ci===L.cards.length-1?"Let's play! 🎮":"Next →"}</button></div></div>`;
+  $("back").onclick=home;$("prev").onclick=()=>learn(li,ci-1);
+  $("next").onclick=()=>ci<L.cards.length-1?learn(li,ci+1):play(li);
+}
+
+/* question widget: single or multi answer. mode "learn" = retry until right; "test" = one try */
+function question(q,mode,onDone){
+  const multi=q.a.length>1;
+  const box=document.createElement("div");box.style.cssText="display:flex;flex-direction:column;gap:12px";
+  box.innerHTML=`${q.bonus?`<span class="tag">⭐ BONUS</span>`:""}${q.think?`<span class="tag">🧠 Think! A new case</span>`:""}${multi?`<span class="tag">Pick ${q.a.length} answers!</span>`:""}<p class="q">${q.q}</p>
+   <div class="opts">${shuffle(q.o.map((o,i)=>i)).map((i,k)=>`<button class="opt" data-i="${i}"><span class="l">(${L4[k]})</span><span>${q.o[i]}</span></button>`).join("")}</div>
+   ${multi?`<button class="btn" data-check disabled>Check</button>`:""}`;
+  const opts=[...box.querySelectorAll(".opt")],chk=box.querySelector("[data-check]");
+  let picked=new Set(),over=false;
+  const finish=ok=>{over=true;opts.forEach(o=>{if(q.a.includes(+o.dataset.i))o.classList.add("ok")});if(chk)chk.hidden=true;onDone(ok,picked)};
+  const judge=()=>{const ok=(picked.size===q.a.length&&q.a.every(i=>picked.has(i)))||(!multi&&q.alt&&q.alt.includes([...picked][0]));
+    if(ok||mode==="test"){if(!ok)opts.forEach(o=>{if(picked.has(+o.dataset.i)&&!q.a.includes(+o.dataset.i))o.classList.add("no")});finish(ok)}
+    else{onDone(null,picked);opts.forEach(o=>{if(picked.has(+o.dataset.i)){o.classList.add("no");shk(o);setTimeout(()=>o.classList.remove("no","pick"),500)}});picked.clear();if(chk)chk.disabled=true}};
+  opts.forEach(o=>o.onclick=()=>{if(over)return;const i=+o.dataset.i;
+    if(!multi){picked=new Set([i]);judge();return}
+    if(picked.has(i)){picked.delete(i);o.classList.remove("pick")}else if(picked.size<q.a.length){picked.add(i);o.classList.add("pick")}
+    chk.disabled=picked.size!==q.a.length});
+  if(chk)chk.onclick=judge;
+  return box;
+}
+
+function play(li){
+  const L=LEVELS[li];let ai=0,mist=0;
+  const steps=[];L.acts.forEach(a=>{if(a.type==="sort")shuffle(a.items).forEach(it=>steps.push({a,it}));else if(a.type==="mcq")a.qs.forEach(q=>steps.push({a,q}));else steps.push({a})});
+  const next=()=>{ai++;ai<steps.length?step():finish()};
+  function frame(){toTop();app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">${L.ico} Game ${ai+1} / ${steps.length}</span></div>
+    <div class="bar"><i style="width:${ai/steps.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>Next →</button></div>`;
+    $("back").onclick=home;$("go").onclick=next;return $("pn")}
+  const put=(pn,el)=>pn.insertBefore(el,$("fb"));
+  const fb=(ok,t)=>{const f=$("fb");f.className="fb "+(ok?"ok":"no");f.innerHTML=t};
+  const ready=()=>{$("go").hidden=false};
+  function step(){const s=steps[ai],a=s.a,pn=frame();
+    if(a.type==="mcq"){put(pn,question(s.q,"learn",ok=>{if(ok===null){mist++;fb(false,s.q.a.length>1?"Not quite. Try again! (Pick "+s.q.a.length+")":"Not that one. Try again!")}else{fb(true,"✅ "+s.q.why);ready()}}))}
+    else if(a.type==="sort"){const it=s.it,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="big-item"><div class="emo">${it.e}</div><b>${it.t}</b></div><div class="bins">${a.bins.map(b=>`<button class="bin" data-b="${b.id}"><span>${b.e}</span>${b.t}</button>`).join("")}</div>`;put(pn,d);
+      let solved=false;d.querySelectorAll(".bin").forEach(b=>b.onclick=()=>{if(solved)return;
+        if(b.dataset.b===it.b){solved=true;b.classList.add("ok");fb(true,"✅ "+it.why);ready()}else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not quite. Think again!")}})}
+    else if(a.type==="order"){const order=a.items;let n=0,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="seq" id="seq"></div><div class="tiles">${shuffle(order.map((x,i)=>i)).map(i=>`<button class="tile" data-i="${i}"><span>${order[i].e}</span>${order[i].t}</button>`).join("")}</div>`;put(pn,d);
+      d.querySelectorAll(".tile").forEach(t=>t.onclick=()=>{if(t.classList.contains("used")||n>=order.length)return;
+        if(+t.dataset.i===n){t.classList.add("used");$("seq").insertAdjacentHTML("beforeend",(n?'<b class="arrow">→</b>':"")+`<span class="pop">${order[n].e}</span>`);n++;
+          if(n===order.length){fb(true,"🎉 Perfect order!");ready()}else fb(true,"Yes! What happened next?")}
+        else{mist++;t.classList.add("no");shk(t);setTimeout(()=>t.classList.remove("no"),450);fb(false,"Hmm, did that happen "+(n?"next":"first")+"? Try another.")}})}
+    else if(a.type==="match"){let sel=null,left=a.pairs.length,d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;gap:12px";
+      d.innerHTML=`<p class="q">${a.q}</p><div class="cols"><div class="col" id="cl"></div><div class="col" id="cr"></div></div>`;put(pn,d);
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.innerHTML=H(a.pairs[i][0]);b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;d.querySelectorAll("#cl .mt").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");sel=b};$("cl").append(b)});
+      shuffle(a.pairs.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="mt";b.textContent=a.pairs[i][1];b.dataset.i=i;
+        b.onclick=()=>{if(b.classList.contains("done"))return;if(!sel){fb(false,"First tap a Hebrew word on the left.");return}
+          if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("done")});sel=null;left--;fb(true,PRAISE[Math.random()*5|0]);if(!left){fb(true,"🎉 All 5 animals matched!");ready()}}
+          else{mist++;b.classList.add("no");shk(b);setTimeout(()=>b.classList.remove("no"),450);fb(false,"Not that one. Try again!")}};$("cr").append(b)})}
+  }
+  function finish(){const st=mist<=1?3:mist<=4?2:1;stars[L.id]=Math.max(stars[L.id]||0,st);save();toTop();const nxt=li<LEVELS.length-1;
+    app.innerHTML=`<div class="panel pop" style="align-items:center;text-align:center"><div class="bigstars">${starStr(st)}</div>
+     <h2>${L.name}: done!</h2><p style="margin:0;font-weight:700">${mist===0?"No mistakes at all. Amazing!":"Mistakes: "+mist+(st<3?". Play again to get 3 stars!":"")}</p>
+     <div class="row" style="justify-content:center"><button class="btn soft" id="again">Play again</button><button class="btn" id="on">${nxt?"Next station →":"Take the Practice Test 🏆"}</button></div>
+     <button class="btn soft" id="map">Back to the map</button></div>`;
+    $("again").onclick=()=>play(li);$("map").onclick=home;$("on").onclick=()=>nxt?learn(li+1,0):finalQuiz()}
+  step();
+}
+
+function finalQuiz(){
+  let i=0,right=0;const missed=[];
+  function ask(){const q=TEST[i];toTop();
+    app.innerHTML=`<div class="row"><button class="btn soft" id="back">← Map</button><span class="pill">🏆 Question ${q.n} / ${TEST.length}</span><span class="pill">✅ ${right}</span></div>
+    <div class="bar"><i style="width:${i/TEST.length*100}%"></i></div><div class="panel pop" id="pn"><p class="fb" id="fb"></p><button class="btn" id="go" hidden>${i===TEST.length-1?"See my score 🏆":"Next →"}</button></div>`;
+    $("back").onclick=home;
+    $("pn").insertBefore(question(q,"test",ok=>{const f=$("fb");if(ok){right++;f.className="fb ok";f.innerHTML="✅ "+PRAISE[Math.random()*5|0]+" "+q.why}else{missed.push(q);f.className="fb no";f.innerHTML="The answer: "+q.why}$("go").hidden=false}),$("fb"));
+    $("go").onclick=()=>{i++;i<TEST.length?ask():end()}}
+  function end(){toTop();const pct=Math.round(right/TEST.length*100),st=pct>=90?3:pct>=70?2:1;stars.test=Math.max(stars.test||0,st);save();
+    app.innerHTML=`<div class="panel pop" style="text-align:center"><div class="bigstars">${starStr(st)}</div>
+    <div class="huge">${right} / ${TEST.length}</div><span class="pill" style="align-self:center">${pct}%</span>
+    <h2>${pct===100?"Perfect! You're ready for the test!":pct>=85?"Excellent! Yasher koach!":pct>=65?"Good job! Almost there!":"Nice try! Let's practice a bit more."}</h2>
+    ${missed.length?`<div style="text-align:left"><h3 style="margin-bottom:8px">Questions to review:</h3><ul class="miss">${missed.map(q=>`<li><b>${q.n}. ${q.q}</b>${q.why}</li>`).join("")}</ul></div>`:""}
+    <div class="row" style="justify-content:center"><button class="btn soft" id="map">Back to the map</button><button class="btn" id="again">Take the test again</button></div></div>`;
+    $("map").onclick=home;$("again").onclick=finalQuiz}
+  ask();
+}
+home();
+</script>
+
+</body></html>
